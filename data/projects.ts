@@ -75,6 +75,37 @@ export const crmProject: Project = {
 
 const operationalProjects: Project[] = [
   {
+    slug: 'colmeia-office', title: 'Colmeia Office', displayTitle: 'Colmeia Office',
+    origin: 'O projeto nasceu para reunir equipes de agentes de IA em um escritório visual, com papéis definidos, revisão das entregas e acompanhamento dos gastos de modelos.',
+    subtitle: 'Escritório 3D para acompanhar equipes, aprovações e custos de agentes de IA.',
+    summary: 'Na Colmeia Office, cada equipe ocupa um grupo na constelação 3D. É possível aproximar o mapa para identificar os agentes, abrir o painel de tarefas e acompanhar a revisão de uma entrega. A demonstração pública roda no navegador com agentes e tarefas fictícios.',
+    status: 'Projeto autoral com código público e demonstração interativa.',
+    keywords: ['Orquestração de agentes', 'Experiência web 3D', 'FinOps'],
+    features: [
+      'Constelação 3D com equipes, conexões e níveis de zoom que revelam nomes e estados',
+      'Cadeia de aprovação com execução, revisão, validação técnica e aprovação final',
+      'Caixa de entregas aprovadas com exportação em Markdown',
+      'Política de seleção de modelos, limite diário de gastos e modo de economia',
+      'Playbooks editáveis para tarefas recorrentes e interface instalável como PWA',
+    ],
+    stack: ['TypeScript', 'JavaScript', 'Three.js', 'WebSocket', 'Cloudflare Workers', 'Durable Objects', 'SQLite'],
+    problem: 'Quando várias equipes de agentes trabalham em paralelo, fica difícil identificar quem cuida de cada tarefa, o que falta revisar e quanto a operação está consumindo.',
+    solution: 'A constelação organiza equipes e responsáveis. O painel mostra as etapas de aprovação e o controle de custos. Na instância operacional, um Durable Object guarda o estado em SQLite e sincroniza as mudanças por WebSocket.',
+    outcome: 'Na demonstração pública, o visitante pode navegar pela constelação, acompanhar uma revisão fictícia e abrir uma entrega de exemplo. A experiência roda no navegador com dados fictícios e dispensa cadastro.',
+    links: [
+      { label: 'Abrir demonstração interativa', href: 'https://openbot-colmeia.edy-scanurl-family-worker.workers.dev/?demo=1' },
+      { label: 'Ver código no GitHub', href: 'https://github.com/EDY075/openbot-colmeia' },
+      { label: 'Ver release v1.1.0', href: 'https://github.com/EDY075/openbot-colmeia/releases/tag/v1.1.0' },
+    ],
+    image: { src: '/images/projects/covers/colmeia-office-1024.webp', alt: 'Mapa 3D da Colmeia Office com equipes fictícias conectadas ao orquestrador', width: 1024, height: 640 },
+    caseImage: { src: '/images/projects/cases/colmeia-office-focus.webp', alt: 'Zoom no mapa 3D mostrando os quatro agentes fictícios da equipe Dev', width: 1015, height: 922, fit: 'contain' },
+    caseImageTitle: 'Foco em uma equipe',
+    caseImageContext: 'Aproximar o mapa revela o nome, a posição e o estado de cada agente da equipe fictícia.',
+    caseGallery: [
+      { title: 'Aprovação e FinOps', caption: 'O painel de tarefas mostra as etapas de revisão e a política FinOps selecionada. A captura usa tarefas e entregas da demonstração.', image: { src: '/images/projects/cases/colmeia-office-finops.webp', alt: 'Painel da Colmeia com cadeia de aprovação, política FinOps e uma entrega fictícia aprovada', width: 1015, height: 922, fit: 'contain' } },
+    ],
+  },
+  {
     slug: 'edy-energy', title: 'EDY Energy', displayTitle: 'Energy',
     origin: 'O projeto partiu da ideia de usar uma lata como fio condutor de uma vitrine para uma marca conceito de energético. Cada sabor recebeu uma combinação própria de rótulo, cor e partículas, aplicada também às transições do site.',
     subtitle: 'Loja 3D e operação demonstrativa para uma marca conceito de energético.',
@@ -181,7 +212,10 @@ const operationalProjects: Project[] = [
     problem: 'Mudanças em arquivos críticos precisam de contexto e evidências para serem avaliadas sem depender de um serviço externo.',
     solution: 'O Shield mantém baseline, varredura, alertas e investigação no endpoint, com integração opcional para o SIEM.',
     outcome: 'Ferramenta e release públicas para execução local, com fluxo de integridade e investigação documentado.',
-    links: [{ label: 'Ver repositório e release', href: 'https://github.com/EDY075/edy-shield' }],
+    links: [
+      { label: 'Ver repositório', href: 'https://github.com/EDY075/edy-shield' },
+      { label: 'Ver release v2.3.0', href: 'https://github.com/EDY075/edy-shield/releases/tag/v2.3.0' },
+    ],
     image: { src: '/images/projects/covers/edy-shield-1600.webp', alt: 'Capa editorial do EDY Shield com captura do centro de integridade', width: 1600, height: 1000 },
     caseImage: { src: '/images/projects/shield-endpoint-integrity.png', alt: 'Centro de integridade de endpoint do EDY Shield em captura da release', width: 1920, height: 820, fit: 'contain' },
     caseImageTitle: 'Integridade do endpoint',
@@ -200,7 +234,10 @@ const operationalProjects: Project[] = [
     problem: 'Eventos e alertas isolados não mostram com clareza o que exige decisão, quem é responsável e quais evidências sustentam a ação.',
     solution: 'O workspace conecta ingestão, priorização, investigação e casos em um fluxo SOC com estado persistido.',
     outcome: 'A versão v0.3.0 documenta o fluxo do Shield ao SIEM. A demonstração pública é executada localmente.',
-    links: [{ label: 'Ver repositório e release', href: 'https://github.com/EDY075/EDYSIEM' }],
+    links: [
+      { label: 'Ver repositório', href: 'https://github.com/EDY075/EDYSIEM' },
+      { label: 'Ver release v0.3.0', href: 'https://github.com/EDY075/EDYSIEM/releases/tag/v0.3.0' },
+    ],
     image: { src: '/images/projects/covers/edy-siem-1600.webp', alt: 'Capa editorial do EDY SIEM com captura do centro de decisões SOC', width: 1600, height: 1000 },
     caseImage: { src: '/images/projects/siem-decision-center.png', alt: 'SOC Decision Center do EDY SIEM em captura da release', width: 1920, height: 1080, fit: 'contain' },
     caseImageTitle: 'Decisões SOC',
@@ -220,7 +257,10 @@ const operationalProjects: Project[] = [
     problem: 'Um SOC precisa enxergar prioridades e limites dos dados, além de contar eventos e alertas.',
     solution: 'O relatório usa um modelo dimensional e páginas analíticas para dar contexto a incidentes, tempos de resposta e qualidade das fontes.',
     outcome: 'Projeto e release disponíveis no GitHub para reprodução no Power BI Desktop; a versão não foi publicada no Power BI Service.',
-    links: [{ label: 'Ver projeto e release', href: 'https://github.com/EDY075/EDY-SOC-Analytics' }],
+    links: [
+      { label: 'Ver repositório', href: 'https://github.com/EDY075/EDY-SOC-Analytics' },
+      { label: 'Ver release v1.1.0', href: 'https://github.com/EDY075/EDY-SOC-Analytics/releases/tag/v1.1.0' },
+    ],
     image: { src: '/images/projects/covers/edy-soc-analytics-1600.webp', alt: 'Arte conceitual identificada do EDY SOC Analytics; o relatório real está no case', width: 1600, height: 1000 },
     caseImage: { src: '/images/projects/soc-operations.png', alt: 'Visão de operações do EDY SOC Analytics com dados sintéticos', width: 2672, height: 1640, fit: 'contain' },
     caseImageTitle: 'Visão de operações',
@@ -409,7 +449,7 @@ const selectProjects = (slugs: string[]): Project[] => slugs.map((slug) => {
 });
 
 export const featuredProjects = selectProjects([
-  'edy-energy', 'edy-crm', 'edy-soc-analytics',
+  'edy-energy', 'colmeia-office', 'edy-crm', 'edy-soc-analytics',
   'edy-shadowcat', 'edy-recon', 'war-room',
 ]);
 export const technicalProjects = selectProjects([

@@ -7,7 +7,7 @@ import { pageSocialMetadata } from '@/lib/seo';
 export const metadata: Metadata = {
   title: 'Competências',
   description: 'Capacidades de Edmilson Gomes em suporte, segurança, sistemas, automação, dados e documentação.',
-  ...pageSocialMetadata('/capabilities', 'Competências — EDY GOMES', 'Capacidades de Edmilson Gomes em suporte, segurança, sistemas, automação, dados e documentação.'),
+  ...pageSocialMetadata('/capabilities', 'Competências — EDY GOMES', 'Competências de Edmilson Gomes em desenvolvimento web, automação, suporte de TI, cibersegurança, análise de dados e documentação.'),
 };
 
 const sections = capabilities.map(capability => ({

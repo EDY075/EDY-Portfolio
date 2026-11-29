@@ -3,9 +3,9 @@ export const site = {
   mark: 'Edy',
   title: 'EDY — GOMES',
   description:
-    'Portfólio de Edmilson Gomes: tecnologia útil, sistemas seguros e automação com propósito.',
+    'Portfólio de Edmilson Gomes com projetos de desenvolvimento web, automação, cibersegurança defensiva e suporte de TI.',
   location: 'São Paulo — BR',
-  disciplines: ['Suporte de TI', 'Cibersegurança', 'Sistemas & Automação'],
+  disciplines: ['Desenvolvimento Web', 'Sistemas & Automação', 'Cibersegurança', 'Suporte de TI'],
   contact: {
     email: 'edmilsongsousa20@gmail.com',
     github: 'https://github.com/EDY075',

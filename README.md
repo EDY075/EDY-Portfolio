@@ -16,7 +16,7 @@ https://github.com/user-attachments/assets/7668f4da-9530-4102-8719-9fa3e71c3e60
 
 ## Sobre o projeto
 
-EDY — GOMES é o portfólio pessoal de Edmilson Gomes. O projeto combina direção visual editorial, fotografia aprovada e capturas autênticas de produto para apresentar quinze cases nas áreas de suporte, segurança, automação, análise e experiência web.
+EDY — GOMES é o portfólio pessoal de Edmilson Gomes. O projeto combina direção visual editorial, fotografia aprovada e capturas autênticas de produto para apresentar dezesseis cases de desenvolvimento web, automação, cibersegurança defensiva, suporte de TI e análise de dados.
 
 Desktop e mobile possuem composições próprias. A experiência preserva hierarquia, legibilidade e navegação narrativa em cada formato, sem tratar o mobile como uma simples redução do layout amplo.
 
@@ -25,6 +25,7 @@ Desktop e mobile possuem composições próprias. A experiência preserva hierar
 | Projeto | Categoria | Visão geral |
 |---|---|---|
 | [EDY Energy](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-energy) | Experiência 3D · Comércio eletrônico | Loja 3D com montagem de packs e painel demonstrativo de pedidos, estoque e lançamentos. |
+| [Colmeia Office](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/colmeia-office) | Automação de agentes · Interface 3D | Escritório 3D para acompanhar equipes de agentes de IA, aprovar entregas e controlar custos. |
 | [EDY CRM](https://github.com/EDY075/EDY-CRM) | Prospecção · Composição visual | Workspace local com briefs versionados, montagem por seção e prévias; demonstração pública com dados fictícios. |
 | [CR Fitness](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/cr-fitness) | Site institucional · Cliente | Identidade, modalidades, planos e informações da academia em um site publicado. |
 | [EDY SOC Analytics](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-soc-analytics) | Power BI · Security Analytics | Dez páginas analíticas com prioridades, SLA e qualidade das fontes; dados sintéticos. |
@@ -34,7 +35,7 @@ Desktop e mobile possuem composições próprias. A experiência preserva hierar
 | [EDY RECON](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-recon) | OSINT · Python | Toolkit de reconhecimento autorizado; a distribuição pública demonstra os fluxos offline. |
 | [WAR ROOM](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/war-room) | Documentário · Threat Intelligence | 17 dossiês, 102 capítulos, cartografia e narração autorizada baseada na voz do autor. |
 
-Quinze cases compõem o catálogo completo. A [curadoria cinematográfica](docs/PORTFOLIO_CURATION_2026-10-06.md) apresenta a seleção editorial de outubro de 2026. Os cases apresentam origem, problema, solução, funcionalidades e imagens internas, com identificação de capturas reais e artes ilustrativas.
+O catálogo completo reúne dezesseis cases. A [curadoria cinematográfica](docs/PORTFOLIO_CURATION_2026-10-06.md) apresenta a seleção editorial de outubro de 2026. Os cases apresentam origem, problema, solução, funcionalidades e imagens internas, com identificação de capturas reais e artes ilustrativas.
 
 ## WAR ROOM · edição documental
 

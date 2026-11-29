@@ -1,6 +1,22 @@
 import type { CaseIdentity } from './case-identity';
 
 export const productIdentities = {
+  'colmeia-office': {
+    description: 'Uma base grafite deixa a cena 3D em primeiro plano. As equipes ocupam grupos conectados ao orquestrador e os painéis de operação ficam à margem do mapa.',
+    typography: 'Inter na interface, com fontes monoespaçadas do sistema para métricas e detalhes operacionais.',
+    colors: [
+      { name: 'Grafite', value: '#111113' },
+      { name: 'Painel', value: '#1B1B20' },
+      { name: 'Texto claro', value: '#F6F4F0' },
+      { name: 'Dourado', value: '#F4CC7A' },
+      { name: 'Azul', value: '#7CCBF3' },
+      { name: 'Verde', value: '#73D5A0' },
+    ],
+    details: [
+      'O zoom abre espaço para nomes e estados individuais conforme o visitante se aproxima de uma equipe.',
+      'O painel lateral mantém as etapas de aprovação à vista enquanto a constelação continua navegável.',
+    ],
+  },
   'edy-energy': {
     description: 'Uma base em carvão e areia texturizada conecta a vitrine ao painel. Cada sabor troca a cor do cenário e os elementos gráficos do rótulo. Materiais metálicos e iluminação de estúdio dão volume às latas em 3D.',
     typography: 'Archivo Black nos títulos e Inter nos textos, botões e dados do painel.',

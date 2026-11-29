@@ -1,6 +1,6 @@
 export const about = {
-  intro: 'Sou Edmilson Gomes, profissional de tecnologia focado em construir sistemas úteis, seguros e eficientes.',
-  body: 'Trabalho com tecnologia para resolver problemas reais — do suporte cotidiano à automação, organização e infraestrutura. Acredito que disciplina, aprendizado contínuo e execução prática transformam ideias em sistemas que funcionam no mundo real.',
+  intro: 'Sou Edmilson Gomes. Desenvolvo aplicações web e automações para operações de TI, com foco também em segurança defensiva e suporte ao usuário.',
+  body: 'No EDY Energy, conectei uma loja 3D a um painel demonstrativo de pedidos e estoque. Na Colmeia Office, organizei o trabalho de agentes de IA com revisão de entregas e acompanhamento de custos. No EDY HelpDesk, reuni chamados, prazos e ativos em um fluxo de atendimento local.',
   values: [
     {
       title: 'Utilidade',
@@ -32,7 +32,7 @@ export const about = {
 export const capabilities = [
   { title: 'SUPORTE DE TI', items: ['Solução de problemas', 'Hardware e software', 'Atendimento ao usuário', 'Manutenção de sistemas'] },
   { title: 'CIBERSEGURANÇA', items: ['Conscientização sobre ameaças', 'Gestão de acessos', 'Suporte a incidentes', 'Tratamento de evidências'] },
-  { title: 'SISTEMAS', items: ['Organização de sistemas', 'Suporte à infraestrutura', 'Fundamentos de redes', 'Monitoramento de desempenho'] },
+  { title: 'DESENVOLVIMENTO WEB', items: ['Interfaces responsivas', 'Aplicações web', 'APIs e integração', 'Testes de navegação'] },
   { title: 'AUTOMAÇÃO', items: ['Automação de fluxos', 'Scripts e ferramentas', 'Otimização de processos', 'Eficiência de tempo'] },
   { title: 'DADOS & ANÁLISE', items: ['Organização de dados', 'Relatórios', 'Geração de insights', 'Solução de problemas'] },
   { title: 'DOCUMENTAÇÃO', items: ['Documentação técnica', 'Guias de processos', 'Bases de conhecimento', 'Comunicação clara'] },
