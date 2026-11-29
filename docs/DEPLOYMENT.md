@@ -14,6 +14,10 @@ npm run build
 
 O comando de publicação usa os mesmos argumentos e dispensa `--dry-run`. O Worker anterior tem nome `edy-gomes-portfolio`; os registros abaixo descrevem aquela edição.
 
+### Endereço da primeira edição
+
+O Worker `edy-gomes-portfolio` redireciona visitas aos caminhos equivalentes da edição atual, `edy-gomes-portfolio-v2`. O código da primeira edição está na branch `archive/portfolio-v1`. Para publicar apenas o redirecionamento, use a configuração `infra/legacy-redirect/wrangler.jsonc` com o Wrangler do projeto. Confira a raiz e uma rota de case pelo endereço da primeira edição após a publicação.
+
 ### Indisponibilidade
 
 A rota /fora-do-ar mostra a página de indisponibilidade com HTTP 503. Ela também é usada em falhas de renderização de páginas HTML tratadas pelo Worker. O botão de tentativa recarrega o endereço solicitado. Uma falha que impeça o próprio Worker de responder será tratada pela infraestrutura do Cloudflare.
