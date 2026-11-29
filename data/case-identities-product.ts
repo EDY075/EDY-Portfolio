@@ -2,11 +2,12 @@ import type { CaseIdentity } from './case-identity';
 
 export const productIdentities = {
   'edy-energy': {
-    description: 'Uma base em carvão e creme dá unidade à vitrine. Cada sabor troca a cor de destaque do cenário e os elementos gráficos do rótulo. Materiais metálicos e iluminação de estúdio dão volume às latas em 3D.',
-    typography: 'Archivo Black nos títulos, Inter nos textos e DM Mono nos rótulos da interface.',
+    description: 'Uma base em carvão e areia texturizada conecta a vitrine ao painel. Cada sabor troca a cor do cenário e os elementos gráficos do rótulo. Materiais metálicos e iluminação de estúdio dão volume às latas em 3D.',
+    typography: 'Archivo Black nos títulos e Inter nos textos, botões e dados do painel.',
     colors: [
       { name: 'Carvão', value: '#16171C' },
       { name: 'Creme', value: '#F4F1EC' },
+      { name: 'Areia texturizada', value: '#EBE3D4' },
       { name: 'Manga Loco', value: '#13B0C4' },
       { name: 'Original Nitro', value: '#56C41D' },
       { name: 'Zero Ultra', value: '#D5DDE6' },
@@ -18,6 +19,7 @@ export const productIdentities = {
       'Cada sabor tem uma textura WebP própria aplicada à mesma geometria 3D.',
       'A troca de sabor revela o novo cenário com uma transição radial.',
       'O montador de pack reorganiza a composição de latas conforme a seleção.',
+      'O painel usa as cores da vitrine para identificar cada sabor no estoque.',
     ],
   },
   'edy-crm': {

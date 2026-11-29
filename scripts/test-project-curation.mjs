@@ -32,7 +32,8 @@ assert.deepEqual(data.clientProjects.map(project => project.slug), ['raquel-web'
 for (const project of data.projects) assert(project.origin?.length > 60, `${project.slug}: documented origin`);
 for (const project of data.projects) {
   const slides = [project.caseImage, ...(project.caseGallery ?? []).map(slide => slide.image)].filter(Boolean);
-  const expected = project.slug === 'raquel-web' ? 4 : ['edy-crm', 'cr-fitness', 'edy-soc-analytics', 'edy-shadowcat'].includes(project.slug) ? 4 : 2;
+  const casesWithFourSlides = ['raquel-web', 'edy-crm', 'cr-fitness', 'edy-soc-analytics', 'edy-shadowcat'];
+  const expected = casesWithFourSlides.includes(project.slug) ? 4 : project.slug === 'edy-energy' ? 3 : 2;
   assert.equal(slides.length, expected, `${project.slug}: project images beyond its cover`);
   assert(slides.every(image => image.src !== project.image.src), `${project.slug}: gallery must not repeat the cover`);
 }
