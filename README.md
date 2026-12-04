@@ -10,7 +10,9 @@ Uma experiência responsiva, cinematográfica e orientada a case studies — con
 
 A edição anterior está preservada na [branch archive/portfolio-v1](https://github.com/EDY075/EDY-Portfolio/tree/archive/portfolio-v1).
 
-## Apresentação em vídeo da primeira edição
+![Home do EDY — GOMES (v2) em desktop](docs/assets/github/screenshots/desktop-01-home.webp)
+
+## Apresentação em vídeo da 1ª edição
 
 https://github.com/user-attachments/assets/7668f4da-9530-4102-8719-9fa3e71c3e60
 
