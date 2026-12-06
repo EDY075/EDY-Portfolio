@@ -1,4 +1,25 @@
-![EDY — GOMES — Portfolio de Edmilson Gomes](docs/assets/github/banner.webp)
+<p align="center">
+  <img src="docs/assets/github/banner.webp" alt="EDY — GOMES — Portfolio de Edmilson Gomes" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/"><img alt="Live Cloudflare" src="https://img.shields.io/badge/Live-Cloudflare%20Workers-f38020?style=flat-square&logo=cloudflare&logoColor=white"></a>
+  <a href="https://edy-appsec-workbench.edy-scanurl-family-worker.workers.dev/?tab=fleet"><img alt="Status Ao Vivo" src="https://edy-appsec-fleet.edy-scanurl-family-worker.workers.dev/badge/site.svg?id=edy-portfolio"></a>
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-149eca?style=flat-square&logo=react&logoColor=white">
+  <img alt="TypeScript 5.9" src="https://img.shields.io/badge/TypeScript-5.9-3178c6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="GSAP & Motion" src="https://img.shields.io/badge/Motion-GSAP%20%2B%20Framer-88CE02?style=flat-square">
+  <a href="LICENSE"><img alt="Licença MIT" src="https://img.shields.io/badge/License-MIT-1e4d3b?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/"><strong>Abrir portfólio ao vivo →</strong></a> ·
+  <a href="#demonstração-em-movimento">Demonstração</a> ·
+  <a href="#arquitetura-e-fluxo">Arquitetura</a> ·
+  <a href="#projetos-em-destaque">Cases</a> ·
+  <a href="docs/README.md">Documentação</a>
+</p>
+
+---
 
 # EDY — GOMES
 
@@ -10,9 +31,13 @@ Uma experiência responsiva, cinematográfica e orientada a case studies — con
 
 A edição anterior está preservada na [branch archive/portfolio-v1](https://github.com/EDY075/EDY-Portfolio/tree/archive/portfolio-v1).
 
-![Home do EDY — GOMES (v2) em desktop](docs/assets/github/screenshots/desktop-01-home.webp)
+## Demonstração em movimento
 
-## Apresentação em vídeo da 1ª edição
+<p align="center">
+  <img src="docs/assets/github/portfolio-tour.gif" alt="Tour visual do Portfólio EDY — GOMES em desktop" width="880">
+</p>
+
+### Apresentação em vídeo da 1ª edição
 
 https://github.com/user-attachments/assets/7668f4da-9530-4102-8719-9fa3e71c3e60
 
@@ -75,15 +100,22 @@ O mobile recompõe tipografia, retrato, navegação e mídia para `390×844`, ma
   <img src="docs/assets/github/screenshots/mobile-04-shadowcat.webp" alt="Case study EDY SHADOWCAT em mobile" width="31%">
 </p>
 
-## Stack
+## Arquitetura e fluxo
+
+```mermaid
+flowchart LR
+  USR["Visitante (Desktop & Mobile)"] --> EDGE["Cloudflare Worker (worker.ts · 6/6 Headers)"]
+  EDGE -- "Range / MP4 Streaming" --> VID["Assets Estáticos (public/)"]
+  EDGE --> APP["Vinext App Router (app/)"]
+  APP --> COMP["Componentes Motion & GSAP (components/)"]
+  APP --> DATA["Catálogo de 16 Cases (data/)"]
+```
 
 - React 19 e TypeScript 5.9
 - Vinext 1.0 beta, Vite 8 e App Router
-- Tailwind CSS 4
-- Framer Motion 12
-- GSAP 3 com ScrollTrigger
+- Tailwind CSS 4, Framer Motion 12 e GSAP 3 (ScrollTrigger)
 - Lenis no desktop; scroll nativo no mobile
-- Cloudflare Workers no ambiente de produção
+- Cloudflare Workers no ambiente de produção (`6/6` security headers)
 
 ## Motion e UX
 
@@ -164,7 +196,13 @@ docs/         documentação e apresentação do repositório
 - Estilos e tokens: `app/globals.css`
 - Metadata global: `app/layout.tsx`
 
-## Documentação
+## Documentação organizada
 
-- [Aprendizados do projeto](docs/PROJECT_LEARNINGS.md)
-- [Playbook de design, motion, performance e QA](docs/CODEX_WEB_PROJECT_MEMORY.md)
+| Documento | O que você encontra |
+| --- | --- |
+| [docs/README.md](docs/README.md) | Índice central dos guias e relatórios em `docs/` |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Processo de publicação na Cloudflare |
+| [docs/PORTFOLIO_CURATION_2026-10-06.md](docs/PORTFOLIO_CURATION_2026-10-06.md) | Curadoria visual dos cases |
+| [docs/PORTFOLIO_REVIEW_2026-10-06.md](docs/PORTFOLIO_REVIEW_2026-10-06.md) | Revisão de escopo, responsividade e testes |
+| [docs/PROJECT_LEARNINGS.md](docs/PROJECT_LEARNINGS.md) | Aprendizados técnicos de performance e UI |
+| [Playbook de design, motion, performance e QA](docs/CODEX_WEB_PROJECT_MEMORY.md) | Regras de engenharia e qualidade visual |
