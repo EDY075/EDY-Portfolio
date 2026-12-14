@@ -279,8 +279,17 @@
 .eg-site .pf-project-grid .project-case-label { padding-top: .18rem; color: var(--eg-accent); font: 800 .8rem/1.5 var(--eg-sans); }
 .eg-site .pf-project-grid .project-link:is(:hover, :focus-visible) .project-case-label { text-decoration: underline; text-underline-offset: .22em; }
 .eg-site .pf-project-grid .project-tags { margin: 0; color: var(--pf-muted); opacity: 1; }
-.eg-site .pf-work .project-explorer { border-color: var(--pf-outline); }
-.eg-site .pf-work .project-explorer > summary { min-height: 4.25rem; margin-inline: var(--eg-gutter); font-family: var(--eg-sans); font-weight: 850; }
+.eg-site .pf-work .project-explorer { --work-paper: var(--eg-paper); border-color: var(--pf-outline); }
+.eg-site .pf-work .project-wheel-copy, .eg-site .pf-work .project-wheel-rail { background: var(--work-paper); }
+.eg-site .pf-work .project-wheel-label { font-size: clamp(2rem, min(11vw, 8svh), 5rem); }
+@media (min-width: 901px) {
+  .eg-site .pf-work .project-wheel-section:not([data-reduced-motion]) { height: max(30rem, calc(100svh - 10rem)); }
+}
+.eg-site .pf-work .project-explorer > summary { min-height: 4.25rem; margin-inline: var(--eg-gutter); padding-right: 4rem; font-family: var(--eg-sans); font-weight: 850; }
+@media (max-width: 600px) {
+  .eg-site .pf-work .project-wheel-index a { gap: .35rem; font-size: .95rem; }
+  .eg-site .pf-work .project-wheel-index .project-case-label { flex-shrink: 0; }
+}
 
 /* Competências e contato. */
 .eg-site .pf-capabilities .pf-panel li { overflow-wrap: anywhere; }

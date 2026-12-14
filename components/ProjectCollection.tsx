@@ -8,6 +8,7 @@ import { useHydratedReducedMotion } from './motion/useHydratedReducedMotion';
 
 type Stage = { width: number; height: number };
 
+const caseHref = (project: (typeof projects)[number]) => '/work/' + project.slug + (project.comparison ? '' : '#detalhes');
 const STEP = 30;
 const EASE = 0.085;
 
@@ -40,6 +41,15 @@ export function ProjectCollection() {
   const maxProgress = count;
   const activeProject = projects[active] ?? projects[0];
 
+  // Alinha a galeria depois que o módulo e a altura do círculo estão disponíveis.
+  useLayoutEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const explorer = sectionRef.current?.closest('.project-explorer');
+      if (explorer) window.dispatchEvent(new CustomEvent('edy:align-project-gallery', { detail: explorer }));
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   const metrics = useMemo(() => {
     const compact = stage.width < 600;
     const widthFactor = compact ? 0.82 : stage.width < 1000 ? 0.66 : 0.57;
@@ -50,7 +60,7 @@ export function ProjectCollection() {
     return {
       cardWidth,
       cardHeight,
-      ringRadius: cardHeight * (compact ? 0.68 : 1.14),
+      ringRadius: Math.min(stage.height * 0.416, stage.width * (compact ? 0.4 : 0.36)),
       drumRadius: cardHeight * (compact ? 1.35 : 1.55),
       perspective: Math.max(cardHeight * 2.7, 680),
     };
@@ -87,27 +97,26 @@ export function ProjectCollection() {
       const drumAngle = distance * STEP;
       const ringScale = clamp(
         (((2 * Math.PI * metrics.ringRadius) / count) * 0.78) / (metrics.cardWidth || 1),
-        0.24,
+        0.14,
         0.8,
       );
       const bow = -metrics.cardHeight * 1.78 * (1 - Math.cos(radians(drumAngle)));
+      // A área de clique acompanha o tamanho visível da capa.
+      const distanceFromFocus = Math.abs(distance);
+      const drumScale = clamp(1 - distanceFromFocus * 0.14, 0.68, 1);
       card.style.transform = [
         `translateX(${transition * bow}px)`,
         `rotateZ(${(1 - transition) * ringAngle}deg)`,
         `translateY(${-(1 - transition) * metrics.ringRadius}px)`,
         `rotateX(${transition * drumAngle}deg)`,
         `translateZ(${transition * metrics.drumRadius}px)`,
+        `scale(${ringScale * (1 - transition) + drumScale * transition})`,
       ].join(' ');
-      const distanceFromFocus = Math.abs(distance);
       card.style.opacity = transition > 0.5
         ? distanceFromFocus > 1.15 ? '0' : String(clamp(1 - distanceFromFocus * 1.1, 0.08, 1))
         : '1';
       card.style.pointerEvents = transition > 0.5 && distanceFromFocus > 0.55 ? 'none' : 'auto';
       card.style.zIndex = String(Math.round(100 - distanceFromFocus * 3));
-
-      const face = card.firstElementChild as HTMLElement | null;
-      const drumScale = clamp(1 - distanceFromFocus * 0.14, 0.68, 1);
-      if (face) face.style.transform = `scale(${ringScale * (1 - transition) + drumScale * transition})`;
     });
 
     setActive((current) => current === focused ? current : focused);
@@ -132,6 +141,7 @@ export function ProjectCollection() {
       const sectionBounds = sectionRef.current?.getBoundingClientRect();
       if (!explorer || !sectionBounds || sectionBounds.top > window.innerHeight * 0.25 || sectionBounds.bottom < window.innerHeight * 0.65) return;
       if (!explorer?.contains(event.target as Node)) return;
+      if (event.target instanceof Element && event.target.closest('.project-wheel-rail')) return;
       if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
       const direction = Math.sign(event.deltaY);
       if (!direction) return;
@@ -306,7 +316,7 @@ export function ProjectCollection() {
               <Link
                 id={`project-wheel-${index}`}
                 key={project.slug}
-                href={`/work/${project.slug}#detalhes`}
+                href={caseHref(project)}
                 prefetch={false}
                 draggable={false}
                 data-cover-src={project.image.src}
@@ -348,7 +358,7 @@ export function ProjectCollection() {
           <nav className="project-wheel-index" aria-label="Índice de todos os projetos">
             {projects.map((project, index) => (
               <Link
-                href={`/work/${project.slug}#detalhes`}
+                href={caseHref(project)}
                 prefetch={false}
                 data-cover-src={project.image.src}
                 key={project.slug}
@@ -368,7 +378,7 @@ export function ProjectCollection() {
             <span>Em foco</span>
             <h3>{activeProject.title}</h3>
             <p>{activeProject.subtitle}</p>
-            <Link href={`/work/${activeProject.slug}#detalhes`} prefetch={false} data-cover-src={activeProject.image.src}>Ver case</Link>
+            <Link href={caseHref(activeProject)} prefetch={false} data-cover-src={activeProject.image.src}>Ver case</Link>
           </div>
         </aside>
       </div>

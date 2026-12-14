@@ -428,7 +428,7 @@
   --muted: #c7cab8;
   border-color: #eef0e24d;
 }
-.eg-projects { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.eg-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .eg-projects article:nth-child(even) { margin-top: min(6vw, 5rem); }
 .eg-project-media { aspect-ratio: 8 / 5; padding: 0; }
 .eg-project-media img { object-fit: cover; }

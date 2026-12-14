@@ -1,6 +1,36 @@
 import type { CaseIdentity } from './case-identity';
 
 export const productIdentities = {
+  'edy-closet': {
+    description: 'O vermelho ilumina a coleção Código Sombrio II. No detalhe de cada peça, a luz acompanha a cor escolhida e realça o contorno do tecido.',
+    typography: 'Instrument Serif nos títulos da arara e Inter Tight nos controles, medidas e preços.',
+    colors: [
+      { name: 'Carvão', value: '#151411' },
+      { name: 'Vermelho', value: '#D82430' },
+      { name: 'Cobalto', value: '#204DD6' },
+      { name: 'Tangerina', value: '#FF8B3C' },
+      { name: 'Off-white', value: '#EEE7D8' },
+    ],
+    details: [
+      'A etiqueta de preço fica presa ao cabide e acompanha seu balanço.',
+      'As ilustrações nas costas misturam figuras mitológicas e pequenos trechos de código.',
+    ],
+  },
+  zarah: {
+    description: 'Uma linha de voz atravessa a esfera violeta. No modo ampliado, a gata ocupa o centro do mesmo círculo luminoso.',
+    typography: 'Títulos em Space e textos da interface em Segoe UI no Windows.',
+    colors: [
+      { name: 'Noite', value: '#09090E' },
+      { name: 'Violeta', value: '#9255EB' },
+      { name: 'Lavanda', value: '#D5ADFF' },
+      { name: 'Névoa', value: '#C3BCCF' },
+      { name: 'Branco', value: '#FFFFFF' },
+    ],
+    details: [
+      'As partículas da esfera mudam de ritmo quando a assistente fala.',
+      'Na conversa, cada arquivo ganha um cartão com o formato e as ações de abrir ou baixar.',
+    ],
+  },
   'colmeia-office': {
     description: 'Uma base grafite deixa a cena 3D em primeiro plano. As equipes ocupam grupos conectados ao orquestrador e os painéis de operação ficam à margem do mapa.',
     typography: 'Inter na interface, com fontes monoespaçadas do sistema para métricas e detalhes operacionais.',

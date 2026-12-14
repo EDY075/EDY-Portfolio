@@ -1,6 +1,6 @@
 'use client';
 
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useHydratedReducedMotion } from './motion/useHydratedReducedMotion';
 
 const ProjectCollection = lazy(() => import('./ProjectCollection').then(module => ({ default: module.ProjectCollection })));
@@ -15,14 +15,14 @@ export function ProjectExplorer() {
   const reduceMotion = useHydratedReducedMotion();
   const explorerRef = useRef<HTMLDetailsElement>(null);
 
-  useLayoutEffect(() => {
-    if (!open) return;
-    const frame = window.requestAnimationFrame(() => {
-      const explorer = explorerRef.current;
-      if (explorer) window.dispatchEvent(new CustomEvent('edy:align-project-gallery', { detail: explorer }));
-    });
-    return () => window.cancelAnimationFrame(frame);
-  }, [open]);
+  useEffect(() => {
+    const openGallery = () => {
+      if (window.location.hash === '#explorar-3d') setOpen(true);
+    };
+    openGallery();
+    window.addEventListener('hashchange', openGallery);
+    return () => window.removeEventListener('hashchange', openGallery);
+  }, []);
 
   useEffect(() => {
     if (!open) return;

@@ -9,6 +9,7 @@ import { CaseGallery } from '@/components/CaseGallery';
 import { NextChapter } from '@/components/NextChapter';
 import { pageSocialMetadata } from '@/lib/seo';
 import { caseIdentities } from '@/data/case-identity';
+import { CaseComparison } from '../CaseComparison';
 import { CaseDemo } from '../CaseDemo';
 import { ProjectIdentity } from '../ProjectIdentity';
 
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: project.title,
     description: project.summary,
     ...pageSocialMetadata(`/work/${project.slug}`, `${project.title} — EDY GOMES`, project.summary, project.image),
-    ...(['assistente-personalizado', 'edy-shadowcat'].includes(project.slug) ? { robots: { index: false, follow: false } } : {}),
+    ...(['zarah', 'assistente-personalizado', 'edy-shadowcat'].includes(project.slug) ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
@@ -57,7 +58,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             {project.coverNote && <p className="pf-cover-note">{project.coverNote}</p>}
           </div>
           <figure className="case-art pf-case-cover">
-            <ProjectVisual image={project.heroImage ?? project.image} sizes="(max-width: 900px) 94vw, 54vw" priority />
+            {project.comparison
+              ? <CaseComparison comparison={project.comparison} />
+              : <ProjectVisual image={project.heroImage ?? project.image} sizes="(max-width: 900px) 94vw, 54vw" priority />}
           </figure>
         </section>
 

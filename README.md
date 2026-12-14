@@ -43,7 +43,7 @@ https://github.com/user-attachments/assets/7668f4da-9530-4102-8719-9fa3e71c3e60
 
 ## Sobre o projeto
 
-EDY — GOMES é o portfólio pessoal de Edmilson Gomes. O projeto combina direção visual editorial, fotografia aprovada e capturas autênticas de produto para apresentar dezesseis cases de desenvolvimento web, automação, cibersegurança defensiva, suporte de TI e análise de dados.
+EDY — GOMES é o portfólio pessoal de Edmilson Gomes. O projeto combina direção visual editorial, fotografia aprovada e capturas autênticas de produto para apresentar dezoito cases de desenvolvimento web, automação, cibersegurança defensiva, suporte de TI e análise de dados.
 
 Desktop e mobile possuem composições próprias. A experiência preserva hierarquia, legibilidade e navegação narrativa em cada formato, sem tratar o mobile como uma simples redução do layout amplo.
 
@@ -51,6 +51,8 @@ Desktop e mobile possuem composições próprias. A experiência preserva hierar
 
 | Projeto | Categoria | Visão geral |
 |---|---|---|
+| [EDY CLOSET](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-closet) | Streetwear · Design de interação | Arara de 25 peças com troca de cor, zoom na arte e sacola. |
+| [ZARAH](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/zarah) | Inteligência artificial · Windows | Apresentação da assistente com voz, avatar 3D e criação de arquivos. |
 | [EDY Energy](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-energy) | Experiência 3D · Comércio eletrônico | Loja 3D com montagem de packs e painel demonstrativo de pedidos, estoque e lançamentos. |
 | [Colmeia Office](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/colmeia-office) | Automação de agentes · Interface 3D | Escritório 3D para acompanhar equipes de agentes de IA, aprovar entregas e controlar custos. |
 | [EDY CRM](https://github.com/EDY075/EDY-CRM) | Prospecção · Composição visual | Workspace local com briefs versionados, montagem por seção e prévias; demonstração pública com dados fictícios. |
@@ -62,7 +64,7 @@ Desktop e mobile possuem composições próprias. A experiência preserva hierar
 | [EDY RECON](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-recon) | OSINT · Python | Toolkit de reconhecimento autorizado; a distribuição pública demonstra os fluxos offline. |
 | [WAR ROOM](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/war-room) | Documentário · Threat Intelligence | 17 dossiês, 102 capítulos, cartografia e narração autorizada baseada na voz do autor. |
 
-O catálogo completo reúne dezesseis cases. A [curadoria cinematográfica](docs/PORTFOLIO_CURATION_2026-10-06.md) apresenta a seleção editorial de outubro de 2026. Os cases apresentam origem, problema, solução, funcionalidades e imagens internas, com identificação de capturas reais e artes ilustrativas.
+O catálogo completo reúne dezoito cases. A [curadoria cinematográfica](docs/PORTFOLIO_CURATION_2026-10-06.md) apresenta a seleção editorial de outubro de 2026. Os cases apresentam origem, problema, solução, funcionalidades e imagens internas, com identificação de capturas reais e artes ilustrativas.
 
 ## WAR ROOM · edição documental
 
@@ -108,7 +110,7 @@ flowchart LR
   EDGE -- "Range / MP4 Streaming" --> VID["Assets Estáticos (public/)"]
   EDGE --> APP["Vinext App Router (app/)"]
   APP --> COMP["Componentes Motion & GSAP (components/)"]
-  APP --> DATA["Catálogo de 16 Cases (data/)"]
+  APP --> DATA["Catálogo de 18 Cases (data/)"]
 ```
 
 - React 19 e TypeScript 5.9

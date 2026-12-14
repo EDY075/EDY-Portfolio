@@ -20,6 +20,8 @@ const projects = [
   { project: selectedProject('cr-fitness'), category: 'Site de cliente' },
   { project: crm, category: 'Sistemas & automação' },
   { project: selectedProject('andrea-tur'), category: 'Turismo & experiência web' },
+  { project: selectedProject('edy-closet'), category: 'Streetwear & interação' },
+  { project: selectedProject('zarah'), category: 'Voz & inteligência artificial' },
 ];
 
 const warRoomFrames = [
@@ -80,7 +82,7 @@ export function PortfolioHome({ compareHero = false, warRoomPreview }: { compare
               <article key={project.slug}>
                 <Link href={`/work/${project.slug}`} className="eg-project" prefetch={false} data-cover-src={project.image.src}>
                   <div className="eg-project-media">
-                    <ResponsiveImage {...project.image} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 24vw" />
+                    <ResponsiveImage {...project.image} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 32vw" />
                   </div>
                   <div className="eg-project-copy">
                     <p className="eg-eyebrow">{category}</p>

@@ -19,12 +19,12 @@ const sections = [
   { id: 'trabalhos-reais', title: 'Projetos de clientes', intro: 'Sites, aplicativos e automações desenvolvidos para clientes.', items: clientProjects },
 ] as const;
 
-const clientSites = new Set(['cr-fitness', 'andrea-tur']);
+const projectSites = new Set(['edy-closet', 'cr-fitness', 'andrea-tur']);
 const orbitProjects = projects.map(({ slug, title, image, links }) => ({
   slug,
   title,
   image,
-  siteHref: clientSites.has(slug) ? links?.[0]?.href : undefined,
+  siteHref: projectSites.has(slug) ? links?.[0]?.href : undefined,
 }));
 
 export default function WorkPage() {

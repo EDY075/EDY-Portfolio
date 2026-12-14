@@ -1,4 +1,12 @@
 {
+  "/images/projects/covers/edy-closet-992.webp": {
+    "avif": "/images/projects/covers/edy-closet-640.avif 640w, /images/projects/covers/edy-closet-992.avif 992w",
+    "webp": "/images/projects/covers/edy-closet-640.webp 640w, /images/projects/covers/edy-closet-992.webp 992w"
+  },
+  "/images/projects/covers/zarah-1120.webp": {
+    "avif": "/images/projects/covers/zarah-640.avif 640w, /images/projects/covers/zarah-1120.avif 1120w",
+    "webp": "/images/projects/covers/zarah-640.webp 640w, /images/projects/covers/zarah-1120.webp 1120w"
+  },
   "/images/projects/covers/colmeia-office-1024.webp": {
     "avif": "/images/projects/covers/colmeia-office-640.avif 640w, /images/projects/covers/colmeia-office-1024.avif 1024w",
     "webp": "/images/projects/covers/colmeia-office-640.webp 640w, /images/projects/covers/colmeia-office-1024.webp 1024w"

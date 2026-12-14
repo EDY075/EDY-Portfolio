@@ -55,7 +55,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 14.7%;
+  width: 13%;
   transform: var(--pf-orbit-transform);
   z-index: var(--pf-orbit-depth);
 }

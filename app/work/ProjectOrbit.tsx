@@ -17,7 +17,7 @@ const slideDuration = 2600;
 const stepDuration = 520;
 const spotlight = .14;
 const compactOrbitQuery = '(max-width: 600px), (hover: none) and (pointer: coarse)';
-const coverSizes = '(max-width: 600px) 37vw, (hover: none) and (pointer: coarse) 256px, (max-width: 1050px) min(14.7vw, 111px), 8vw';
+const coverSizes = '(max-width: 600px) 37vw, (hover: none) and (pointer: coarse) 256px, (max-width: 1050px) min(13vw, 98px), 8vw';
 const coverSources: Partial<Record<string, string>> = orbitCovers;
 
 const samples = Array.from({ length: segments + 1 }, (_, index) => {

@@ -46,6 +46,12 @@ export type Project = {
   caseImageContext?: string;
   caseGallery?: CaseSlide[];
   heroImage?: ProjectImage;
+  comparison?: {
+    initialSplit: number;
+    label: string;
+    left: { name: string; image: ProjectImage };
+    right: { name: string; image: ProjectImage };
+  };
   demo?: CaseDemo;
 };
 
@@ -74,6 +80,68 @@ export const crmProject: Project = {
 };
 
 const operationalProjects: Project[] = [
+{
+    slug: 'edy-closet', title: 'EDY CLOSET', displayTitle: 'CLOSET',
+    subtitle: 'Uma arara de streetwear com 25 estampas para explorar pelo toque.',
+    summary: 'Arraste os cabides, escolha uma peça e vire para descobrir a ilustração nas costas. No moletom Oni, um trecho de código divide espaço com uma máscara japonesa. Ao trocar a cor, a luz do cenário acompanha o tecido.',
+    origin: 'Queria trazer para o celular o gesto de procurar uma peça na arara. Na coleção Código Sombrio II, o pequeno monograma no peito guarda a surpresa para a hora de virar a camiseta.',
+    status: 'Vitrine interativa disponível no navegador.',
+    keywords: ['Streetwear', 'Design de interação'],
+    features: ['11 camisetas oversized, 12 moletons e 2 jaquetas', 'Navegação por arrasto, toque ou teclado', 'Frente e costas com ampliação de até 5×', 'Cinco opções de cor e tamanhos do P ao GG', 'Sacola com a combinação de peça, cor e tamanho'],
+    stack: ['JavaScript', 'CSS', 'SVG', 'HTML', 'Web Animations API', 'Cloudflare Workers'],
+    problem: 'Como dar espaço para os detalhes da estampa sem obrigar a pessoa a voltar ao catálogo a cada troca de peça?',
+    solution: 'Os cabides deslizam na direção do gesto. Na própria página da peça, é possível passar à próxima, girar a roupa ou ampliar a arte. Uma miniatura acompanha a escolha até a sacola.',
+    outcome: 'O site e o código estão disponíveis para exploração. A sacola funciona como demonstração e não processa pagamentos.',
+    links: [
+      { label: 'Explorar a arara', href: 'https://edy-closet.edy-scanurl-family-worker.workers.dev/' },
+      { label: 'Ver código no GitHub', href: 'https://github.com/EDY075/edy-closet' },
+    ],
+    image: { src: '/images/projects/covers/edy-closet-992.webp', alt: 'Relíquia, Oni e Fenrir lado a lado na arara da EDY CLOSET', width: 992, height: 620 },
+    comparison: {
+      initialSplit: 50,
+      label: 'Comparar as cores do moletom Oni',
+      left: { name: 'Preto', image: { src: '/images/projects/cases/edy-closet-oni-original.webp', alt: 'Moletom Oni preto sob luz vermelha', width: 1440, height: 900 } },
+      right: { name: 'Cobalto', image: { src: '/images/projects/cases/edy-closet-oni-cobalto.webp', alt: 'O mesmo moletom azul sob luz cobalto', width: 1440, height: 900 } },
+    },
+    caseImage: { src: '/images/projects/cases/edy-closet-arara.webp', alt: 'Arara com o moletom Oni virado para mostrar a estampa', width: 1600, height: 900 },
+    caseImageTitle: 'A arara em movimento',
+    caseImageContext: 'Os cabides vizinhos ficam de perfil. A peça escolhida gira para mostrar a arte sem perder o lugar na coleção.',
+    caseGallery: [
+      { title: 'Relíquia em off-white', caption: 'O fundo vermelho destaca a silhueta e as dobras da camiseta. A seleção de tamanho mostra as medidas de peito e comprimento.', image: { src: '/images/projects/cases/edy-closet-reliquia.webp', alt: 'Página da camiseta Relíquia com opções de cor e tamanho', width: 1600, height: 900 } },
+      { title: 'A máscara de Oni', caption: 'O zoom aproxima os traços da máscara, as cordas vermelhas e as letras impressas no tecido.', image: { src: '/images/projects/cases/edy-closet-zoom.webp', alt: 'Detalhe da ilustração do moletom Oni com o zoom da loja aberto', width: 1600, height: 900 } },
+      { title: 'Medusa no celular', caption: 'Ao escolher off-white, a iluminação da vitrine muda junto com a peça. O botão de virar continua ao alcance do polegar.', image: { src: '/images/projects/cases/edy-closet-medusa.webp', alt: 'Camiseta Medusa na tela de seleção de cor do celular', width: 780, height: 1688 } },
+      { title: 'Da arara à sacola', caption: 'A sacola abre sobre a vitrine e mostra a peça na cor escolhida, o tamanho e o total.', image: { src: '/images/projects/cases/edy-closet-sacola.webp', alt: 'Sacola no celular com a camiseta Medusa', width: 780, height: 1688 } },
+    ],
+  },
+  {
+    slug: 'zarah', title: 'ZARAH', displayTitle: 'ZARAH',
+    subtitle: 'Uma assistente para Windows que ouve em português e entrega arquivos na conversa.',
+    summary: '“Transforme essa planilha em PDF.” Na ZARAH, o pedido e o arquivo pronto ficam na mesma conversa. Dá para ditar a próxima tarefa, compartilhar uma janela para pedir ajuda e retomar o projeto com outro perfil de IA.',
+    origin: 'A personalidade da assistente veio da Zara, minha gata. Até a saudação “Oi, pai Ed” nasceu dessa relação. O avatar em 3D divide a tela com uma esfera de partículas que reage à fala.',
+    status: 'Windows 10 e 11 · Apresentação interativa',
+    keywords: ['Voz e visão', 'Inteligência artificial'],
+    features: ['Ditado em português brasileiro e conversa por voz', 'Esfera de partículas e avatar da Zara em 3D', 'Leitura de uma janela escolhida pelo usuário', 'Criação de planilhas e conversão para PDF', 'Histórico local e troca de perfil de IA no mesmo projeto'],
+    stack: ['C#', 'WebGL 2', 'JavaScript', '.NET Framework', 'Node.js', 'IndexedDB'],
+    problem: 'Uma tarefa que começa por voz pode depender de uma janela aberta, de uma planilha e de uma conversa anterior. Como manter esse contexto ao mudar de ferramenta?',
+    solution: 'O projeto reúne anexos e conversas no dispositivo. A pessoa escolhe a janela que deseja compartilhar, revisa a ação proposta e recebe os arquivos no próprio chat.',
+    outcome: 'A apresentação mostra o aplicativo para Windows com dados de demonstração. O código e o instalador são privados. Recursos de IA dependem do provedor configurado.',
+    links: [],
+    image: { src: '/images/projects/covers/zarah-1120.webp', alt: 'Esfera violeta de partículas da ZARAH em fundo escuro', width: 1120, height: 700 },
+    comparison: {
+      initialSplit: 24,
+      label: 'Comparar os modos visuais da ZARAH',
+      left: { name: 'Esfera', image: { src: '/images/projects/covers/zarah-1120.webp', alt: 'Esfera de partículas em modo ampliado', width: 1120, height: 700 } },
+      right: { name: 'Zara 3D', image: { src: '/images/projects/cases/zarah-avatar.webp', alt: 'Avatar da gata Zara dentro do círculo violeta', width: 1056, height: 660 } },
+    },
+    caseImage: { src: '/images/projects/cases/zarah-conversa.webp', alt: 'Tela inicial da ZARAH com a saudação Oi, pai Ed', width: 1366, height: 768 },
+    caseImageTitle: 'Uma voz familiar',
+    caseImageContext: 'O campo de conversa reúne texto, voz e anexos. Acima dele, a esfera pulsa em repouso e reage à fala.',
+    caseGallery: [
+      { title: 'Da planilha ao PDF', caption: 'Depois de criar a planilha, basta pedir a conversão. O PDF de despesas aparece na conversa, pronto para abrir ou salvar.', image: { src: '/images/projects/cases/zarah-pdf.webp', alt: 'Pedido de conversão da planilha e resposta com o arquivo Despesas mensais.pdf', width: 950, height: 640 } },
+      { title: 'Chamar pelo nome', caption: 'A escuta por nome tem duração definida pelo usuário. A tela mostra quando o microfone está ativo e como interromper a escuta.', image: { src: '/images/projects/cases/zarah-voz.webp', alt: 'Configuração do reconhecimento de voz em português por tempo limitado', width: 1137, height: 738 } },
+      { title: 'A Zara que inspirou o projeto', caption: 'A foto da Zara na apresentação original da assistente. A gata também ganhou uma versão em 3D no modo ampliado.', image: { src: '/images/projects/cases/zarah-origem.webp', alt: 'Capa da ZARAH com a fotografia da gata Zara', width: 1600, height: 576 } },
+    ],
+  },
   {
     slug: 'colmeia-office', title: 'Colmeia Office', displayTitle: 'Colmeia Office',
     origin: 'O projeto nasceu para reunir equipes de agentes de IA em um escritório visual, com papéis definidos, revisão das entregas e acompanhamento dos gastos de modelos.',
@@ -449,7 +517,7 @@ const selectProjects = (slugs: string[]): Project[] => slugs.map((slug) => {
 });
 
 export const featuredProjects = selectProjects([
-  'edy-energy', 'colmeia-office', 'edy-crm', 'edy-soc-analytics',
+  'edy-closet', 'zarah', 'edy-energy', 'colmeia-office', 'edy-crm', 'edy-soc-analytics',
   'edy-shadowcat', 'edy-recon', 'war-room',
 ]);
 export const technicalProjects = selectProjects([
