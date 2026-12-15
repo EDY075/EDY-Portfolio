@@ -2,18 +2,18 @@ import type { CaseIdentity } from './case-identity';
 
 export const productIdentities = {
   'edy-closet': {
-    description: 'O vermelho ilumina a coleção Código Sombrio II. No detalhe de cada peça, a luz acompanha a cor escolhida e realça o contorno do tecido.',
-    typography: 'Instrument Serif nos títulos da arara e Inter Tight nos controles, medidas e preços.',
+    description: 'Em Código Sombrio III, o fundo de estúdio em carvão concentra a atenção na silhueta. O carmim do Corvo de Aço reaparece nas mangas e nas costas. No off-white, os contornos da estampa ganham tinta em grafite.',
+    typography: 'Instrument Serif nos títulos e Arial nos controles, tamanhos e preços.',
     colors: [
-      { name: 'Carvão', value: '#151411' },
-      { name: 'Vermelho', value: '#D82430' },
-      { name: 'Cobalto', value: '#204DD6' },
-      { name: 'Tangerina', value: '#FF8B3C' },
-      { name: 'Off-white', value: '#EEE7D8' },
+      { name: 'Carvão', value: '#101011' },
+      { name: 'Carmim', value: '#60212E' },
+      { name: 'Azul profundo', value: '#1B3656' },
+      { name: 'Off-white', value: '#F1EDE2' },
+      { name: 'Tinta grafite', value: '#292722' },
     ],
     details: [
-      'A etiqueta de preço fica presa ao cabide e acompanha seu balanço.',
-      'As ilustrações nas costas misturam figuras mitológicas e pequenos trechos de código.',
+      'A composição em camadas preserva a posição das mãos, a barra da blusa e o encaixe entre calça e tênis.',
+      'Os traços das estampas recebem tintas claras ou escuras conforme o tecido escolhido.',
     ],
   },
   zarah: {

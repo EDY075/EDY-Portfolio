@@ -54,8 +54,8 @@ export default function WorkPage() {
                 <p>{intro}</p>
               </div>
               <div className="project-grid pf-project-grid">
-                {items.map(({ slug, title, subtitle, keywords, image }, index) => (
-                  <ProjectCard key={slug} project={{ slug, title, subtitle, keywords, image }} index={index + sectionIndex * 3} sequence />
+                {items.map(({ slug, title, subtitle, keywords, image, previewVideo }, index) => (
+                  <ProjectCard key={slug} project={{ slug, title, subtitle, keywords, image, previewVideo }} index={index + sectionIndex * 3} sequence />
                 ))}
               </div>
             </section>

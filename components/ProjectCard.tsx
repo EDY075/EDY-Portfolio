@@ -13,7 +13,7 @@ const hoverPreviewQuery = '(hover: hover) and (pointer: fine) and (prefers-reduc
 const hoverDelay = 120;
 const viewportPlaybackLimit = 4650;
 
-type CardProject = Pick<Project, 'slug' | 'title' | 'subtitle' | 'keywords' | 'image'>;
+type CardProject = Pick<Project, 'slug' | 'title' | 'subtitle' | 'keywords' | 'image' | 'previewVideo'>;
 
 export function ProjectCard({ project, index = 0, sequence = false }: { project: CardProject; index?: number; sequence?: boolean }) {
   const preview = useProjectPreview();
@@ -111,7 +111,7 @@ export function ProjectCard({ project, index = 0, sequence = false }: { project:
           key={mode}
           ref={player}
           className="project-card-preview-video"
-          src={`/media/project-previews/${slug}.mp4?v=2`}
+          src={project.previewVideo ?? `/media/project-previews/${slug}.mp4?v=2`}
           preload="none"
           muted
           playsInline

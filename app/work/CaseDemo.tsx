@@ -27,9 +27,11 @@ export function CaseDemo({ demo }: { demo: CaseDemoContent }) {
         <track kind="captions" src={demo.captions} srcLang="pt-BR" label="Português (Brasil)" />
         Seu navegador não conseguiu reproduzir o vídeo. <a href={demo.src}>Abrir o vídeo</a>.
       </video>
-      <p className="pf-case-demo-credit">
-        Música: {demo.music.title}, {demo.music.artist} (<a href={demo.music.licenseHref} target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
-      </p>
+      {demo.music && (
+        <p className="pf-case-demo-credit">
+          Música: {demo.music.title}, {demo.music.artist} (<a href={demo.music.licenseHref} target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
+        </p>
+      )}
     </section>
   );
 }

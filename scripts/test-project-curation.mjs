@@ -44,7 +44,11 @@ for (const slug of ['edy-closet', 'zarah']) {
   assert.equal(left.image.width / left.image.height, right.image.width / right.image.height);
   for (const { image } of [left, right]) await fs.access(new URL('../public' + image.src, import.meta.url));
 }
-assert.equal(data.getProject('edy-closet').links[0].href, 'https://edy-closet.edy-scanurl-family-worker.workers.dev/');
+const closet = data.getProject('edy-closet');
+assert.equal(closet.links[0].href, 'https://edy-closet-360.edy-scanurl-family-worker.workers.dev/');
+for (const asset of [closet.previewVideo, closet.demo.src, closet.demo.poster, closet.demo.captions]) {
+  await fs.access(new URL('../public' + asset, import.meta.url));
+}
 const raquel = data.getProject('raquel-web');
 assert(raquel.demo.src.startsWith('/media/raquel-web/'));
 assert.match(raquel.demo.description, /dados fictícios/);

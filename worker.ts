@@ -1,6 +1,6 @@
 import app from 'vinext/server/fetch-handler';
 
-const demoPath = '/media/raquel-web/demo.mp4';
+const demoPaths = new Set(['/media/raquel-web/demo.mp4', '/media/edy-closet/demo.mp4']);
 const maintenancePath = '/fora-do-ar';
 
 interface Env {
@@ -73,7 +73,7 @@ const worker = {
     if (read && (pathname === maintenancePath || pathname === maintenancePath + '/')) {
       return serveMaintenance(request, env);
     }
-    if (read && pathname === demoPath) return serveVideo(request, env);
+    if (read && demoPaths.has(pathname)) return serveVideo(request, env);
 
     const navigation = read && request.headers.get('RSC') !== '1' && (
       request.mode === 'navigate' || request.headers.get('Accept')?.includes('text/html')

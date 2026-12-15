@@ -21,7 +21,7 @@ export type CaseDemo = {
   src: string;
   poster: string;
   captions: string;
-  music: { title: string; artist: string; licenseHref: string };
+  music?: { title: string; artist: string; licenseHref: string };
 };
 
 export type Project = {
@@ -41,6 +41,7 @@ export type Project = {
   outcome: string;
   links: { label: string; href: string }[];
   image: ProjectImage;
+  previewVideo?: string;
   caseImage?: ProjectImage;
   caseImageTitle?: string;
   caseImageContext?: string;
@@ -81,36 +82,51 @@ export const crmProject: Project = {
 
 const operationalProjects: Project[] = [
 {
-    slug: 'edy-closet', title: 'EDY CLOSET', displayTitle: 'CLOSET',
-    subtitle: 'Uma arara de streetwear com 25 estampas para explorar pelo toque.',
-    summary: 'Arraste os cabides, escolha uma peça e vire para descobrir a ilustração nas costas. No moletom Oni, um trecho de código divide espaço com uma máscara japonesa. Ao trocar a cor, a luz do cenário acompanha o tecido.',
-    origin: 'Queria trazer para o celular o gesto de procurar uma peça na arara. Na coleção Código Sombrio II, o pequeno monograma no peito guarda a surpresa para a hora de virar a camiseta.',
-    status: 'Vitrine interativa disponível no navegador.',
-    keywords: ['Streetwear', 'Design de interação'],
-    features: ['11 camisetas oversized, 12 moletons e 2 jaquetas', 'Navegação por arrasto, toque ou teclado', 'Frente e costas com ampliação de até 5×', 'Cinco opções de cor e tamanhos do P ao GG', 'Sacola com a combinação de peça, cor e tamanho'],
-    stack: ['JavaScript', 'CSS', 'SVG', 'HTML', 'Web Animations API', 'Cloudflare Workers'],
-    problem: 'Como dar espaço para os detalhes da estampa sem obrigar a pessoa a voltar ao catálogo a cada troca de peça?',
-    solution: 'Os cabides deslizam na direção do gesto. Na própria página da peça, é possível passar à próxima, girar a roupa ou ampliar a arte. Uma miniatura acompanha a escolha até a sacola.',
-    outcome: 'O site e o código estão disponíveis para exploração. A sacola funciona como demonstração e não processa pagamentos.',
-    links: [
-      { label: 'Explorar a arara', href: 'https://edy-closet.edy-scanurl-family-worker.workers.dev/' },
-      { label: 'Ver código no GitHub', href: 'https://github.com/EDY075/edy-closet' },
+    slug: 'edy-closet', title: 'EDY CLOSET 2.0', displayTitle: 'CLOSET',
+    subtitle: 'Provador digital da coleção Código Sombrio III.',
+    summary: 'Um provador de streetwear para combinar jaquetas, moletons e camisetas com calças e tênis. A Jaqueta Corvo de Aço abre a coleção. O giro revela a estampa das costas e o zoom aproxima os traços que mudam de contraste conforme a cor do tecido.',
+    origin: 'O projeto começou como uma arara digital. Em Código Sombrio III, a mesma ideia virou um provador de corpo inteiro, com espaço para explorar o caimento, montar conjuntos e compartilhar uma combinação.',
+    status: 'Provador interativo publicado. A sacola tem caráter demonstrativo.',
+    keywords: ['Streetwear', 'Provador digital', 'Design de interação'],
+    features: [
+      '27 peças de cima, 27 calças e 27 pares de tênis',
+      'Seis cores nas partes de cima e quatro variações nos complementos',
+      'Frente, costas e dois perfis com zoom por região',
+      'Doze sugestões de look editáveis',
+      'Links que preservam a combinação escolhida',
+      'Favoritos, sugestão de tamanho e sacola demonstrativa',
     ],
-    image: { src: '/images/projects/covers/edy-closet-992.webp', alt: 'Relíquia, Oni e Fenrir lado a lado na arara da EDY CLOSET', width: 992, height: 620 },
+    stack: ['HTML', 'CSS', 'JavaScript', 'Canvas 2D', 'SVG', 'Service Worker', 'Cloudflare Workers'],
+    problem: 'A estampa, o caimento e o encaixe das peças mudam conforme a cor e o ângulo. A interface precisava manter essas escolhas juntas enquanto a pessoa experimentava o look.',
+    solution: 'O provador compõe blusa, calça e tênis em camadas. As peças são alinhadas nas quatro vistas e a renderização adapta a tinta ao tecido. O link compartilhável guarda as escolhas e abre o look no mesmo ângulo.',
+    outcome: 'A coleção pode ser explorada no navegador em computador ou celular. A experiência inclui filtros, zoom, montagem de looks e uma sacola demonstrativa.',
+    links: [
+      { label: 'Abrir o provador', href: 'https://edy-closet-360.edy-scanurl-family-worker.workers.dev/' },
+      { label: 'Experimentar o Corvo de Aço', href: 'https://edy-closet-360.edy-scanurl-family-worker.workers.dev/?peca=1&cor=offwhite&lado=costas&look=1-8&giro=6&aba=pecas&zoom=1' },
+    ],
+    image: { src: '/images/projects/covers/edy-closet-2-1600.webp', alt: 'Jaqueta Corvo de Aço em off-white, de costas, no provador Código Sombrio III', width: 1600, height: 1000 },
+    previewVideo: '/media/project-previews/edy-closet-2.mp4',
     comparison: {
       initialSplit: 50,
-      label: 'Comparar as cores do moletom Oni',
-      left: { name: 'Preto', image: { src: '/images/projects/cases/edy-closet-oni-original.webp', alt: 'Moletom Oni preto sob luz vermelha', width: 1440, height: 900 } },
-      right: { name: 'Cobalto', image: { src: '/images/projects/cases/edy-closet-oni-cobalto.webp', alt: 'O mesmo moletom azul sob luz cobalto', width: 1440, height: 900 } },
+      label: 'Comparar duas cores da Jaqueta Corvo de Aço',
+      left: { name: 'Preto e carmim', image: { src: '/images/projects/cases/edy-closet-2-corvo-original.webp', alt: 'Corvo de Aço de costas em preto e carmim, com traços claros', width: 1440, height: 900 } },
+      right: { name: 'Off-white', image: { src: '/images/projects/cases/edy-closet-2-corvo-offwhite.webp', alt: 'Corvo de Aço de costas em off-white, com a estampa em grafite', width: 1440, height: 900 } },
     },
-    caseImage: { src: '/images/projects/cases/edy-closet-arara.webp', alt: 'Arara com o moletom Oni virado para mostrar a estampa', width: 1600, height: 900 },
-    caseImageTitle: 'A arara em movimento',
-    caseImageContext: 'Os cabides vizinhos ficam de perfil. A peça escolhida gira para mostrar a arte sem perder o lugar na coleção.',
+    demo: {
+      title: 'Demonstração do provador EDY CLOSET 2.0',
+      description: 'Gravação do provador em computador e celular. Veja a peça girar, acompanhe a troca de cor e explore como a blusa, a calça e o tênis formam um look.',
+      src: '/media/edy-closet/demo.mp4',
+      poster: '/media/edy-closet/poster.webp',
+      captions: '/media/edy-closet/demo-ptbr.vtt',
+    },
+    caseImage: { src: '/images/projects/cases/edy-closet-2-vitrine.webp', alt: 'Tela inicial da coleção Código Sombrio III com filtros e a Jaqueta Corvo de Aço', width: 1440, height: 900, fit: 'contain' },
+    caseImageTitle: 'Código Sombrio III',
+    caseImageContext: 'A vitrine abre na Jaqueta Corvo de Aço. O catálogo permite alternar entre jaquetas, moletons e camisetas.',
     caseGallery: [
-      { title: 'Relíquia em off-white', caption: 'O fundo vermelho destaca a silhueta e as dobras da camiseta. A seleção de tamanho mostra as medidas de peito e comprimento.', image: { src: '/images/projects/cases/edy-closet-reliquia.webp', alt: 'Página da camiseta Relíquia com opções de cor e tamanho', width: 1600, height: 900 } },
-      { title: 'A máscara de Oni', caption: 'O zoom aproxima os traços da máscara, as cordas vermelhas e as letras impressas no tecido.', image: { src: '/images/projects/cases/edy-closet-zoom.webp', alt: 'Detalhe da ilustração do moletom Oni com o zoom da loja aberto', width: 1600, height: 900 } },
-      { title: 'Medusa no celular', caption: 'Ao escolher off-white, a iluminação da vitrine muda junto com a peça. O botão de virar continua ao alcance do polegar.', image: { src: '/images/projects/cases/edy-closet-medusa.webp', alt: 'Camiseta Medusa na tela de seleção de cor do celular', width: 780, height: 1688 } },
-      { title: 'Da arara à sacola', caption: 'A sacola abre sobre a vitrine e mostra a peça na cor escolhida, o tamanho e o total.', image: { src: '/images/projects/cases/edy-closet-sacola.webp', alt: 'Sacola no celular com a camiseta Medusa', width: 780, height: 1688 } },
+      { title: 'Montar look', caption: 'As sugestões de conjunto já combinam três peças. Cada item pode ser trocado separadamente.', image: { src: '/images/projects/cases/edy-closet-2-outfits.webp', alt: 'Montar look com o corpo inteiro e as opções de conjunto na lateral', width: 1440, height: 900, fit: 'contain' } },
+      { title: 'O corvo em off-white', caption: 'A tinta em grafite separa as penas do tecido claro e mantém os detalhes em vermelho.', image: { src: '/images/projects/cases/edy-closet-2-estampa.webp', alt: 'Zoom na estampa do Corvo de Aço em off-white', width: 1440, height: 900, fit: 'contain' } },
+      { title: 'A coleção em quatro vistas', caption: 'O giro permite comparar frente, costas e perfis da mesma peça sem sair do provador.', image: { src: '/images/projects/cases/edy-closet-2-giro.webp', alt: 'Jaqueta Corvo de Aço de perfil, com o controle das quatro vistas', width: 1440, height: 900, fit: 'contain' } },
+      { title: 'Provador no celular', caption: 'O look continua aberto enquanto a pessoa gira a peça, escolhe uma cor e aproxima a estampa.', image: { src: '/images/projects/cases/edy-closet-2-celular.webp', alt: 'Corvo de Aço off-white no provador em tela de celular', width: 390, height: 844, fit: 'contain' } },
     ],
   },
   {

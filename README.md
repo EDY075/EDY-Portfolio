@@ -51,7 +51,7 @@ Desktop e mobile possuem composições próprias. A experiência preserva hierar
 
 | Projeto | Categoria | Visão geral |
 |---|---|---|
-| [EDY CLOSET](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-closet) | Streetwear · Design de interação | Arara de 25 peças com troca de cor, zoom na arte e sacola. |
+| [EDY CLOSET 2.0](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-closet) | Streetwear · Provador digital | Código Sombrio III, com montagem de looks, quatro vistas e vídeo de demonstração. |
 | [ZARAH](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/zarah) | Inteligência artificial · Windows | Apresentação da assistente com voz, avatar 3D e criação de arquivos. |
 | [EDY Energy](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-energy) | Experiência 3D · Comércio eletrônico | Loja 3D com montagem de packs e painel demonstrativo de pedidos, estoque e lançamentos. |
 | [Colmeia Office](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/colmeia-office) | Automação de agentes · Interface 3D | Escritório 3D para acompanhar equipes de agentes de IA, aprovar entregas e controlar custos. |
