@@ -1,6 +1,6 @@
 import app from 'vinext/server/fetch-handler';
 
-const demoPaths = new Set(['/media/raquel-web/demo.mp4', '/media/edy-closet/demo.mp4']);
+const demoPaths = new Set(['/media/raquel-web/demo.mp4', '/media/edy-closet/demo.mp4', '/media/edy-enterprise/demo.mp4']);
 const maintenancePath = '/fora-do-ar';
 
 interface Env {

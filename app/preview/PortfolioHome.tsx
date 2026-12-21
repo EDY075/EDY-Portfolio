@@ -19,6 +19,7 @@ const projects = [
   { project: warRoom, category: 'Pesquisa & documentário' },
   { project: selectedProject('cr-fitness'), category: 'Site de cliente' },
   { project: crm, category: 'Sistemas & automação' },
+  { project: selectedProject('edy-enterprise'), category: 'ERP & gestão empresarial' },
   { project: selectedProject('andrea-tur'), category: 'Turismo & experiência web' },
   { project: selectedProject('edy-closet'), category: 'Streetwear & interação' },
   { project: selectedProject('zarah'), category: 'Voz & inteligência artificial' },

@@ -18,7 +18,7 @@ const localBindingConfig = {
   main: './worker.ts',
   assets: {
     binding: 'ASSETS',
-    run_worker_first: ['/media/raquel-web/demo.mp4', '/media/edy-closet/demo.mp4'],
+    run_worker_first: ['/media/raquel-web/demo.mp4', '/media/edy-closet/demo.mp4', '/media/edy-enterprise/demo.mp4'],
   },
   compatibility_flags: ['nodejs_compat'],
   vars: publicVars,

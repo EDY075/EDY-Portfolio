@@ -81,6 +81,35 @@ export const crmProject: Project = {
 };
 
 const operationalProjects: Project[] = [
+  {
+    slug: 'edy-enterprise', title: 'EDY Enterprise', displayTitle: 'Enterprise',
+    subtitle: 'Uma fatura de 100 unidades. Uma entrega de 95.',
+    summary: 'ERP de distribuição que conecta compras, conferência física, estoque e financeiro. Na demonstração, você assume cada perfil e decide como tratar uma entrega parcial.',
+    origin: 'Escolhi o pedido PC-1048 como fio condutor. A diferença de cinco mouses entre a nota e a entrega afeta tanto o saldo do depósito quanto o valor que o financeiro pode liberar.',
+    status: 'Demonstração interativa',
+    keywords: ['ERP', 'Gestão empresarial', 'Estoque', 'Financeiro'],
+    features: ['Conferência e aprovação de entregas parciais', 'Conciliação entre pedido, nota e estoque', 'Pedidos de venda e recebimentos parciais', 'Orçamento por centro de custo e relatórios em PDF e Excel'],
+    stack: ['TypeScript', 'React', 'PostgreSQL', 'Fastify', 'Docker', 'Playwright'],
+    problem: 'Um fornecedor faturou 100 unidades a R$ 79,90. Se apenas 95 chegaram, como registrar a entrada sem liberar o valor inteiro da fatura?',
+    solution: 'Separei a conferência, o aceite e a liberação financeira. O gestor aprova a quantidade recebida e o sistema compara o acumulado com a nota. A cada ação, a versão de servidor registra o perfil responsável e a filial.',
+    outcome: 'No cenário de teste, o estoque recebe 95 unidades e a fatura de R$ 7.990,00 permanece bloqueada. Após a entrega das cinco restantes, o título fica disponível para liberação. A versão pública usa dados fictícios isolados na aba. Os conectores Protheus e Fluig aguardam homologação externa.',
+    links: [
+      { label: 'Testar o ERP', href: 'https://edy075.github.io/EDY-Enterprise/' },
+      { label: 'Ver código no GitHub', href: 'https://github.com/EDY075/EDY-Enterprise' },
+    ],
+    image: { src: '/media/edy-enterprise/dashboard.webp', alt: 'Visão executiva com vendas, movimento de caixa e orçamento mensal', width: 1440, height: 900 },
+    demo: {
+      title: 'O pedido PC-1048 no EDY Enterprise',
+      description: 'Acompanhe o aceite de 95 unidades, o bloqueio da fatura e a conciliação após a entrega complementar.',
+      src: '/media/edy-enterprise/demo.mp4', poster: '/media/edy-enterprise/poster.webp', captions: '/media/edy-enterprise/demo-ptbr.vtt',
+      music: { title: 'Business Moves Vol. 10, trecho editado', artist: 'Sascha Ende', licenseHref: 'https://creativecommons.org/licenses/by/4.0/' },
+    },
+    caseGallery: [
+      { title: 'Entrada por XML', caption: 'O financeiro compara os itens do XML com a compra PC-1048 antes de registrar a fatura.', image: { src: '/media/edy-enterprise/xml.webp', alt: 'Conferência da nota fictícia de 100 mouses', width: 1440, height: 900, fit: 'contain' } },
+      { title: 'Pedidos de venda', caption: 'O faturamento baixa o estoque e gera um saldo que pode ser recebido em parcelas.', image: { src: '/media/edy-enterprise/sales.webp', alt: 'Tabela de pedidos de venda e saldos em aberto', width: 1440, height: 900, fit: 'contain' } },
+      { title: 'Orçamento por centro', caption: 'Cada área acompanha o limite mensal e o valor disponível para novos lançamentos.', image: { src: '/media/edy-enterprise/budgets.webp', alt: 'Orçamentos de logística, comercial e tecnologia', width: 1440, height: 900, fit: 'contain' } },
+    ],
+  },
 {
     slug: 'edy-closet', title: 'EDY CLOSET 2.0', displayTitle: 'CLOSET',
     subtitle: 'Provador digital da coleção Código Sombrio III.',
@@ -533,6 +562,7 @@ const selectProjects = (slugs: string[]): Project[] => slugs.map((slug) => {
 });
 
 export const featuredProjects = selectProjects([
+  'edy-enterprise',
   'edy-closet', 'zarah', 'edy-energy', 'colmeia-office', 'edy-crm', 'edy-soc-analytics',
   'edy-shadowcat', 'edy-recon', 'war-room',
 ]);
