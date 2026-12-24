@@ -718,7 +718,7 @@
   }
 }
 
-.lb-home[data-playback='playing'] .lb-repeat {
+.lb-home[data-live] .lb-repeat {
   visibility: hidden;
 }
 .lb-home .eg-work-heading .lb-selection .lb-pointer {

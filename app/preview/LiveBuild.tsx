@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowDown, RotateCcw } from 'lucide-react';
+import { HomeEntry } from '@/components/HomeEntry';
 import { ResponsiveImage } from '@/components/ResponsiveImage';
 import { PORTRAIT_IMAGE } from './PreviewHero';
 import './hero-comparison.css';
@@ -24,7 +25,21 @@ const agents: Record<string, string> = {
 const heroDuration = 10800;
 const visitKey = 'edy-intro-v3-complete';
 
+const releaseMs = 520;
+let completedHere = false;
+
 function visited() {
+  // Reabrir ou recarregar a raiz inicia outra apresentação. Voltar por um link interno preserva a sessão.
+  if (completedHere) return true;
+  const navigation = performance.getEntriesByType('navigation')[0] as
+    | PerformanceNavigationTiming
+    | undefined;
+  if (
+    navigation &&
+    navigation.type !== 'back_forward' &&
+    new URL(navigation.name).pathname === '/'
+  )
+    return false;
   try {
     return sessionStorage.getItem(visitKey) === '1';
   } catch {
@@ -42,7 +57,7 @@ function glide(t: number) {
   return (t - ramp / 2) / (1 - ramp);
 }
 
-type Mode = 'playing' | 'ready';
+type Mode = 'loading' | 'playing' | 'ready';
 
 export function Pointer({ name, side = '' }: { name: string; side?: string }) {
   return (
@@ -168,7 +183,7 @@ export function BuildHero() {
 
 export function LiveBuild({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
-  const [mode, setMode] = useState<Mode>('playing');
+  const [mode, setMode] = useState<Mode>('loading');
   const replayIntro = useRef<() => void>(() => {});
 
   useLayoutEffect(() => {
@@ -190,7 +205,16 @@ export function LiveBuild({ children }: { children: ReactNode }) {
     const statement = home.querySelector<HTMLElement>('.eg-statement');
     const hero = home.querySelector<HTMLElement>('.lb-hero');
     const header = home.querySelector<HTMLElement>('.eg-header');
-    let state: Mode = 'playing';
+    let state: Mode = 'loading';
+    let prepared = false;
+    let loadingTime = 0;
+    let releaseAt = 0;
+    const image = photo?.querySelector('img');
+    void Promise.allSettled([document.fonts.ready, image?.decode?.()]).then(
+      () => {
+        prepared = true;
+      },
+    );
     let elapsed = 0,
       lastTime = 0,
       heroProgress = 0,
@@ -357,7 +381,25 @@ export function LiveBuild({ children }: { children: ReactNode }) {
     function tick(now: number) {
       frame = 0;
       if (reduced.matches) return finish();
-      if (state !== 'playing' || document.hidden) return;
+      if (state === 'ready' || document.hidden) return;
+      if (state === 'loading') {
+        if (lastTime) loadingTime += Math.min(100, now - lastTime);
+        lastTime = now;
+        if (
+          !releaseAt &&
+          loadingTime >= 1350 &&
+          (prepared || loadingTime >= 2800)
+        ) {
+          releaseAt = loadingTime + releaseMs;
+          home.setAttribute('data-opening', '');
+        }
+        if (releaseAt && loadingTime >= releaseAt) {
+          home.removeAttribute('data-opening');
+          transition('playing');
+          measure();
+        } else schedule();
+        return;
+      }
       if (lastTime && now < nextPaint - 1) return schedule();
       nextPaint =
         lastTime && nextPaint > now - frameInterval
@@ -374,11 +416,12 @@ export function LiveBuild({ children }: { children: ReactNode }) {
       else schedule();
     }
     function schedule() {
-      if (!frame && !reduced.matches && !document.hidden && state === 'playing')
+      if (!frame && !reduced.matches && !document.hidden && state !== 'ready')
         frame = requestAnimationFrame(tick);
     }
     function unlock() {
       home.removeAttribute('data-present');
+      home.removeAttribute('data-opening');
       for (const layer of film) {
         layer.inert = false;
         layer.style.removeProperty('transform');
@@ -392,7 +435,8 @@ export function LiveBuild({ children }: { children: ReactNode }) {
       home.removeAttribute('data-live');
       header?.style.removeProperty('--enter');
       if (transfer) {
-        if (elapsed >= total) {
+        if (total > 0 && elapsed >= total) {
+          completedHere = true;
           try {
             sessionStorage.setItem(visitKey, '1');
           } catch {
@@ -406,11 +450,13 @@ export function LiveBuild({ children }: { children: ReactNode }) {
       }
     }
     function start() {
-      elapsed = camera = heroProgress = 0;
-      transition('playing');
+      elapsed = camera = heroProgress = nextPaint = 0;
+      loadingTime = releaseAt = 0;
+      transition('loading');
+      home.style.setProperty('--entry-release', releaseMs + 'ms');
       home.setAttribute('data-live', '');
       home.setAttribute('data-present', '');
-      home.dataset.playback = 'playing';
+      home.dataset.playback = 'loading';
       for (const layer of film) layer.inert = true;
       measure();
     }
@@ -505,6 +551,7 @@ export function LiveBuild({ children }: { children: ReactNode }) {
       data-playback={mode}
       className="eg-preview eg-home lb-home"
     >
+      {mode === 'loading' && <HomeEntry />}
       <div className="lb-crew" aria-hidden="true">
         {team.map((name) => (
           <Pointer key={name} name={name} />

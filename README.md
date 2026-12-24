@@ -31,7 +31,7 @@ Uma experiência responsiva, cinematográfica e orientada a case studies — con
 
 ## Terceira edição · 26 projetos
 
-Na primeira visita da sessão, seis cursores simulam a montagem do portfólio. A câmera acompanha a sequência inteira automaticamente. A navegação e o botão **Rever montagem** ficam disponíveis ao final. Com movimento reduzido ou JavaScript desativado, a página abre pronta.
+Ao abrir ou recarregar o início, a marca EG aparece enquanto a foto e as fontes são preparadas. Em seguida, seis cursores simulam a montagem do portfólio. A câmera acompanha a sequência inteira automaticamente. A navegação e o botão **Rever montagem** ficam disponíveis ao final. A repetição também começa pela marca EG. Voltar pelas páginas internas após a montagem preserva a navegação. Com movimento reduzido ou JavaScript desativado, a página abre pronta.
 
 [Explorar a galeria 3D](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work#explorar-3d) · [Ver os 13 projetos com demonstração](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work?filtro=demo) · [Conhecer a trajetória](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/about)
 
