@@ -1,7 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, Pause, Play, RotateCcw, SkipForward } from 'lucide-react';
+import { ArrowDown, RotateCcw } from 'lucide-react';
 import { ResponsiveImage } from '@/components/ResponsiveImage';
 import { PORTRAIT_IMAGE } from './PreviewHero';
 import './hero-comparison.css';
@@ -22,7 +22,7 @@ const agents: Record<string, string> = {
   Dev: 'Lia · Redação',
 };
 const heroDuration = 10800;
-const visitKey = 'edy-intro-v3';
+const visitKey = 'edy-intro-v3-complete';
 
 function visited() {
   try {
@@ -42,8 +42,7 @@ function glide(t: number) {
   return (t - ramp / 2) / (1 - ramp);
 }
 
-type Mode = 'playing' | 'paused' | 'ready';
-type Command = 'pause' | 'skip' | 'replay';
+type Mode = 'playing' | 'ready';
 
 export function Pointer({ name, side = '' }: { name: string; side?: string }) {
   return (
@@ -170,8 +169,7 @@ export function BuildHero() {
 export function LiveBuild({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<Mode>('playing');
-  const command = useRef<(action: Command) => void>(() => {});
-  const running = mode === 'playing' || mode === 'paused';
+  const replayIntro = useRef<() => void>(() => {});
 
   useLayoutEffect(() => {
     if (!root.current) return;
@@ -192,7 +190,6 @@ export function LiveBuild({ children }: { children: ReactNode }) {
     const statement = home.querySelector<HTMLElement>('.eg-statement');
     const hero = home.querySelector<HTMLElement>('.lb-hero');
     const header = home.querySelector<HTMLElement>('.eg-header');
-    const meter = home.querySelector<HTMLElement>('.lb-meter');
     let state: Mode = 'playing';
     let elapsed = 0,
       lastTime = 0,
@@ -373,7 +370,6 @@ export function LiveBuild({ children }: { children: ReactNode }) {
       const enter = String(clamp((heroProgress - 0.08) / 0.16));
       if (header && header.style.getPropertyValue('--enter') !== enter)
         header.style.setProperty('--enter', enter);
-      meter?.style.setProperty('--progress', String(clamp(elapsed / total)));
       if (elapsed >= total) finish();
       else schedule();
     }
@@ -396,12 +392,16 @@ export function LiveBuild({ children }: { children: ReactNode }) {
       home.removeAttribute('data-live');
       header?.style.removeProperty('--enter');
       if (transfer) {
-        try {
-          sessionStorage.setItem(visitKey, '1');
-        } catch {
-          // A montagem também funciona com armazenamento bloqueado.
+        if (elapsed >= total) {
+          try {
+            sessionStorage.setItem(visitKey, '1');
+          } catch {
+            // A montagem também funciona com armazenamento bloqueado.
+          }
         }
-        window.scrollTo({ top: camera, behavior: 'instant' });
+        const destination = document.getElementById(location.hash.slice(1));
+        if (destination) destination.scrollIntoView({ behavior: 'instant' });
+        else window.scrollTo({ top: camera, behavior: 'instant' });
         window.dispatchEvent(new Event('edy:camera-release'));
       }
     }
@@ -416,13 +416,6 @@ export function LiveBuild({ children }: { children: ReactNode }) {
     }
     function keys(e: KeyboardEvent) {
       if (state === 'ready') return;
-      if (e.key === 'Escape') return finish();
-      if (
-        e.key === ' ' &&
-        e.target instanceof Element &&
-        e.target.closest('.lb-transport')
-      )
-        return;
       if (
         [
           'ArrowDown',
@@ -456,29 +449,18 @@ export function LiveBuild({ children }: { children: ReactNode }) {
     function motion() {
       if (reduced.matches) finish();
     }
-    command.current = (action) => {
-      if (action === 'skip') {
-        finish();
-        return;
-      }
-      if (action === 'replay') {
-        if (reduced.matches) return;
-        if (location.hash)
-          history.replaceState(
-            history.state,
-            '',
-            location.pathname + location.search,
-          );
-        start();
-        return;
-      }
-      transition(state === 'playing' ? 'paused' : 'playing');
-      schedule();
+    replayIntro.current = () => {
+      if (state !== 'ready' || reduced.matches) return;
+      if (location.hash)
+        history.replaceState(
+          history.state,
+          '',
+          location.pathname + location.search,
+        );
+      start();
     };
     const resize = new ResizeObserver(measure);
     resize.observe(home);
-    const controls = home.querySelector('.lb-transport');
-    if (controls) resize.observe(controls);
     if (pencil?.parentElement) resize.observe(pencil.parentElement);
     scenes.forEach((el) => resize.observe(el));
     const listeners = new AbortController();
@@ -493,22 +475,9 @@ export function LiveBuild({ children }: { children: ReactNode }) {
       passive: false,
     });
     window.addEventListener('keydown', keys, opts);
-    window.addEventListener('hashchange', finish, opts);
-    window.addEventListener('pagehide', finish, opts);
     document.addEventListener('visibilitychange', visibility, opts);
     reduced.addEventListener('change', motion);
-    const arrival = performance.getEntriesByType('navigation')[0] as
-      | PerformanceNavigationTiming
-      | undefined;
-    if (
-      !hero ||
-      reduced.matches ||
-      visited() ||
-      location.hash ||
-      arrival?.type === 'back_forward' ||
-      (arrival?.type !== 'reload' && window.scrollY > 10)
-    )
-      finish();
+    if (!hero || reduced.matches || visited()) finish();
     else start();
     return () => {
       reduced.removeEventListener('change', motion);
@@ -523,7 +492,7 @@ export function LiveBuild({ children }: { children: ReactNode }) {
     <button
       type="button"
       className="lb-replay"
-      onClick={() => command.current('replay')}
+      onClick={() => replayIntro.current()}
     >
       <RotateCcw size={15} aria-hidden="true" />
       Rever montagem
@@ -541,33 +510,7 @@ export function LiveBuild({ children }: { children: ReactNode }) {
           <Pointer key={name} name={name} />
         ))}
       </div>
-      <fieldset
-        className="lb-transport"
-        hidden={!running}
-
-        aria-label="Apresentação do portfólio"
-      >
-        <button
-          type="button"
-          aria-label={
-            mode === 'paused' ? 'Continuar montagem' : 'Pausar montagem'
-          }
-          onClick={() => command.current('pause')}
-        >
-          {mode === 'paused' ? (
-            <Play size={15} fill="currentColor" />
-          ) : (
-            <Pause size={15} fill="currentColor" />
-          )}
-        </button>
-        <span className="lb-meter" aria-hidden="true">
-          <i />
-        </span>
-        <button type="button" onClick={() => command.current('skip')}>
-          Pular <SkipForward size={14} />
-        </button>
-      </fieldset>
-      {!running && <div className="lb-again">{replay}</div>}
+      {mode === 'ready' && <div className="lb-again">{replay}</div>}
       {children}
       <div className="lb-repeat">{replay}</div>
     </div>

@@ -56,7 +56,6 @@ export function createCrew(root: HTMLElement) {
   const nodes = Array.from(
     root.querySelectorAll<HTMLElement>('.lb-crew .lb-pointer'),
   );
-  const control = root.querySelector<HTMLElement>('.lb-transport');
   let scenes: Scene[] = [];
   let positions: Position[] = [];
   let labels: { width: number; height: number }[] = [];
@@ -68,10 +67,7 @@ export function createCrew(root: HTMLElement) {
   function measure(elements: HTMLElement[], camera: number) {
     viewWidth = window.innerWidth;
     viewHeight = window.innerHeight;
-    floor = Math.min(
-      viewHeight - 12,
-      (control?.getBoundingClientRect().top || viewHeight) - 10,
-    );
+    floor = viewHeight - 12;
     labels = nodes.map((el) => {
       const tag = el.querySelector('b')!;
       return { width: tag.offsetWidth, height: tag.offsetHeight };

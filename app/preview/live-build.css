@@ -550,34 +550,11 @@
   }
 }
 
-.lb-transport,
 .lb-repeat,
 .lb-again {
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .lb-transport:not([hidden]) {
-    margin: 0;
-    min-inline-size: 0;
-    display: flex;
-    align-items: center;
-    position: fixed;
-    z-index: 42;
-    bottom: max(18px, env(safe-area-inset-bottom));
-    left: 50%;
-    transform: translateX(-50%);
-    max-width: 96vw;
-    background: #161811f5;
-    color: #f8f9ef;
-    border: 1px solid #fff3;
-    border-radius: 99px;
-    padding: 0 4px;
-    box-shadow: 0 4px 18px #171b112b;
-  }
-  .lb-home:has(dialog[open]) .lb-transport {
-    display: none;
-  }
-  .lb-transport button,
   .lb-replay {
     min-width: 44px;
     min-height: 44px;
@@ -591,30 +568,6 @@
     align-items: center;
     gap: 8px;
     border-radius: 40px;
-  }
-  .lb-transport button:first-child {
-    color: var(--eg-accent);
-  }
-  .lb-transport button:last-child {
-    padding: 0 14px;
-  }
-  .lb-transport button:hover {
-    background: #ffffff19;
-  }
-  .lb-meter {
-    display: block;
-    width: clamp(48px, 8vw, 112px);
-    height: 3px;
-    background: #ffffff36;
-    border-radius: 5px;
-    overflow: hidden;
-  }
-  .lb-meter i {
-    display: block;
-    height: 100%;
-    background: var(--eg-accent);
-    transform: scaleX(var(--progress, 0));
-    transform-origin: left;
   }
   .lb-repeat {
     display: flex;
@@ -740,9 +693,6 @@
   .lb-home .lb-media .lb-pointer {
     left: max(126px, 100%);
   }
-  [data-playback='paused'] * {
-    animation-play-state: paused !important;
-  }
   @media (max-width: 760px) {
     .lb-again {
       display: none;
@@ -765,13 +715,10 @@
       right: 12px;
       border-radius: 10px 10px 2px 10px;
     }
-    .lb-transport:not([hidden]) {
-      bottom: max(8px, env(safe-area-inset-bottom));
-    }
   }
 }
 
-.lb-home:is([data-playback='paused'], [data-playback='playing']) .lb-repeat {
+.lb-home[data-playback='playing'] .lb-repeat {
   visibility: hidden;
 }
 .lb-home .eg-work-heading .lb-selection .lb-pointer {
@@ -1300,14 +1247,6 @@
       left: clamp(2%, var(--inked), 75%);
     }
   }
-  @media (max-height: 550px) and (orientation: landscape) {
-    .lb-home .lb-transport:not([hidden]) {
-      right: 12px;
-      left: auto;
-      transform: none;
-      bottom: 8px;
-    }
-  }
 }
 
 .lb-crew {
@@ -1330,9 +1269,6 @@
   }
   .lb-home[data-present] .lb-hero .eg-compare-stage {
     position: relative;
-  }
-  .lb-home[data-present] .lb-transport {
-    touch-action: manipulation;
   }
   .lb-home[data-live] [data-build] .lb-pointer {
     visibility: hidden;
