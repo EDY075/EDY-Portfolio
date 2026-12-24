@@ -1,5 +1,6 @@
 'use client';
 
+import { Selection } from './LiveBuild';
 import Link from 'next/link';
 import { useState } from 'react';
 import { ResponsiveImage } from '@/components/ResponsiveImage';
@@ -62,7 +63,8 @@ export function WarRoomShowcase({ option, frames, title, subtitle, caseHref, liv
           </span>
         </fieldset>
       )}
-      <article className="eg-war-content">
+      <article className="eg-war-content" data-build="case">
+        <Selection name="Design" side="left" />
         <div className="eg-war-copy">
           <p className="eg-eyebrow">Documentário interativo</p>
           <h3 id="eg-war-title">{title}</h3>

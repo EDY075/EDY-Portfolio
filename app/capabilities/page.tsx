@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { SiteFrame } from '@/components/SiteFrame';
 import { PageReveal } from '@/components/PageReveal';
+import Link from 'next/link';
+import { getProject } from '@/data/projects';
+import { SkillsExplorer } from './SkillsExplorer';
 import { capabilities } from '@/data/about';
 import { pageSocialMetadata } from '@/lib/seo';
 
@@ -15,6 +18,14 @@ const sections = capabilities.map(capability => ({
   id: capability.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-'),
 }));
 
+const examples = ['edy-helpdesk','edy-shield','cr-fitness','colmeia-office','edy-soc-analytics','war-room'];
+const areas = sections.map(({title,id},index)=>{
+  const project = getProject(examples[index]);
+  if (!project) throw new Error('Projeto ausente para ' + title);
+  const {slug, image, subtitle}=project;
+  return { title,id,example:{slug,title:project.title,image,subtitle} };
+});
+
 export default function CapabilitiesPage() {
   return (
     <SiteFrame>
@@ -23,15 +34,9 @@ export default function CapabilitiesPage() {
           <div className="pf-hero-copy">
             <p className="pf-label">Resolver. Organizar. Automatizar. Melhorar.</p>
             <h1 id="pf-capabilities-title" className="pf-title">Competências</h1>
-            <p className="pf-lead">Tecnologia que funciona para pessoas.</p>
+            <p className="pf-lead">Escolha uma área para ver como aplico cada habilidade.</p>
           </div>
-          <nav className="pf-discipline-list" aria-label="Áreas de atuação">
-            {sections.map(capability => (
-              <a key={capability.title} href={`#${capability.id}`}>
-                {capability.title}
-              </a>
-            ))}
-          </nav>
+          <SkillsExplorer areas={areas} />
         </section>
 
         <section className="pf-section pf-section-dark pf-contour" aria-label="Detalhes das competências">
@@ -41,6 +46,7 @@ export default function CapabilitiesPage() {
                 <PageReveal className="pf-panel" delay={(index % 3) * .06}>
                   <h2>{capability.title}</h2>
                   <ul>{capability.items.map(item => <li key={item}>{item}</li>)}</ul>
+                  <Link prefetch={false} href={'/work/'+areas[index].example.slug} className="edy-example-link">Ver {areas[index].example.title} ↗</Link>
                 </PageReveal>
               </div>
             ))}

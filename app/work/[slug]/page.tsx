@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { notFound, redirect } from 'next/navigation';
 import { SiteFrame } from '@/components/SiteFrame';
 import { PageReveal } from '@/components/PageReveal';
@@ -36,7 +37,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const project = getProject(slug);
   if (!project) notFound();
 
-  const next = projects[projects.findIndex(item => item.slug === project.slug) + 1];
+  const position = projects.indexOf(project);
+  const next = projects[position + 1];
+  const previous = projects[(position + projects.length - 1) % projects.length];
+  const following = next ?? projects[0];
   const caseSlides = [
     ...(project.caseImage ? [{ image: project.caseImage, title: project.caseImageTitle ?? 'Interface do projeto', caption: project.caseImageContext ?? project.caseImage.alt }] : []),
     ...(project.caseGallery ?? []),
@@ -48,7 +52,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <section className={`pf-hero case-hero case-hero-${project.slug}`} data-portfolio-theme="dark" aria-labelledby="pf-case-title">
           <div className="pf-hero-copy pf-case-heading">
             <p className="page-kicker pf-label">{project.keywords.join(' / ')}</p>
-            <Link href="/work" prefetch={false} className="back-link">Todos os projetos</Link>
+            <nav className="edy-case-nav" aria-label="Navegar entre projetos">
+              <Link href="/work" prefetch={false} className="back-link">Todos os projetos</Link>
+              <div>
+                <Link href={'/work/'+previous.slug} prefetch={false} aria-label={'Anterior, '+previous.title}><ArrowLeft size={18}/></Link>
+                <span>{String(position+1).padStart(2,'0')} / {projects.length}</span>
+                <Link href={'/work/'+following.slug} prefetch={false} aria-label={'Próximo, '+following.title}><ArrowRight size={18}/></Link>
+              </div>
+            </nav>
             <h1 id="pf-case-title" className="pf-title">
               {project.title.startsWith('EDY ') && <small>EDY</small>}
               {project.displayTitle}
@@ -116,7 +127,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <h2 id="pf-case-tech" className="pf-heading">Tecnologias</h2>
             <ul className="pf-tech-list">{project.stack.map(item => <li key={item}>{item}</li>)}</ul>
           </div>
-          <div className="pf-reading"><h3>Estado atual</h3><p>{project.outcome}</p></div>
+          <div className="pf-reading"><h3>Estado atual</h3><p>{project.outcome}</p>
+            <Link className="pf-action edy-project-inquiry" prefetch={false} href={'/contact?projeto=' + project.slug}>
+              Quero um projeto assim <ArrowRight aria-hidden="true" size={18} />
+            </Link>
+          </div>
         </section>
 
         <NextChapter

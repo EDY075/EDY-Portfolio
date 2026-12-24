@@ -13,7 +13,7 @@ type OrbitProject = Pick<Project, 'slug' | 'title' | 'image'> & { siteHref?: str
 const segments = 240;
 const radians = Math.PI * 2;
 const stageAspect = 1000 / 535;
-const slideDuration = 2600;
+const slideDuration = 4100;
 const stepDuration = 520;
 const spotlight = .14;
 const compactOrbitQuery = '(max-width: 600px), (hover: none) and (pointer: coarse)';
@@ -148,9 +148,16 @@ export function ProjectOrbit({ projects }: { projects: readonly OrbitProject[] }
     const start = performance.now();
     const origin = phase.current;
     let previous = start;
+    let nextPaint = start;
     let frame = 0;
 
     function tick(now: number) {
+      const interval = 1000 / (target === null ? 30 : 60);
+      if(now < nextPaint - 1){
+        frame=requestAnimationFrame(tick);
+        return;
+      }
+      nextPaint=Math.max(now, nextPaint + interval);
       if (target === null) {
         paint(phase.current + Math.min(48, Math.max(0, now - previous)) / slideDuration);
         previous = now;
@@ -186,6 +193,10 @@ export function ProjectOrbit({ projects }: { projects: readonly OrbitProject[] }
       onPointerUp={event => { if (event.pointerType === 'touch') touching.current = false; }}
       onPointerCancel={event => { if (event.pointerType === 'touch') touching.current = false; }}
     >
+      <div className="edy-orbit-progress" aria-hidden="true">
+        <span>Carrossel de projetos</span>
+        <i><b style={{transform:'scaleX('+((active+1)/count)+')'}}/></i>
+      </div>
       <div
         ref={stage}
         className="pf-orbit-stage"
@@ -232,7 +243,7 @@ export function ProjectOrbit({ projects }: { projects: readonly OrbitProject[] }
         <div className="pf-orbit-selection" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
           <strong>{selected.title}</strong>
           <div className="pf-orbit-selection-meta">
-            <span>{active + 1} de {count}</span>
+            <span>{String(active+1).padStart(2,'0')} / {count}</span>
             {selected.siteHref && (
               <a href={selected.siteHref} target="_blank" rel="noreferrer" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
                 Visitar site
@@ -247,7 +258,7 @@ export function ProjectOrbit({ projects }: { projects: readonly OrbitProject[] }
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
           >
-            Ver case
+            Abrir projeto ↗
           </Link>
         </div>
         <div className="pf-orbit-buttons">

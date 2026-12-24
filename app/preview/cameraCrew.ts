@@ -1,0 +1,258 @@
+// Os marcadores seguem os elementos em edição. Cada agente tem um único cursor.
+export const team = ['Marca', 'Cor', 'Edy', 'Design', 'UI', 'Texto'];
+
+const intervals: Record<string, [number, number]> = {
+  Marca: [0.045, 0.63],
+  Cor: [0.18, 0.78],
+  Edy: [0.17, 0.65],
+  Design: [0, 0.8],
+  UI: [0.29, 0.95],
+  Texto: [0.3, 0.8],
+};
+
+// As faixas se sobrepõem para que mais de uma tarefa avance por cena.
+const jobs: Record<string, [string, string, number, number][]> = {
+  statement: [
+    ['Marca', '.eg-statement .eg-eyebrow', 0, 0.43],
+    ['UI', '.eg-statement .eg-link', 0.4, 0.98],
+  ],
+  title: [['UI', '.eg-work-heading .eg-link', 0.16, 0.86]],
+  case: [
+    ['Marca', '.eg-war-copy .eg-eyebrow', 0, 0.34],
+    ['Texto', '.eg-war-intro', 0.12, 0.69],
+    ['Edy', '.eg-war-facts', 0.31, 0.81],
+    ['UI', '.eg-war-actions', 0.52, 1],
+  ],
+  end: [
+    ['Marca', '.next-chapter-meta', 0, 0.56],
+    ['Texto', '.next-chapter-subtitle', 0.28, 0.91],
+    ['UI', '.eg-home-footer nav', 0.55, 1],
+  ],
+};
+type Job = {
+  el: HTMLElement;
+  id: string;
+  from: number;
+  to: number;
+  x: number;
+  y: number;
+  width: number;
+};
+type Scene = {
+  el: HTMLElement;
+  top: number;
+  height: number;
+  left: number;
+  width: number;
+  jobs: Job[];
+  markers: HTMLElement[];
+  progress: number;
+};
+type Position = { x: number; y: number };
+const limit = (v: number, low: number, high: number) =>
+  Math.max(low, Math.min(v, high));
+
+export function createCrew(root: HTMLElement) {
+  const nodes = Array.from(
+    root.querySelectorAll<HTMLElement>('.lb-crew .lb-pointer'),
+  );
+  const control = root.querySelector<HTMLElement>('.lb-transport');
+  let scenes: Scene[] = [];
+  let positions: Position[] = [];
+  let labels: { width: number; height: number }[] = [];
+  let viewWidth = 0,
+    viewHeight = 0,
+    floor = 0;
+  let last = 0;
+
+  function measure(elements: HTMLElement[], camera: number) {
+    viewWidth = window.innerWidth;
+    viewHeight = window.innerHeight;
+    floor = Math.min(
+      viewHeight - 12,
+      (control?.getBoundingClientRect().top || viewHeight) - 10,
+    );
+    labels = nodes.map((el) => {
+      const tag = el.querySelector('b')!;
+      return { width: tag.offsetWidth, height: tag.offsetHeight };
+    });
+    scenes = elements.map((el) => {
+      const box = el.getBoundingClientRect();
+      const tasks: Job[] = [];
+      for (const [id, selector, from, to] of jobs[el.dataset.build!] ?? []) {
+        const item = root.querySelector<HTMLElement>(selector);
+        if (!item) continue;
+        const r = item.getBoundingClientRect();
+        item.setAttribute('data-draft', '');
+        tasks.push({
+          el: item,
+          id,
+          from,
+          to,
+          x: r.left,
+          y: r.top + camera + r.height * 0.56,
+          width: r.width,
+        });
+      }
+      return {
+        el,
+        top: box.top + camera,
+        height: box.height,
+        left: box.left,
+        width: box.width,
+        jobs: tasks,
+        markers: Array.from(el.querySelectorAll<HTMLElement>('.lb-pointer')),
+        progress: 0,
+      };
+    });
+    positions = [];
+    last = 0;
+    return scenes;
+  }
+
+  function render(ms: number, camera: number) {
+    const dt = Math.max(0, Math.min(100, ms - last));
+    last = ms;
+    const targets = new Map<string, Position>();
+    const visible = scenes.filter(
+      (s) => s.top - camera < viewHeight && s.top + s.height > camera,
+    );
+    // As leituras de geometria são agrupadas antes das alterações de estilo.
+    for (const s of visible) {
+      const p = s.progress;
+      if (p >= 1) continue;
+      for (const marker of s.markers) {
+        const id =
+          marker.dataset.agent === 'Dev' ? 'Texto' : marker.dataset.agent!;
+        const type = s.el.dataset.build;
+        if (type === 'hero') {
+          const [start, stop] = intervals[id];
+          if (p < start || p > stop) continue;
+        } else if (type === 'card') {
+          if (p < 0.16 || p > 0.9) continue;
+        } else if (p < 0.02 || p > 0.94) continue;
+        const rect = marker.getBoundingClientRect();
+        if (
+          rect.top < 12 ||
+          rect.top > floor - 8 ||
+          rect.left < 6 ||
+          rect.left > viewWidth - 6
+        )
+          continue;
+        targets.set(id, { x: rect.left, y: rect.top });
+      }
+    }
+    for (const scene of scenes) {
+      for (const job of scene.jobs) {
+        const fraction = limit(
+          (scene.progress - job.from) / (job.to - job.from),
+          0,
+          1,
+        );
+        const y = job.y - camera;
+        const x = job.x + job.width * fraction;
+        const inset = (100 - fraction * 100).toFixed(2) + '%';
+        if (job.el.style.getPropertyValue('--trim') !== inset)
+          job.el.style.setProperty('--trim', inset);
+        if (fraction > 0 && fraction < 1 && y > 12 && y < floor - 8)
+          targets.set(job.id, { x, y });
+      }
+    }
+    const active =
+      visible.find((s) => s.progress > 0.04 && s.progress < 0.98) ??
+      visible.at(-1);
+    const areaTop = active ? active.top - camera : 0;
+    const areaBottom = active ? areaTop + active.height : floor;
+    const narrow = viewWidth < 760;
+    const gap = narrow ? 4 : 7;
+    const placed: { x: number; y: number; w: number; h: number }[] = [];
+    const clock = ms / 1000;
+    nodes.forEach((node, i) => {
+      const agent = team[i];
+      const direct = targets.get(agent);
+      const row = Math.floor(i / 2);
+      const right = i % 2 === 1;
+      const phase = clock * (0.91 + i * 0.054) + i * 2.2;
+      const travel = (1 - Math.cos(phase)) * 0.5;
+      const section = active?.el.dataset.build;
+      const top = limit(areaTop, 0, floor * 0.31);
+      const base = limit(areaBottom, floor * 0.68, floor);
+      const ratio = 0.07 + 0.3 * travel;
+      // Fora da tarefa principal, a equipe acompanha as margens e linhas da seção.
+      let x = viewWidth * (right ? 1 - ratio : ratio);
+      let y =
+        top +
+        (base - top) * (0.12 + row * 0.34 + 0.075 * Math.sin(phase * 1.48));
+      if (section === 'hero' && clock < 2.9) {
+        y = (0.12 + row * 0.33 + 0.04 * Math.sin(phase)) * floor;
+        if (i === 1) y = 0.16 * floor;
+      }
+      if (section === 'title' && active) {
+        if (agent === 'Marca') {
+          x = active.left + active.width * limit(active.progress * 1.45, 0, 1);
+          y = areaTop + active.height * 0.32;
+        }
+        if (agent === 'Edy') {
+          x = active.left + active.width * travel;
+          y = areaBottom + 12;
+        }
+      }
+      if (direct) {
+        x = direct.x;
+        y = direct.y;
+      }
+      const previous = positions[i];
+      if (previous) {
+        const distance = Math.hypot(x - previous.x, y - previous.y);
+        const smooth = direct && distance < viewWidth * 0.12 ? 58 : 190;
+        const step = 1 - Math.exp(-dt / smooth);
+        x = previous.x + (x - previous.x) * step;
+        y = previous.y + (y - previous.y) * step;
+      }
+      x = limit(x, 12, viewWidth - 12);
+      y = limit(y, 12, floor - 8);
+      positions[i] = { x, y };
+      const { width: w, height: h } = labels[i];
+      const flip =
+        x + w + 24 > viewWidth ||
+        (right && x > w + 24 && !(direct && agent === 'Texto'));
+      const startX = limit(flip ? x - w - 13 : x + 13, 6, viewWidth - w - 6);
+      let bx = startX,
+        by = 0;
+      const avoid = (lx: number, ly: number) =>
+        placed.some(
+          (b) =>
+            lx < b.x + b.w + gap &&
+            lx + w + gap > b.x &&
+            ly < b.y + b.h + gap &&
+            ly + h + gap > b.y,
+        );
+      const under = y + h + 20 < floor;
+      const down = y + (narrow ? 13 : 18),
+        up = y - h - 9;
+      for (let offset = 0; offset < 2 * (placed.length + 2); offset++) {
+        const anchor = (offset % 2 === 0) === under ? down : up;
+        const ty = limit(
+          anchor +
+            (anchor === down ? 1 : -1) * Math.floor(offset / 2) * (h + gap),
+          6,
+          floor - h,
+        );
+        const tx = limit(flip ? x + 13 : x - w - 13, 6, viewWidth - w - 6);
+        by = ty;
+        if (!avoid(startX, ty)) break;
+        if (!avoid(tx, ty)) {
+          bx = tx;
+          break;
+        }
+      }
+      placed.push({ x: bx, y: by, w, h });
+      node.classList.toggle('left', flip);
+      node.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      const tag = node.lastElementChild as HTMLElement;
+      tag.style.transform =
+        'translate3d(' + (bx - x) + 'px,' + (by - y) + 'px,0)';
+    });
+  }
+  return { measure, render };
+}

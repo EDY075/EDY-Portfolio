@@ -1,3 +1,4 @@
+import { CopyValue } from '@/components/CopyValue';
 import type { CaseIdentity } from '@/data/case-identity';
 import './case-identity.css';
 
@@ -14,13 +15,14 @@ export function ProjectIdentity({ identity }: { identity: CaseIdentity }) {
 
       <div className="pf-case-palette">
         <h3 id="pf-case-palette-title">Paleta de cores</h3>
+        <p className="pf-case-palette-note">Toque em um código para copiar a cor.</p>
         {identity.paletteNote && <p className="pf-case-palette-note">{identity.paletteNote}</p>}
         <ul className="pf-case-swatches" aria-labelledby="pf-case-palette-title">
           {identity.colors.map(({ name, value }) => (
             <li key={name}>
               <span className="pf-case-swatch" style={{ backgroundColor: value }} aria-hidden="true" />
               <strong>{name}</strong>
-              <span>{value}</span>
+              <CopyValue value={value} label={value}/>
             </li>
           ))}
         </ul>

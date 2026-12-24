@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, type PointerEvent } from 'react';
 import type { Project } from '@/data/projects';
+import { ProjectVisual } from './ProjectVisual';
 import { PageReveal } from './PageReveal';
 import { ImageReveal } from './motion/ImageReveal';
 import { DeferredProjectVisual } from './DeferredProjectVisual';
@@ -13,7 +14,7 @@ const hoverPreviewQuery = '(hover: hover) and (pointer: fine) and (prefers-reduc
 const hoverDelay = 120;
 const viewportPlaybackLimit = 4650;
 
-type CardProject = Pick<Project, 'slug' | 'title' | 'subtitle' | 'keywords' | 'image' | 'previewVideo'>;
+type CardProject = Pick<Project, 'slug' | 'title' | 'subtitle' | 'keywords' | 'image' | 'previewVideo'> & { previewImage?: Project['image'] };
 
 export function ProjectCard({ project, index = 0, sequence = false }: { project: CardProject; index?: number; sequence?: boolean }) {
   const preview = useProjectPreview();
@@ -34,7 +35,7 @@ export function ProjectCard({ project, index = 0, sequence = false }: { project:
   useEffect(() => {
     const video = player.current;
     const artwork = art.current;
-    if (!mode || !video || !artwork || !stopPreview) return;
+    if (!mode || !artwork || !stopPreview) return;
 
     let stopTimer: number | undefined;
     let active = true;
@@ -51,6 +52,14 @@ export function ProjectCard({ project, index = 0, sequence = false }: { project:
       if (!hoverMedia.matches) stopPreview(slug, 'hover');
     };
     if (mode === 'hover') hoverMedia.addEventListener('change', stopIfMotionChanges);
+    if (!video) {
+      if (mode === 'viewport') stopTimer = window.setTimeout(stop, viewportPlaybackLimit);
+      return () => {
+        window.clearTimeout(stopTimer);
+        observer?.disconnect();
+        hoverMedia.removeEventListener('change', stopIfMotionChanges);
+      };
+    }
     void video.play().then(() => {
       if (active && mode === 'viewport') stopTimer = window.setTimeout(stop, viewportPlaybackLimit);
     }).catch(stop);
@@ -106,12 +115,17 @@ export function ProjectCard({ project, index = 0, sequence = false }: { project:
         image={project.image}
         sizes="(max-width: 700px) 94vw, (max-width: 900px) 46vw, 31vw"
       />
-      {mode && (
+      {mode && project.previewImage && (
+        <div className="edy-preview-still" aria-hidden="true">
+          <ProjectVisual image={project.previewImage} sizes="(max-width: 700px) 94vw, 36vw"/>
+        </div>
+      )}
+      {mode && project.previewVideo && (
         <video
           key={mode}
           ref={player}
           className="project-card-preview-video"
-          src={project.previewVideo ?? `/media/project-previews/${slug}.mp4?v=2`}
+          src={project.previewVideo}
           preload="none"
           muted
           playsInline

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ResponsiveImage } from '@/components/ResponsiveImage';
 import { getProject, type Project } from '@/data/projects';
 import { HeroComparison } from './HeroComparison';
-import { HeroTraceContinuation } from './HeroTraceScene';
+import { BuildHero, LiveBuild, Pointer, Selection } from './LiveBuild';
 import { PreviewMenu } from './PreviewMenu';
 import { WarRoomShowcase } from './WarRoomComparison';
 import { PortfolioHomeEnd } from './PortfolioHomeEnd';
@@ -20,7 +20,7 @@ const projects = [
   { project: selectedProject('cr-fitness'), category: 'Site de cliente' },
   { project: crm, category: 'Sistemas & automação' },
   { project: selectedProject('edy-enterprise'), category: 'ERP & gestão empresarial' },
-  { project: selectedProject('andrea-tur'), category: 'Turismo & experiência web' },
+  { project: selectedProject('edy-jardins'), category: 'Arquitetura & experiência 3D' },
   { project: selectedProject('edy-closet'), category: 'Streetwear & interação' },
   { project: selectedProject('zarah'), category: 'Voz & inteligência artificial' },
 ];
@@ -51,18 +51,24 @@ const heroProjects = projects.slice(0, 3).map(({ project }) => ({
 
 export function PortfolioHome({ compareHero = false, warRoomPreview }: { compareHero?: boolean; warRoomPreview?: string }) {
   return (
-    <div className="eg-preview eg-home">
+    <LiveBuild>
       <PreviewMenu />
       <main>
-        <HeroComparison projects={heroProjects} compare={compareHero} />
+        {compareHero ? <HeroComparison projects={heroProjects} compare /> : <BuildHero />}
 
         <section className="eg-statement" aria-labelledby="eg-statement-title">
-          <HeroTraceContinuation />
           <svg className="eg-trace" aria-hidden="true" viewBox="0 0 534 280" fill="none">
             <path pathLength="1" d="M32 177C110 114 209 38 280 39c38 1 15 28-12 53-48 43-137 94-132 118 5 23 73 6 129-16 60-23 112-62 147-95 25-24 45-54 18-56-29-2-105 33-143 78-36 43-21 82 23 80 44-4 99-47 115-66-18 11-47 32-61 64l-22 45 133-79" />
           </svg>
           <p className="eg-eyebrow">Edmilson Gomes · São Paulo</p>
-          <h2 id="eg-statement-title">Da ideia<br />ao sistema.</h2>
+          <h2 id="eg-statement-title" data-build="statement">
+            <span>Da ideia</span><br /><span>ao sistema.</span>
+            <Selection name="Edy" side="left" />
+            <i className="lb-mark" aria-hidden="true">
+              <svg viewBox="0 0 420 32" preserveAspectRatio="none"><path pathLength="1" d="M5 27Q120 -1 414 10Q262 13 160 27" /></svg>
+              <Pointer name="Design" side="left" />
+            </i>
+          </h2>
           <a href="#projetos" className="eg-link">Explorar os projetos</a>
           <div className="eg-statement-handoff" aria-hidden="true">
             <svg viewBox="0 0 1440 254" preserveAspectRatio="none" focusable="false">
@@ -74,16 +80,23 @@ export function PortfolioHome({ compareHero = false, warRoomPreview }: { compare
 
         <section id="projetos" className="eg-work" aria-labelledby="eg-work-title">
           <div className="eg-work-heading">
-            <h2 id="eg-work-title"><span className="eg-trace-project-word">Projetos</span><br />selecionados</h2>
+            <h2 id="eg-work-title" data-build="title"><Selection name="Dev" side="left" /><span className="eg-trace-project-word">Projetos</span><br />selecionados</h2>
             <Link href="/work" className="eg-link" prefetch={false}>Ver todos os projetos</Link>
           </div>
 
           <div className="eg-projects">
-            {projects.map(({ project, category }) => (
-              <article key={project.slug}>
+            {projects.map(({ project, category }, index) => (
+              <article key={project.slug} data-build="card" data-order={index % 3}>
                 <Link href={`/work/${project.slug}`} className="eg-project" prefetch={false} data-cover-src={project.image.src}>
-                  <div className="eg-project-media">
-                    <ResponsiveImage {...project.image} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 32vw" />
+                  <div className="lb-media">
+                    <Selection name={['Design', 'Edy', 'Dev'][index % 3]} side="left" />
+                    <i className="lb-tool lb-review" aria-hidden="true">
+                      <Pointer name={['Marca', 'UI', 'Cor'][index % 3]} />
+                      <svg viewBox="0 0 36 30"><path pathLength="1" d="M3 15 Q9 19 12 26 Q19 13 33 3" /></svg>
+                    </i>
+                    <div className="eg-project-media">
+                      <ResponsiveImage {...project.image} sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 32vw" />
+                    </div>
                   </div>
                   <div className="eg-project-copy">
                     <p className="eg-eyebrow">{category}</p>
@@ -109,6 +122,6 @@ export function PortfolioHome({ compareHero = false, warRoomPreview }: { compare
         </section>
       </main>
       <PortfolioHomeEnd />
-    </div>
+    </LiveBuild>
   );
 }

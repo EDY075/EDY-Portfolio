@@ -1,3 +1,4 @@
+import { decemberProjects } from './portfolio-2026';
 import type { CaseIdentitySlug } from './case-identity';
 
 export type ProjectImage = {
@@ -57,6 +58,7 @@ export type Project = {
 };
 
 export const crmProject: Project = {
+  previewVideo: '/media/project-previews/edy-crm.mp4?v=2',
   slug: 'edy-crm', title: 'EDY CRM', displayTitle: 'CRM',
   origin: 'O CRM parte do trabalho de pesquisar uma empresa e transformar as informações em uma proposta visual. A base ProspectOS foi adaptada para manter briefs, materiais, escolhas e versões no mesmo fluxo, com a atribuição MIT preservada. O case público demonstra essa jornada com empresas fictícias.',
   subtitle: 'Da pesquisa de uma empresa à prévia versionada.',
@@ -159,6 +161,7 @@ const operationalProjects: Project[] = [
     ],
   },
   {
+    previewVideo: '/media/project-previews/zarah.mp4?v=2',
     slug: 'zarah', title: 'ZARAH', displayTitle: 'ZARAH',
     subtitle: 'Uma assistente para Windows que ouve em português e entrega arquivos na conversa.',
     summary: '“Transforme essa planilha em PDF.” Na ZARAH, o pedido e o arquivo pronto ficam na mesma conversa. Dá para ditar a próxima tarefa, compartilhar uma janela para pedir ajuda e retomar o projeto com outro perfil de IA.',
@@ -219,6 +222,7 @@ const operationalProjects: Project[] = [
     ],
   },
   {
+    previewVideo: '/media/project-previews/edy-energy.mp4?v=2',
     slug: 'edy-energy', title: 'EDY Energy', displayTitle: 'Energy',
     origin: 'O projeto partiu da ideia de usar uma lata como fio condutor de uma vitrine para uma marca conceito de energético. Cada sabor recebeu uma combinação própria de rótulo, cor e partículas, aplicada também às transições do site.',
     subtitle: 'Loja 3D e operação demonstrativa para uma marca conceito de energético.',
@@ -254,6 +258,7 @@ const operationalProjects: Project[] = [
     ],
   },
   {
+    previewVideo: '/media/project-previews/andrea-tur.mp4?v=2',
     slug: 'andrea-tur', title: 'Andréa Tur', displayTitle: 'Andréa Tur',
     origin: 'O ponto de partida foi organizar viagens e destinos em um site que a responsável pudesse manter atualizado. A apresentação pública conecta descoberta, informações e contato; a confirmação de uma reserva continua sendo feita diretamente com Andréa.',
     subtitle: 'Viagens e destinos em uma experiência editorial.',
@@ -273,6 +278,7 @@ const operationalProjects: Project[] = [
     caseGallery: [{ title: 'Destinos', caption: 'Página de destinos em captura de verificação do site. A agenda e a disponibilidade devem ser consultadas com Andréa.', image: { src: '/images/projects/cases/andrea-destinos.webp', alt: 'Página de destinos do site Andréa Tur', width: 1440, height: 900, fit: 'contain' } }],
   },
   {
+    previewVideo: '/media/project-previews/edy-scanurl-family.mp4?v=2',
     slug: 'edy-scanurl-family', title: 'EDY ScanURL Family', displayTitle: 'ScanURL Family',
     origin: 'A proposta parte da dificuldade de interpretar sinais técnicos antes de comprar em uma loja online. O projeto traduz verificações públicas em motivos, cobertura e recomendações compreensíveis, sem transformar uma análise em promessa de segurança.',
     subtitle: 'Sinais públicos para avaliar um link antes de comprar.',
@@ -295,6 +301,7 @@ const operationalProjects: Project[] = [
     caseGallery: [{ title: 'Versão web publicada', caption: 'Captura recente da página pública. A análise orienta a decisão, sem prometer segurança absoluta.', image: { src: '/images/projects/cases/scanurl-public.webp', alt: 'Página pública atual do EDY ScanURL Family', width: 1440, height: 900, fit: 'contain' } }],
   },
   {
+    previewVideo: '/media/project-previews/edy-helpdesk.mp4?v=2',
     slug: 'edy-helpdesk', title: 'EDY HelpDesk', displayTitle: 'HelpDesk',
     origin: 'O projeto reúne necessidades recorrentes de suporte: chamados, histórico, SLA, ativos e conhecimento. A demonstração local organiza esses elementos em um fluxo operacional comum, com registros sintéticos para apresentar o trabalho sem expor um ambiente de atendimento real.',
     subtitle: 'Service Desk local para chamados, SLA e ativos.',
@@ -314,6 +321,7 @@ const operationalProjects: Project[] = [
     caseGallery: [{ title: 'Base de conhecimento', caption: 'Vista da base de conhecimento da demonstração local; os registros exibidos são sintéticos.', image: { src: '/images/projects/cases/helpdesk-knowledge.webp', alt: 'Base de conhecimento do EDY HelpDesk com dados de demonstração', width: 1425, height: 891, fit: 'contain' } }],
   },
   {
+    previewVideo: '/media/project-previews/edy-shield.mp4?v=2',
     slug: 'edy-shield', title: 'EDY Shield', displayTitle: 'Shield',
     origin: 'A proposta parte da necessidade de acompanhar a integridade de arquivos e reunir evidências locais de alteração. O Shield organiza essa verificação em um endpoint e documenta uma integração opcional com o SIEM, sem exigir uma plataforma hospedada.',
     subtitle: 'Integridade de arquivos e investigação local de alertas.',
@@ -336,6 +344,7 @@ const operationalProjects: Project[] = [
     caseGallery: [{ title: 'Fluxo com o SIEM', caption: 'Captura do fluxo de entrega opcional de eventos ao EDY SIEM, com fila local durável.', image: { src: '/images/projects/cases/shield-siem-handoff.webp', alt: 'Fluxo de entrega de eventos do EDY Shield ao EDY SIEM', width: 1600, height: 900, fit: 'contain' } }],
   },
   {
+    previewVideo: '/media/project-previews/edy-siem.mp4?v=2',
     slug: 'edy-siem', title: 'EDY SIEM', displayTitle: 'SIEM',
     origin: 'O ponto de partida é transformar eventos e alertas dispersos em decisões que tenham prioridade, responsável e evidência. A aplicação local conecta ingestão, investigação e casos, preservando o estado de cada etapa da operação.',
     subtitle: 'Detecção, investigação e resposta para operações de SOC.',
@@ -358,6 +367,7 @@ const operationalProjects: Project[] = [
     caseGallery: [{ title: 'Casos em investigação', caption: 'Espaço de casos da release pública. A aplicação é iniciada localmente, sem demo hospedada.', image: { src: '/images/projects/cases/siem-case-center.webp', alt: 'Centro de casos do EDY SIEM', width: 1600, height: 1066, fit: 'contain' } }],
   },
   {
+    previewVideo: '/media/project-previews/edy-soc-analytics.mp4?v=2',
     slug: 'edy-soc-analytics', title: 'EDY SOC Analytics', displayTitle: 'SOC Analytics',
     origin: 'O relatório foi estruturado para ir além da contagem de alertas: a proposta é compreender prioridade, backlog, SLA e o ciclo de vida de um incidente. As dez páginas do Power BI usam um modelo dimensional e dados inteiramente sintéticos, permitindo estudar a operação e a qualidade das fontes sem expor um SOC real.',
     coverNote: 'Arte conceitual de divulgação',
@@ -389,6 +399,7 @@ const operationalProjects: Project[] = [
 
 const researchProjects: Project[] = [
   {
+    previewVideo: '/media/project-previews/war-room.mp4?v=2',
     slug: 'war-room', title: 'WAR ROOM', displayTitle: 'WAR ROOM',
     origin: 'O WAR ROOM organiza incidentes históricos em uma investigação documental, conectando contexto, fontes e consequências. A coleção reúne 17 dossiês com seis capítulos cada, cartografia e narração autorizada, em vez de apresentar cada evento como uma notícia isolada.',
     subtitle: 'Investigação histórica em uma experiência documental.',
@@ -412,6 +423,7 @@ const researchProjects: Project[] = [
     caseGallery: [{ title: 'Episódios narrados', caption: 'Player real do dossiê NotPetya. Todos os 17 casos têm áudio prolongado e por capítulo, com síntese autorizada baseada na voz do autor e referências para leitura.', image: { src: '/images/projects/cases/war-room-narration.webp', alt: 'Player de narração prolongada do NotPetya na aba Mídia', width: 1440, height: 900, fit: 'contain' } }],
   },
   {
+    previewVideo: '/media/project-previews/edy-verdict.mp4?v=2',
     slug: 'edy-verdict', title: 'EDY VERDICT', displayTitle: 'VERDICT',
     origin: 'A proposta parte de uma distinção essencial: não ter verificado algo não significa que esse item esteja seguro. O workbench registra cobertura, evidência e proveniência em verificações locais, para que uma conclusão possa ser revisada com contexto.',
     subtitle: 'Verificação de segurança local para Windows.',
@@ -431,6 +443,7 @@ const researchProjects: Project[] = [
     caseGallery: [{ title: 'Verificação de URL', caption: 'Interface de verificação passiva de URL. O candidato é distribuído como código-fonte para build local.', image: { src: '/images/projects/cases/verdict-url.webp', alt: 'Verificação passiva de URL no EDY VERDICT', width: 1600, height: 900, fit: 'contain' } }],
   },
   {
+    previewVideo: '/media/project-previews/edy-recon.mp4?v=2',
     slug: 'edy-recon', title: 'EDY RECON', displayTitle: 'RECON',
     origin: 'O toolkit organiza consultas OSINT e relatórios que, sem uma sessão comum, ficam dispersos entre fontes e ferramentas. A proposta é reunir fluxos em um terminal local com orientação explícita de escopo e autorização. A distribuição pública demonstra os menus e os fluxos offline; integrações de rede ainda dependem de validação real.',
     coverNote: 'Arte de capa ilustrativa',
@@ -451,6 +464,7 @@ const researchProjects: Project[] = [
     caseGallery: [{ title: 'Terminal do projeto', caption: 'Captura fornecida pelo criador. Os números exibidos pertencem ao ambiente capturado e não representam métricas da release pública.', image: { src: '/images/projects/cases/recon-terminal.webp', alt: 'Terminal verde do EDY RECON na captura fornecida pelo criador', width: 964, height: 848, fit: 'contain' } }],
   },
   {
+    previewVideo: '/media/project-previews/edy-shadowcat.mp4?v=2',
     slug: 'edy-shadowcat', title: 'EDY SHADOWCAT', displayTitle: 'SHADOWCAT',
     origin: 'A proposta do SHADOWCAT é coordenar uma investigação sem perder a origem de cada descoberta. O pipeline local reúne 13 etapas, evidências com hash, entidades e relatórios para revisão em contextos autorizados. O case utiliza somente a demonstração sintética aprovada; a aplicação e o repositório continuam privados.',
     subtitle: 'Investigação autorizada com evidências e contexto.',
@@ -477,6 +491,7 @@ const researchProjects: Project[] = [
 
 const commissionedProjects: Project[] = [
   {
+    previewVideo: '/media/project-previews/raquel-web.mp4?v=2',
     slug: 'raquel-web', title: 'Raquel Web', displayTitle: 'Raquel Web',
     origin: 'O aplicativo Raquel Web foi desenvolvido para a Raquel Oliveira Personal Trainer. O projeto organiza a preparação e o acompanhamento dos treinos. Na área da personal, informações de alunas e prescrições ficam no mesmo fluxo. Na área da aluna, a navegação leva à própria ficha no celular.',
     subtitle: 'Plataforma de acompanhamento e prescrição de treinos para personal trainer.',
@@ -509,6 +524,7 @@ const commissionedProjects: Project[] = [
   },
 
   {
+    previewVideo: '/media/project-previews/cr-fitness.mp4?v=2',
     slug: 'cr-fitness', title: 'CR Fitness', displayTitle: 'CR Fitness',
     origin: 'O site reúne as informações que uma pessoa precisa para conhecer a academia: modalidades, planos, horários e localização. A identidade visual em preto e amarelo conecta essa apresentação ao posicionamento da CR Fitness, com composições próprias para desktop e celular. As imagens da galeria são capturas do site, não fotografias documentais da unidade.',
     coverNote: 'Arte de capa ilustrativa',
@@ -533,6 +549,7 @@ const commissionedProjects: Project[] = [
     ],
   },
   {
+    previewVideo: '/media/project-previews/assistente-personalizado.mp4?v=2',
     slug: 'assistente-personalizado', title: 'Assistente Personalizado', displayTitle: 'Assistente Personalizado',
     origin: 'O assistente parte das rotinas de uma profissional de treinos: consultar registros autorizados, encontrar o último treino e preparar documentos com contexto. O PostgreSQL mantém a fonte dos registros e o Telegram oferece o canal privado de acesso. As imagens públicas são demonstrações ilustrativas com dados fictícios, não capturas de conversas ou fichas reais.',
     coverNote: 'Arte de capa ilustrativa',
@@ -554,7 +571,7 @@ const commissionedProjects: Project[] = [
   },
 ];
 
-const catalog = [...operationalProjects, ...researchProjects, ...commissionedProjects];
+const catalog = [...decemberProjects, ...operationalProjects, ...researchProjects, ...commissionedProjects];
 const selectProjects = (slugs: string[]): Project[] => slugs.map((slug) => {
   const project = catalog.find((item) => item.slug === slug);
   if (!project) throw new Error(`Unknown project in portfolio selection: ${slug}`);
@@ -562,11 +579,12 @@ const selectProjects = (slugs: string[]): Project[] => slugs.map((slug) => {
 });
 
 export const featuredProjects = selectProjects([
-  'edy-enterprise',
+  'edy-jardins', 'edy-suite', 'edy-enterprise', 'edy-assist', 'edy-games',
   'edy-closet', 'zarah', 'edy-energy', 'colmeia-office', 'edy-crm', 'edy-soc-analytics',
   'edy-shadowcat', 'edy-recon', 'war-room',
 ]);
 export const technicalProjects = selectProjects([
+  'decepticon-local-studio', 'edy-appsec-workbench', 'edy-sentinel',
   'edy-verdict', 'edy-siem', 'edy-shield', 'edy-scanurl-family', 'edy-helpdesk',
 ]);
 export const clientProjects = selectProjects(['raquel-web', 'cr-fitness', 'assistente-personalizado', 'andrea-tur']);

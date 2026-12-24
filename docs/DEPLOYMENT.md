@@ -1,5 +1,13 @@
 # Preparação para publicação
 
+## Terceira edição · 23/12/2026
+
+A terceira edição mantém o Worker `edy-gomes-portfolio-v2` e o endereço público da segunda edição. O redirecionamento da primeira edição continua independente. O procedimento de build e ensaio descrito abaixo utiliza o mesmo `SITE_URL`.
+
+A referência para recuperar a edição anterior é o commit `085ade669b08069a1db4b67b340a61a074741c6f`. Antes da troca, 100% do tráfego estava na versão `9ac798f6-269c-4163-b454-efc95f69bf4f` do Worker. Antes de reverter, confira o histórico e os vínculos do Worker no Wrangler.
+
+Verifique a abertura em uma nova sessão, a repetição manual, os 26 projetos em `/work`, os 13 resultados de `/work?filtro=demo`, a navegação em `/work#explorar-3d` e o assunto em `/contact?projeto=edy-jardins`. Verifique também o domínio de canonical e sitemap e as imagens nas páginas individuais.
+
 ## Segunda edição
 
 A segunda edição usa o Worker separado `edy-gomes-portfolio-v2` em `https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/`. A primeira edição está no GitHub na branch `archive/portfolio-v1`. A seção Projetos de cliente inclui Raquel Web, CR Fitness, Assistente Personalizado e Andréa Tur. O case Raquel Web inclui apenas demonstração com dados fictícios.

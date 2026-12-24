@@ -146,5 +146,81 @@
   "/images/projects/covers/edy-crm-1600.webp": {
     "avif": "",
     "webp": "/images/projects/covers/edy-crm-640.webp 640w, /images/projects/covers/edy-crm-1080.webp 1080w, /images/projects/covers/edy-crm-1600.webp 1600w"
+  },
+  "/images/projects/covers/edy-jardins-1440.webp": {
+    "avif": "",
+    "webp": "/images/projects/covers/edy-jardins-640.webp 640w, /images/projects/covers/edy-jardins-1080.webp 1080w, /images/projects/covers/edy-jardins-1440.webp 1440w"
+  },
+  "/images/projects/cases/edy-jardins-view-1-750.webp": {
+    "avif": "",
+    "webp": "/images/projects/cases/edy-jardins-view-1-640.webp 640w, /images/projects/cases/edy-jardins-view-1-750.webp 750w"
+  },
+  "/images/projects/cases/edy-jardins-view-2-750.webp": {
+    "avif": "",
+    "webp": "/images/projects/cases/edy-jardins-view-2-640.webp 640w, /images/projects/cases/edy-jardins-view-2-750.webp 750w"
+  },
+  "/images/projects/covers/edy-suite-1440.webp": {
+    "avif": "",
+    "webp": "/images/projects/covers/edy-suite-640.webp 640w, /images/projects/covers/edy-suite-1080.webp 1080w, /images/projects/covers/edy-suite-1440.webp 1440w"
+  },
+  "/images/projects/cases/edy-suite-view-1-1440.webp": {
+    "avif": "",
+    "webp": "/images/projects/cases/edy-suite-view-1-640.webp 640w, /images/projects/cases/edy-suite-view-1-1080.webp 1080w, /images/projects/cases/edy-suite-view-1-1440.webp 1440w"
+  },
+  "/images/projects/cases/edy-suite-view-2-1440.webp": {
+    "avif": "",
+    "webp": "/images/projects/cases/edy-suite-view-2-640.webp 640w, /images/projects/cases/edy-suite-view-2-1080.webp 1080w, /images/projects/cases/edy-suite-view-2-1440.webp 1440w"
+  },
+  "/images/projects/covers/edy-assist-1600.webp": {
+    "avif": "",
+    "webp": "/images/projects/covers/edy-assist-640.webp 640w, /images/projects/covers/edy-assist-1080.webp 1080w, /images/projects/covers/edy-assist-1600.webp 1600w"
+  },
+  "/images/projects/cases/edy-assist-view-1-1394.webp": {
+    "avif": "",
+    "webp": "/images/projects/cases/edy-assist-view-1-640.webp 640w, /images/projects/cases/edy-assist-view-1-1080.webp 1080w, /images/projects/cases/edy-assist-view-1-1394.webp 1394w"
+  },
+  "/images/projects/cases/edy-assist-view-2-375.webp": {
+    "avif": "",
+    "webp": "/images/projects/cases/edy-assist-view-2-375.webp 375w"
+  },
+  "/images/projects/covers/decepticon-local-studio-1344.webp": {
+    "avif": "",
+    "webp": "/images/projects/covers/decepticon-local-studio-640.webp 640w, /images/projects/covers/decepticon-local-studio-1080.webp 1080w, /images/projects/covers/decepticon-local-studio-1344.webp 1344w"
+  },
+  "/images/projects/cases/decepticon-local-studio-view-1-1024.webp": {
+    "avif": "",
+    "webp": "/images/projects/cases/decepticon-local-studio-view-1-640.webp 640w, /images/projects/cases/decepticon-local-studio-view-1-1024.webp 1024w"
+  },
+  "/images/projects/covers/edy-appsec-workbench-1600.webp": {
+    "avif": "",
+    "webp": "/images/projects/covers/edy-appsec-workbench-640.webp 640w, /images/projects/covers/edy-appsec-workbench-1080.webp 1080w, /images/projects/covers/edy-appsec-workbench-1600.webp 1600w"
+  },
+  "/images/projects/cases/edy-appsec-workbench-view-1-1440.webp": {
+    "avif": "",
+    "webp": "/images/projects/cases/edy-appsec-workbench-view-1-640.webp 640w, /images/projects/cases/edy-appsec-workbench-view-1-1080.webp 1080w, /images/projects/cases/edy-appsec-workbench-view-1-1440.webp 1440w"
+  },
+  "/images/projects/covers/edy-games-1600.webp": {
+    "avif": "",
+    "webp": "/images/projects/covers/edy-games-640.webp 640w, /images/projects/covers/edy-games-1080.webp 1080w, /images/projects/covers/edy-games-1600.webp 1600w"
+  },
+  "/images/projects/cases/edy-games-view-1-1600.webp": {
+    "avif": "",
+    "webp": "/images/projects/cases/edy-games-view-1-640.webp 640w, /images/projects/cases/edy-games-view-1-1080.webp 1080w, /images/projects/cases/edy-games-view-1-1600.webp 1600w"
+  },
+  "/images/projects/cases/edy-games-view-2-1600.webp": {
+    "avif": "",
+    "webp": "/images/projects/cases/edy-games-view-2-640.webp 640w, /images/projects/cases/edy-games-view-2-1080.webp 1080w, /images/projects/cases/edy-games-view-2-1600.webp 1600w"
+  },
+  "/images/projects/covers/edy-sentinel-1600.webp": {
+    "avif": "",
+    "webp": "/images/projects/covers/edy-sentinel-640.webp 640w, /images/projects/covers/edy-sentinel-1080.webp 1080w, /images/projects/covers/edy-sentinel-1600.webp 1600w"
+  },
+  "/images/projects/cases/edy-sentinel-view-1-1440.webp": {
+    "avif": "",
+    "webp": "/images/projects/cases/edy-sentinel-view-1-640.webp 640w, /images/projects/cases/edy-sentinel-view-1-1080.webp 1080w, /images/projects/cases/edy-sentinel-view-1-1440.webp 1440w"
+  },
+  "/images/projects/cases/edy-sentinel-view-2-660.webp": {
+    "avif": "",
+    "webp": "/images/projects/cases/edy-sentinel-view-2-640.webp 640w, /images/projects/cases/edy-sentinel-view-2-660.webp 660w"
   }
 }

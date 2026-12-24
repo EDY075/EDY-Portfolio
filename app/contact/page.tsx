@@ -3,6 +3,8 @@ import { Braces, Camera, Mail, MapPin, Network } from 'lucide-react';
 import { SiteFrame } from '@/components/SiteFrame';
 import { isPlaceholder, site } from '@/data/site';
 import { pageSocialMetadata } from '@/lib/seo';
+import { getProject } from '@/data/projects';
+import { ContactStart } from './ContactStart';
 import { ContactOptions } from './ContactOptions';
 
 export const metadata: Metadata = {
@@ -19,13 +21,15 @@ const contacts = [
   { label: 'Localização', value: site.contact.location, icon: MapPin },
 ];
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ visual?: string | string[] }> }) {
-  const { visual } = await searchParams;
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ visual?: string | string[]; projeto?: string | string[] }> }) {
+  const { visual, projeto } = await searchParams;
+  const project = typeof projeto === 'string' ? getProject(projeto) : undefined;
   const intro = (
     <div className="ct-intro">
       <p className="ct-label">Contato</p>
       <h1 id="pf-contact-title" className="ct-title"><em>Vamos</em> conversar</h1>
       <p className="ct-lead">Estou aberto a oportunidades, projetos e conversas sobre tecnologia.</p>
+      {!isPlaceholder(site.contact.email) && <ContactStart key={project?.slug} email={site.contact.email} project={project?.title} />}
     </div>
   );
 

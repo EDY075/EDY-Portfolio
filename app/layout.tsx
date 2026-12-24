@@ -1,27 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Manrope } from 'next/font/google';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { SmoothScrollProvider } from '@/components/motion/SmoothScrollProvider';
-import { HomeEntry } from '@/components/HomeEntry';
 import { pageSocialMetadata, siteUrl } from '@/lib/seo';
 import './globals.css';
 import './preview/preview.css';
 import './portfolio-pages.css';
 import './portfolio-pointer.css';
-
-const display = Cormorant_Garamond({
-  variable: '--font-display',
-  subsets: ['latin'],
-  preload: false,
-  weight: ['400', '500', '600', '700'],
-});
-
-const sans = Manrope({
-  variable: '--font-sans',
-  subsets: ['latin'],
-  preload: false,
-  weight: ['400', '500', '600'],
-});
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -61,8 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <link rel="preload" href="/preview-assets/edy-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
-      <body className={`${display.variable} ${sans.variable}`}>
-        <HomeEntry />
+      <body>
         <SmoothScrollProvider>
           <PageTransition>{children}</PageTransition>
         </SmoothScrollProvider>

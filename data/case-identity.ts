@@ -1,3 +1,4 @@
+import { decemberIdentities } from './portfolio-2026';
 import { productIdentities } from './case-identities-product';
 import { technicalIdentities } from './case-identities-technical';
 
@@ -11,6 +12,7 @@ export type CaseIdentity = {
 
 export const caseIdentities = {
   ...productIdentities,
+  ...decemberIdentities,
   'edy-enterprise': {
     description: 'O painel usa grafite para o espaço de trabalho. O verde destaca ações e entradas, enquanto o âmbar sinaliza divergências. Os temas Areia e Índigo preservam a hierarquia dos documentos.',
     typography: 'Manrope nos títulos e Inter com números tabulares para comparar quantidades, prazos e preços.',

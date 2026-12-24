@@ -126,9 +126,12 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       setProjectHoverLocked(false);
 
       lenis.on('scroll', updateProjectHoverState);
+      const syncViewport=()=>lenis.resize();
+      window.addEventListener('edy:camera-release',syncViewport);
 
       return () => {
         clearProjectHoverIdleTimer();
+        window.removeEventListener('edy:camera-release',syncViewport);
         lenis.off('scroll', updateProjectHoverState);
         lenis.destroy();
         lenisRef.current = null;

@@ -1,6 +1,10 @@
 export const about = {
   intro: 'Sou Edmilson Gomes. Desenvolvo aplicações web e automações para operações de TI, com foco também em segurança defensiva e suporte ao usuário.',
-  body: 'No EDY Energy, conectei uma loja 3D a um painel demonstrativo de pedidos e estoque. Na Colmeia Office, organizei o trabalho de agentes de IA com revisão de entregas e acompanhamento de custos. No EDY HelpDesk, reuni chamados, prazos e ativos em um fluxo de atendimento local.',
+  story: [
+    { slug: 'edy-energy', text: 'No EDY Energy, conectei uma loja 3D a um painel demonstrativo de pedidos e estoque.' },
+    { slug: 'colmeia-office', text: 'Na Colmeia Office, organizei o trabalho de agentes de IA com revisão de entregas e acompanhamento de custos.' },
+    { slug: 'edy-helpdesk', text: 'No EDY HelpDesk, reuni chamados, prazos e ativos em um fluxo de atendimento local.' },
+  ],
   values: [
     {
       title: 'Utilidade',

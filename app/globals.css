@@ -868,3 +868,5 @@ button, input, textarea, select { color: inherit; font: inherit; }
   .page-transition-curtain > span { max-width: 90vw; margin: 24svh 0 0; padding-inline: 5vw; font-size: clamp(2.7rem, 11vw, 5rem); }
   .page-transition-cover { top: 40svh; right: 5vw; width: 90vw; height: 44svh; }
 }
+
+:root { --font-sans: 'Preview Sans'; --font-display: 'Preview Display'; }

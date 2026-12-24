@@ -1,3 +1,4 @@
+import { Pointer } from './LiveBuild';
 import Link from 'next/link';
 import { NextChapter } from '@/components/NextChapter';
 import { site } from '@/data/site';
@@ -5,7 +6,8 @@ import './preview-home-end.css';
 
 export function PortfolioHomeEnd() {
   return (
-    <div className="eg-home-end">
+    <div className="eg-home-end" data-build="end">
+      <Pointer name="Edy" side="left" />
       <NextChapter
         eyebrow="Próximo capítulo"
         title="Sobre"

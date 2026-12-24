@@ -1,6 +1,9 @@
+import Link from 'next/link';
+import { ArrowDown } from 'lucide-react';
+import './gallery.css';
 import type { Metadata } from 'next';
 import { SiteFrame } from '@/components/SiteFrame';
-import { ProjectExplorer } from '@/components/ProjectExplorer';
+import { ProjectExplorer, GalleryLaunch } from '@/components/ProjectExplorer';
 import { ProjectCard } from '@/components/ProjectCard';
 import { ProjectPreviewProvider } from '@/components/ProjectPreviewProvider';
 import { ProjectOrbit } from './ProjectOrbit';
@@ -19,22 +22,42 @@ const sections = [
   { id: 'trabalhos-reais', title: 'Projetos de clientes', intro: 'Sites, aplicativos e automações desenvolvidos para clientes.', items: clientProjects },
 ] as const;
 
-const projectSites = new Set(['edy-enterprise', 'edy-closet', 'cr-fitness', 'andrea-tur']);
-const orbitProjects = projects.map(({ slug, title, image, links }) => ({
-  slug,
-  title,
-  image,
-  siteHref: projectSites.has(slug) ? links?.[0]?.href : undefined,
-}));
+const galleryCovers = ['cr-fitness', 'war-room', 'edy-energy'].flatMap(slug => {
+  const project = projects.find(item => item.slug === slug);
+  return project ? [project.image] : [];
+});
 
-export default function WorkPage() {
+const sites = new Set([
+  'edy-jardins', 'edy-suite', 'edy-enterprise', 'edy-closet', 'edy-games',
+  'colmeia-office', 'edy-energy', 'war-room', 'edy-appsec-workbench',
+  'edy-scanurl-family', 'cr-fitness', 'andrea-tur',
+]);
+const withDemo = projects.filter(p => p.demo || sites.has(p.slug));
+
+export default async function WorkPage({ searchParams }: { searchParams: Promise<{ filtro?: string | string[] }> }) {
+  const demo = (await searchParams).filtro === 'demo';
+  const visible = demo ? withDemo : projects;
+  const orbitProjects = visible.map(({ slug, title, image, links }) => ({
+    slug, title, image, siteHref: sites.has(slug) ? links[0]?.href : undefined,
+  }));
+  const gallery = visible.map(({slug, title, displayTitle, subtitle, image, comparison}) => ({
+    slug, title, displayTitle, subtitle, image, comparison: Boolean(comparison),
+  }));
   return (
-    <SiteFrame>
+    <SiteFrame key={demo ? 'demo' : 'all'}>
       <main className="pf-page pf-work">
         <section className="pf-hero pf-work-hero pf-work-hero-orbit" data-portfolio-theme="dark" aria-labelledby="pf-work-title">
           <div className="pf-hero-copy">
             <h1 id="pf-work-title" className="pf-title"><em>Projetos</em> <span>em contexto</span></h1>
-            <p className="pf-lead">Sites, sistemas e ferramentas apresentados pelo que fazem e pelo estado em que estão hoje.</p>
+            <p className="pf-lead">{demo ? 'Experimente o site ou assista à demonstração na página do projeto.' : 'Escolha uma capa ou percorra os ' + projects.length + ' projetos na galeria 3D.'}</p>
+            <nav className="edy-filter" aria-label="Filtrar projetos">
+              <Link prefetch={false} href="/work" aria-current={!demo ? 'page' : undefined}>Todos <span>{projects.length}</span></Link>
+              <Link prefetch={false} href="/work?filtro=demo" aria-current={demo ? 'page' : undefined}>Com demonstração <span>{withDemo.length}</span></Link>
+            </nav>
+            <div className="edy-launch-row">
+              <GalleryLaunch/>
+              <a href="#destaques">Ver lista <ArrowDown aria-hidden="true" size={17}/></a>
+            </div>
           </div>
           <ProjectOrbit projects={orbitProjects} />
         </section>
@@ -43,7 +66,7 @@ export default function WorkPage() {
           <a href="#destaques">Destaques</a>
           <a href="#pesquisa">Segurança e operação</a>
           <a href="#trabalhos-reais">Projetos de clientes</a>
-          <a href="#explorar-3d">Galeria 3D</a>
+          <GalleryLaunch compact/>
         </nav>
 
         <ProjectPreviewProvider>
@@ -54,15 +77,15 @@ export default function WorkPage() {
                 <p>{intro}</p>
               </div>
               <div className="project-grid pf-project-grid">
-                {items.map(({ slug, title, subtitle, keywords, image, previewVideo }, index) => (
-                  <ProjectCard key={slug} project={{ slug, title, subtitle, keywords, image, previewVideo }} index={index + sectionIndex * 3} sequence />
+                {items.filter(p => visible.includes(p)).map(({ slug, title, subtitle, keywords, image, previewVideo, caseImage, caseGallery }, index) => (
+                  <ProjectCard key={slug} project={{ slug, title, subtitle, keywords, image, previewVideo, previewImage: previewVideo ? undefined : caseImage ?? caseGallery?.[0]?.image }} index={index + sectionIndex * 3} sequence />
                 ))}
               </div>
             </section>
           ))}
         </ProjectPreviewProvider>
 
-        <ProjectExplorer />
+        <ProjectExplorer projects={gallery} covers={galleryCovers} />
       </main>
     </SiteFrame>
   );

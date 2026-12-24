@@ -29,9 +29,21 @@ Uma experiência responsiva, cinematográfica e orientada a case studies — con
 
 **[LIVE DEMO](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/)** · **[GITHUB](https://github.com/EDY075/EDY-Portfolio)** · **[LINKEDIN](https://www.linkedin.com/in/edmilsongomes21/)**
 
-A edição anterior está preservada na [branch archive/portfolio-v1](https://github.com/EDY075/EDY-Portfolio/tree/archive/portfolio-v1).
+## Terceira edição · 26 projetos
+
+Na primeira visita, seis cursores simulam a montagem do portfólio. A câmera acompanha o trabalho até o fim da página. Use **Pular** para navegar na hora ou **Rever montagem** para repetir a sequência na mesma aba.
+
+[Explorar a galeria 3D](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work#explorar-3d) · [Ver os 13 projetos com demonstração](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work?filtro=demo) · [Conhecer a trajetória](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/about)
+
+![Catálogo da terceira edição com carrossel, filtro e acesso à galeria 3D](docs/assets/github/portfolio-v3.jpg)
+
+O botão **Quero um projeto assim** leva o nome do trabalho até a página de contato. A mensagem só é enviada pelo visitante no aplicativo de e-mail.
+
+A [segunda edição](https://github.com/EDY075/EDY-Portfolio/tree/085ade669b08069a1db4b67b340a61a074741c6f) e a [primeira edição](https://github.com/EDY075/EDY-Portfolio/tree/archive/portfolio-v1) permanecem no histórico.
 
 ## Demonstração em movimento
+
+As mídias abaixo registram edições anteriores. [Assistir à montagem atual no site](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/).
 
 <p align="center">
   <img src="docs/assets/github/portfolio-tour.gif" alt="Tour visual do Portfólio EDY — GOMES em desktop" width="880">
@@ -43,7 +55,7 @@ https://github.com/user-attachments/assets/7668f4da-9530-4102-8719-9fa3e71c3e60
 
 ## Sobre o projeto
 
-EDY — GOMES é o portfólio pessoal de Edmilson Gomes. O projeto combina direção visual editorial, fotografia aprovada e capturas autênticas de produto para apresentar dezoito cases de desenvolvimento web, automação, cibersegurança defensiva, suporte de TI e análise de dados.
+EDY — GOMES é o portfólio pessoal de Edmilson Gomes. O projeto combina direção visual editorial, fotografia aprovada e capturas autênticas de produto para apresentar 26 projetos de desenvolvimento web, automação, cibersegurança defensiva, suporte de TI e análise de dados.
 
 Desktop e mobile possuem composições próprias. A experiência preserva hierarquia, legibilidade e navegação narrativa em cada formato, sem tratar o mobile como uma simples redução do layout amplo.
 
@@ -51,6 +63,14 @@ Desktop e mobile possuem composições próprias. A experiência preserva hierar
 
 | Projeto | Categoria | Visão geral |
 |---|---|---|
+| [EDY JARDINS](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-jardins) | Arquitetura 3D | Escolha de andar, plantas e simulação de luz. |
+| [EDY Suite](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-suite) | Gestão empresarial | Simulação de fluxos de compra e distribuição. |
+| [EDY Enterprise](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-enterprise) | ERP | Recebimento de mercadorias e conciliação de uma fatura. |
+| [EDY Assist](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-assist) | Produtividade | Rotina, estudos e lembretes em português. |
+| [Edy Games](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-games) | Catálogo web | Busca por franquia, plataforma e categoria. |
+| [Decepticon Local Studio](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/decepticon-local-studio) | Interface local | Painel de serviços de laboratório. |
+| [EDY AppSec Workbench](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-appsec-workbench) | Segurança de aplicações | Mapa de revisão e critérios de risco. |
+| [EDY Sentinel](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-sentinel) | Windows | Inventário e indicadores de segurança do dispositivo. |
 | [EDY CLOSET 2.0](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-closet) | Streetwear · Provador digital | Código Sombrio III, com montagem de looks, quatro vistas e vídeo de demonstração. |
 | [ZARAH](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/zarah) | Inteligência artificial · Windows | Apresentação da assistente com voz, avatar 3D e criação de arquivos. |
 | [EDY Energy](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-energy) | Experiência 3D · Comércio eletrônico | Loja 3D com montagem de packs e painel demonstrativo de pedidos, estoque e lançamentos. |
@@ -64,7 +84,7 @@ Desktop e mobile possuem composições próprias. A experiência preserva hierar
 | [EDY RECON](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-recon) | OSINT · Python | Toolkit de reconhecimento autorizado; a distribuição pública demonstra os fluxos offline. |
 | [WAR ROOM](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/war-room) | Documentário · Threat Intelligence | 17 dossiês, 102 capítulos, cartografia e narração autorizada baseada na voz do autor. |
 
-O catálogo completo reúne dezoito cases. A [curadoria cinematográfica](docs/PORTFOLIO_CURATION_2026-10-06.md) apresenta a seleção editorial de outubro de 2026. Os cases apresentam origem, problema, solução, funcionalidades e imagens internas, com identificação de capturas reais e artes ilustrativas.
+O catálogo completo reúne 26 projetos. A [curadoria cinematográfica](docs/PORTFOLIO_CURATION_2026-10-06.md) apresenta a seleção editorial de outubro de 2026. Os cases apresentam origem, problema, solução, funcionalidades e imagens internas, com identificação de capturas reais e artes ilustrativas.
 
 ## WAR ROOM · edição documental
 

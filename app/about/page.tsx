@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteFrame } from '@/components/SiteFrame';
 import { AboutPortrait } from './AboutPortrait';
-import { PageReveal } from '@/components/PageReveal';
+import { ArrowDown } from 'lucide-react';
+import { Story } from './Story';
+import { getProject } from '@/data/projects';
 import { about } from '@/data/about';
 import { site } from '@/data/site';
 import { pageSocialMetadata } from '@/lib/seo';
@@ -13,6 +15,12 @@ export const metadata: Metadata = {
   ...pageSocialMetadata('/about', 'Sobre Edy — EDY GOMES', 'Conheça Edmilson Gomes, sua abordagem prática e sua visão sobre tecnologia útil.'),
 };
 
+const entries = about.story.map(({slug, text}) => {
+  const project = getProject(slug);
+  if (!project) throw new Error('Projeto ausente ' + slug);
+  return { slug: project.slug, title: project.title, image: project.image, text };
+});
+
 export default function AboutPage() {
   return (
     <SiteFrame>
@@ -20,9 +28,9 @@ export default function AboutPage() {
         <section className="pf-hero pf-hero-split pf-about-hero" data-portfolio-theme="light" aria-labelledby="pf-about-title">
           <div className="pf-hero-copy">
             <p className="pf-label">Edmilson Gomes · {site.location}</p>
-            <h1 id="pf-about-title" className="pf-title"><em>Sobre</em> Edy</h1>
+            <h1 id="pf-about-title" className="pf-title"><em>Sobre</em> <span>Edy<svg aria-hidden="true" viewBox="0 0 320 36" preserveAspectRatio="none"><path pathLength="1" d="M5 26Q107 5 312 9Q170 15 125 31" /></svg></span></h1>
             <p className="pf-lead">{about.intro}</p>
-            <a className="pf-action" href="#trajetoria">Conheça minha trajetória</a>
+            <a className="pf-action" href="#trajetoria">Conheça minha trajetória <ArrowDown size={18} aria-hidden="true"/></a>
           </div>
           <AboutPortrait />
           <svg className="pf-about-edge" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -30,14 +38,9 @@ export default function AboutPage() {
           </svg>
         </section>
 
-        <section id="trajetoria" className="pf-section pf-section-dark pf-section-split pf-contour" aria-labelledby="pf-story-title">
-          <PageReveal><h2 id="pf-story-title" className="pf-heading"><em>Tecnologia</em> útil</h2></PageReveal>
-          <PageReveal className="pf-reading">
-            {about.body.split(/(?<=\.)\s+/).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-          </PageReveal>
-        </section>
+        <Story entries={entries}/>
 
-        <section className="pf-section pf-section-paper" aria-labelledby="pf-principles-title">
+        <section id="principios" className="pf-section pf-section-paper" aria-labelledby="pf-principles-title">
           <h2 id="pf-principles-title" className="pf-heading">Princípios</h2>
           <div className="pf-editorial-grid pf-editorial-grid-four pf-principles">
             {about.values.map(({ title, text, example, project }) => (
