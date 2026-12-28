@@ -18,6 +18,13 @@ const contentSecurityPolicy = [
 ].join('; ');
 
 export function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname.replace(/\/$/, '') === '/work/fio-do-eclipse') {
+    const collection = new URL(request.url);
+    collection.pathname = '/work/edy-wallpapers';
+    collection.hash = 'fio-do-eclipse';
+    return NextResponse.redirect(collection, 308);
+  }
+
   const response = NextResponse.next();
   response.headers.set('Content-Security-Policy', contentSecurityPolicy);
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');

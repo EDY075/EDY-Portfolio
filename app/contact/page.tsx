@@ -23,7 +23,9 @@ const contacts = [
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ visual?: string | string[]; projeto?: string | string[] }> }) {
   const { visual, projeto } = await searchParams;
-  const project = typeof projeto === 'string' ? getProject(projeto) : undefined;
+  const project = typeof projeto === 'string'
+    ? getProject(projeto === 'fio-do-eclipse' ? 'edy-wallpapers' : projeto)
+    : undefined;
   const intro = (
     <div className="ct-intro">
       <p className="ct-label">Contato</p>

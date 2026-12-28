@@ -287,3 +287,9 @@ O build local do Worker foi testado em Chrome com Playwright. A listagem exibiu 
 A lista passou pelas larguras de 320, 360, 390, 430, 599, 600, 601, 768, 844, 900, 1024, 1049, 1050, 1051, 1366, 1440 e 1920 px. As páginas novas foram verificadas em 320, 390, 768, 901 e 1366 px. A verificação de texto a 200% cobriu a lista, BuscaFit, Estudos, Viagens e Central T3 em 1280 × 900. O teste usou movimento reduzido. Não houve rolagem horizontal do documento. Aparelhos físicos e zoom nativo continuam pendentes.
 
 No carrossel com mais de 30 capas, reduzir a largura das miniaturas no computador deixa mais área de cada imagem visível. Em telas pequenas o carrossel mantém três capas. Para novos títulos, verificar a quebra de palavras na passagem para duas colunas acima de 900 px.
+
+## Coleção EDY Wallpapers · 28/12/2026
+
+A Queda e Fio do Eclipse compartilham um cartão. A URL anterior de Fio do Eclipse redireciona para o segundo vídeo da coleção. O parâmetro antigo de contato também identifica EDY Wallpapers.
+
+No Chrome com Playwright, a lista, o carrossel e a galeria 3D mostraram 36 projetos e 23 com demonstração. Os dois vídeos da coleção reproduziram com legendas e aceitaram avanço. A galeria carregou cinco imagens distintas. A lista e a coleção foram verificadas em 320, 390, 430, 600, 601, 768, 844, 900, 901, 1024, 1366, 1440 e 1920 px, além de 1280 px com texto a 200%. Sem rolagem horizontal do documento. Testes em aparelhos físicos e com zoom nativo ficaram fora dessa verificação.

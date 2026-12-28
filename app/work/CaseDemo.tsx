@@ -4,12 +4,17 @@ import './case-demo.css';
 // O tipo do React ainda não declara loading para vídeo.
 const deferredVideo = { loading: 'lazy' };
 
-export function CaseDemo({ demo }: { demo: CaseDemoContent }) {
+export function CaseDemo({ demo, id = 'demonstracao', heading = 'Demonstração' }: {
+  demo: CaseDemoContent;
+  id?: string;
+  heading?: string;
+}) {
+  const titleId = id + '-title';
   return (
-    <section id="demonstracao" className="pf-section pf-section-dark pf-case-demo" aria-labelledby="pf-case-demo-title">
+    <section id={id} className="pf-section pf-section-dark pf-case-demo" aria-labelledby={titleId}>
       <div className="pf-case-demo-heading">
         <p className="pf-case-demo-label">Vídeo do projeto</p>
-        <h2 id="pf-case-demo-title" className="pf-heading">Demonstração</h2>
+        <h2 id={titleId} className="pf-heading">{heading}</h2>
         <p>{demo.description}</p>
       </div>
       <video

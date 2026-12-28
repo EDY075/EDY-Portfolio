@@ -150,36 +150,15 @@ export const recentIdentities = {
   },
   'edy-wallpapers': {
     description:
-      'Prata e violeta unificam a edição Noite. As versões originais preservam o vermelho e o cobre.',
+      'A edição Noite une A Queda e Fio do Eclipse em prata e violeta. As versões originais usam vermelho nas asas e cobre no eclipse.',
     typography:
-      'Caracteres compõem as figuras e a assinatura aparece integrada à cena.',
-    paletteNote: 'Tons de referência da apresentação.',
+      'As figuras são desenhadas com caracteres. Fio do Eclipse combina Cormorant Garamond e IBM Plex Mono.',
+    paletteNote: 'Tons das edições Noite e original.',
     colors: [
-      {
-        name: 'Fundo',
-        value: '#1B1228',
-      },
-      {
-        name: 'Destaque',
-        value: '#E4BEFF',
-      },
-    ],
-  },
-  'fio-do-eclipse': {
-    description:
-      'O cobre do eclipse ilumina o fundo escuro, com tons quentes nas asas e no fio.',
-    typography:
-      'Cormorant Garamond e IBM Plex Mono acompanham a composição em caracteres.',
-    paletteNote: 'Tons de referência da apresentação.',
-    colors: [
-      {
-        name: 'Fundo',
-        value: '#270F10',
-      },
-      {
-        name: 'Destaque',
-        value: '#FFAB84',
-      },
+      { name: 'Noite', value: '#1B1228' },
+      { name: 'Violeta', value: '#E4BEFF' },
+      { name: 'Sombra', value: '#270F10' },
+      { name: 'Cobre', value: '#FFAB84' },
     ],
   },
 } satisfies Record<string, CaseIdentity>;
@@ -749,18 +728,22 @@ export const recentProjects: Project[] = [
     slug: 'edy-wallpapers',
     title: 'EDY Wallpapers',
     displayTitle: 'Wallpapers',
-    subtitle: 'Duas obras interativas para uma ou duas telas.',
+    subtitle: 'A Queda e Fio do Eclipse em papéis de parede interativos.',
     summary:
-      'A coleção EDY Wallpapers reúne A Queda e Fio do Eclipse. A edição Noite aproxima as duas obras com preto, prata e violeta.',
+      'Em A Queda, um clique abre as asas de uma figura e reinicia a descida da outra. Em Fio do Eclipse, o ponteiro desloca os caracteres e um clique rompe o fio entre as duas figuras.',
     problem:
       'Esticar uma cena horizontal em um monitor vertical corta partes importantes da composição.',
     solution:
       'Cada obra tem enquadramentos próprios para telas deitadas e em pé, com interações independentes em cada monitor.',
     outcome:
-      'Na edição Noite, as duas cenas compartilham a paleta. Em A Queda, um clique abre as asas e reinicia a descida.',
+      'As duas obras estão disponíveis nas paletas original e Noite. Fio do Eclipse se recompõe em cerca de sete segundos e respeita a preferência por movimento reduzido.',
     keywords: ['Arte digital', 'Desktop'],
-    stack: ['JavaScript', 'Canvas', 'Node.js', 'FFmpeg', 'Lively Wallpaper'],
-    features: ['A Queda à noite', 'Paleta original', 'Fio do Eclipse'],
+    stack: ['JavaScript', 'WebGL 2', 'Canvas 2D', 'Node.js', 'FFmpeg', 'Lively Wallpaper'],
+    features: [
+      'Interações independentes em cada monitor',
+      'Composições horizontais e verticais',
+      'Paletas original e Noite',
+    ],
     status: 'Coleção local · Código fechado',
     noIndex: true,
     links: [],
@@ -773,7 +756,7 @@ export const recentProjects: Project[] = [
     },
     caseGallery: [
       {
-        title: 'Paleta original',
+        title: 'A Queda · Original',
         caption:
           'O vermelho das asas destaca a descida na primeira versão de A Queda.',
         image: {
@@ -785,7 +768,7 @@ export const recentProjects: Project[] = [
         },
       },
       {
-        title: 'Fio do Eclipse',
+        title: 'Fio do Eclipse · Noite',
         caption: 'A segunda obra recebe a mesma paleta violeta da coleção.',
         image: {
           src: '/images/projects/cases/edy-wallpapers-3-1600.webp',
@@ -795,43 +778,18 @@ export const recentProjects: Project[] = [
           fit: 'contain',
         },
       },
-    ],
-    demo: {
-      title: 'Demonstração de EDY Wallpapers',
-      description:
-        'A Queda à noite, paleta original e Fio do Eclipse em 16 segundos.',
-      src: '/media/edy-wallpapers/demo.mp4',
-      poster: '/media/edy-wallpapers/poster.webp',
-      captions: '/media/edy-wallpapers/pt-BR.vtt',
-    },
-  },
-  {
-    slug: 'fio-do-eclipse',
-    title: 'Fio do Eclipse',
-    displayTitle: 'Fio do Eclipse',
-    subtitle: 'Um clique rompe o fio entre duas figuras.',
-    summary:
-      'Neste papel de parede interativo, duas figuras desenhadas com caracteres flutuam diante de um eclipse.',
-    problem:
-      'A interação precisa ser visível mesmo sobre um fundo detalhado e manter a composição legível quando o ponteiro para.',
-    solution:
-      'O ponteiro desloca os caracteres. Ao romper o fio, as figuras se desfazem em pontos de luz e voltam à posição inicial.',
-    outcome:
-      'A cena se recompõe em cerca de sete segundos. Há uma alternativa em Canvas 2D e suporte a movimento reduzido.',
-    keywords: ['Arte ASCII', 'Interação'],
-    stack: ['JavaScript', 'WebGL 2', 'Canvas 2D', 'Lively Wallpaper'],
-    features: ['Equilíbrio', 'Ruptura', 'Composição vertical'],
-    status: 'Papel de parede · Código fechado',
-    noIndex: true,
-    links: [],
-    image: {
-      src: '/images/projects/covers/fio-do-eclipse-1600.webp',
-      alt: 'O fio luminoso une as mãos das duas figuras abaixo do eclipse.',
-      width: 1600,
-      height: 900,
-      fit: 'contain',
-    },
-    caseGallery: [
+
+      {
+        title: 'Fio do Eclipse · Original',
+        caption: 'O fio luminoso une as mãos das duas figuras abaixo do eclipse.',
+        image: {
+          src: '/images/projects/covers/fio-do-eclipse-1600.webp',
+          alt: 'Duas figuras aladas sob um eclipse em tons de cobre.',
+          width: 1600,
+          height: 900,
+          fit: 'contain',
+        },
+      },
       {
         title: 'Ruptura',
         caption:
@@ -858,11 +816,23 @@ export const recentProjects: Project[] = [
       },
     ],
     demo: {
-      title: 'Demonstração de Fio do Eclipse',
-      description: 'Equilíbrio, ruptura e composição vertical em 16 segundos.',
-      src: '/media/fio-do-eclipse/demo.mp4',
-      poster: '/media/fio-do-eclipse/poster.webp',
-      captions: '/media/fio-do-eclipse/pt-BR.vtt',
+      title: 'Demonstração de EDY Wallpapers',
+      description:
+        'Compare as duas versões de A Queda e veja Fio do Eclipse na edição Noite.',
+      src: '/media/edy-wallpapers/demo.mp4',
+      poster: '/media/edy-wallpapers/poster.webp',
+      captions: '/media/edy-wallpapers/pt-BR.vtt',
     },
+    extraDemos: [
+      {
+        id: 'fio-do-eclipse',
+        title: 'Fio do Eclipse',
+        description:
+          'Veja o fio se romper, as figuras se dispersarem e a cena se adaptar a uma tela vertical.',
+        src: '/media/fio-do-eclipse/demo.mp4',
+        poster: '/media/fio-do-eclipse/poster.webp',
+        captions: '/media/fio-do-eclipse/pt-BR.vtt',
+      },
+    ],
   },
 ];

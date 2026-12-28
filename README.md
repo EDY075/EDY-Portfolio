@@ -29,11 +29,11 @@ Uma experiência responsiva, cinematográfica e orientada a case studies — con
 
 **[LIVE DEMO](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/)** · **[GITHUB](https://github.com/EDY075/EDY-Portfolio)** · **[LINKEDIN](https://www.linkedin.com/in/edmilsongomes21/)**
 
-## Terceira edição · 37 projetos
+## Terceira edição · 36 projetos
 
 Ao abrir ou recarregar o início, a marca EG aparece enquanto a foto e as fontes são preparadas. Em seguida, seis cursores simulam a montagem do portfólio. A câmera acompanha a sequência inteira automaticamente. A navegação e o botão **Rever montagem** ficam disponíveis ao final. A repetição também começa pela marca EG. Voltar pelas páginas internas após a montagem preserva a navegação. Com movimento reduzido ou JavaScript desativado, a página abre pronta.
 
-[Explorar a galeria 3D](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work#explorar-3d) · [Ver os 24 projetos com demonstração](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work?filtro=demo) · [Conhecer a trajetória](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/about)
+[Explorar a galeria 3D](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work#explorar-3d) · [Ver os 23 projetos com demonstração](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work?filtro=demo) · [Conhecer a trajetória](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/about)
 
 ![Catálogo da terceira edição com carrossel, filtro e acesso à galeria 3D](docs/assets/github/portfolio-v3.jpg)
 
@@ -52,8 +52,7 @@ A [segunda edição](https://github.com/EDY075/EDY-Portfolio/tree/085ade669b0806
 - [Lúmen 3](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/lumen#demonstracao) · Uma imagem em partículas.
 - [Limiar](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/limiar#demonstracao) · Fogo, água ou gelo?
 - [EdFlow](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edflow#demonstracao) · O que aconteceu após o comando?
-- [EDY Wallpapers](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-wallpapers#demonstracao) · A Queda em violeta.
-- [Fio do Eclipse](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/fio-do-eclipse#demonstracao) · Um fio entre duas figuras.
+- [EDY Wallpapers](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-wallpapers#demonstracao) · A Queda e [Fio do Eclipse](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-wallpapers#fio-do-eclipse) na mesma coleção.
 
 ## Demonstração em movimento
 
@@ -69,7 +68,7 @@ https://github.com/user-attachments/assets/7668f4da-9530-4102-8719-9fa3e71c3e60
 
 ## Sobre o projeto
 
-EDY — GOMES é o portfólio pessoal de Edmilson Gomes. O projeto combina direção visual editorial, fotografia aprovada e capturas autênticas de produto para apresentar 37 projetos de desenvolvimento web, automação, cibersegurança defensiva, suporte de TI e análise de dados.
+EDY — GOMES é o portfólio pessoal de Edmilson Gomes. O projeto combina direção visual editorial, fotografia aprovada e capturas autênticas de produto para apresentar 36 projetos de desenvolvimento web, automação, cibersegurança defensiva, suporte de TI e análise de dados.
 
 Desktop e mobile possuem composições próprias. A experiência preserva hierarquia, legibilidade e navegação narrativa em cada formato, sem tratar o mobile como uma simples redução do layout amplo.
 
@@ -98,7 +97,7 @@ Desktop e mobile possuem composições próprias. A experiência preserva hierar
 | [EDY RECON](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-recon) | OSINT · Python | Toolkit de reconhecimento autorizado; a distribuição pública demonstra os fluxos offline. |
 | [WAR ROOM](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/war-room) | Documentário · Threat Intelligence | 17 dossiês, 102 capítulos, cartografia e narração autorizada baseada na voz do autor. |
 
-O catálogo completo reúne 37 projetos. A [curadoria cinematográfica](docs/PORTFOLIO_CURATION_2026-10-06.md) apresenta a seleção editorial de outubro de 2026. Os cases apresentam origem, problema, solução, funcionalidades e imagens internas, com identificação de capturas reais e artes ilustrativas.
+O catálogo completo reúne 36 projetos. A [curadoria cinematográfica](docs/PORTFOLIO_CURATION_2026-10-06.md) apresenta a seleção editorial de outubro de 2026. Os cases apresentam origem, problema, solução, funcionalidades e imagens internas, com identificação de capturas reais e artes ilustrativas.
 
 ## WAR ROOM · edição documental
 

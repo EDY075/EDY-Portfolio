@@ -90,6 +90,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <nav className="pf-internal-nav pf-case-index" aria-label="Seções do projeto">
             {project.origin && <a href="#origem">Origem</a>}
             {project.demo && <a href="#demonstracao">Demonstração</a>}
+            {project.extraDemos?.map(video => (
+              <a key={video.id} href={'#' + video.id}>{video.title}</a>
+            ))}
             <a href="#identidade">Identidade visual</a>
             {caseSlides.length > 0 && <a href="#galeria">Imagens do projeto</a>}
             <a href="#desafio">Problema e solução</a>
@@ -106,6 +109,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         )}
 
         {project.demo && <CaseDemo demo={project.demo} />}
+        {project.extraDemos?.map(video => (
+          <CaseDemo key={video.id} id={video.id} heading={video.title} demo={video} />
+        ))}
         <ProjectIdentity identity={caseIdentities[project.slug]} />
 
         {caseSlides.length > 0 && <CaseGallery title={project.title} slides={caseSlides} />}

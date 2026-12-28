@@ -57,6 +57,7 @@ export type Project = {
     right: { name: string; image: ProjectImage };
   };
   demo?: CaseDemo;
+  extraDemos?: (CaseDemo & { id: string })[];
 };
 
 export const crmProject: Project = {
@@ -582,7 +583,7 @@ const selectProjects = (slugs: string[]): Project[] => slugs.map((slug) => {
 
 export const featuredProjects = selectProjects([
   'buscafit', 'estudos', 'viagens', 'edy-jardins', 'memorias-edy', 'central-t3',
-  'edy-fx', 'lumen', 'limiar', 'edflow', 'edy-wallpapers', 'fio-do-eclipse',
+  'edy-fx', 'lumen', 'limiar', 'edflow', 'edy-wallpapers',
   'edy-suite', 'edy-enterprise', 'edy-assist', 'edy-games',
   'edy-closet', 'zarah', 'edy-energy', 'colmeia-office', 'edy-crm', 'edy-soc-analytics',
   'edy-shadowcat', 'edy-recon', 'war-room',
@@ -593,7 +594,10 @@ export const technicalProjects = selectProjects([
 ]);
 export const clientProjects = selectProjects(['raquel-web', 'cr-fitness', 'assistente-personalizado', 'andrea-tur']);
 export const projects: Project[] = [...featuredProjects, ...technicalProjects, ...clientProjects];
-export const demoVideoPaths = projects.flatMap(({ demo }) => demo ? [demo.src] : []);
+export const demoVideoPaths = projects.flatMap(({ demo, extraDemos = [] }) => [
+  ...(demo ? [demo.src] : []),
+  ...extraDemos.map(video => video.src),
+]);
 
 export function isIndexableProject(project: Project) {
   return !project.noIndex && !['zarah', 'assistente-personalizado', 'edy-shadowcat'].includes(project.slug);
