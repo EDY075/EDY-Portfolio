@@ -6,7 +6,7 @@ A terceira edição mantém o Worker `edy-gomes-portfolio-v2` e o endereço púb
 
 A referência para recuperar a edição anterior é o commit `085ade669b08069a1db4b67b340a61a074741c6f`. Antes da troca, 100% do tráfego estava na versão `9ac798f6-269c-4163-b454-efc95f69bf4f` do Worker. Antes de reverter, confira o histórico e os vínculos do Worker no Wrangler.
 
-Verifique a abertura em uma nova sessão, a repetição manual, os 26 projetos em `/work`, os 13 resultados de `/work?filtro=demo`, a navegação em `/work#explorar-3d` e o assunto em `/contact?projeto=edy-jardins`. Verifique também o domínio de canonical e sitemap e as imagens nas páginas individuais.
+Verifique a abertura em uma nova sessão, a repetição manual, os 37 projetos em `/work`, os 24 resultados de `/work?filtro=demo`, a navegação em `/work#explorar-3d` e o assunto em `/contact?projeto=edy-jardins`. Verifique também o domínio de canonical e sitemap e as imagens nas páginas individuais.
 
 ## Segunda edição
 

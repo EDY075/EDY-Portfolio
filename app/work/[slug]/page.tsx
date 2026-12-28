@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { notFound, redirect } from 'next/navigation';
 import { SiteFrame } from '@/components/SiteFrame';
 import { PageReveal } from '@/components/PageReveal';
-import { getProject, projects } from '@/data/projects';
+import { isIndexableProject, getProject, projects } from '@/data/projects';
 import { ProjectVisual } from '@/components/ProjectVisual';
 import { CaseGallery } from '@/components/CaseGallery';
 import { NextChapter } from '@/components/NextChapter';
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: project.title,
     description: project.summary,
     ...pageSocialMetadata(`/work/${project.slug}`, `${project.title} — EDY GOMES`, project.summary, project.image),
-    ...(['zarah', 'assistente-personalizado', 'edy-shadowcat'].includes(project.slug) ? { robots: { index: false, follow: false } } : {}),
+    ...(!isIndexableProject(project) ? { robots: { index: false, follow: false } } : {}),
   };
 }
 

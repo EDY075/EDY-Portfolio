@@ -8,7 +8,7 @@ export function CaseDemo({ demo }: { demo: CaseDemoContent }) {
   return (
     <section id="demonstracao" className="pf-section pf-section-dark pf-case-demo" aria-labelledby="pf-case-demo-title">
       <div className="pf-case-demo-heading">
-        <p className="pf-case-demo-label">Gravação de tela</p>
+        <p className="pf-case-demo-label">Vídeo do projeto</p>
         <h2 id="pf-case-demo-title" className="pf-heading">Demonstração</h2>
         <p>{demo.description}</p>
       </div>

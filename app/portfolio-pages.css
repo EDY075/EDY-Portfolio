@@ -342,6 +342,9 @@
   font-size: clamp(2.75rem, 5.8vw, 7rem);
   line-height: .9;
 }
+.eg-site .case-hero-viagens .pf-title,
+.eg-site .case-hero-edy-wallpapers .pf-title,
+.eg-site .case-hero-memorias-edy .pf-title,
 .eg-site .case-hero-edy-soc-analytics .pf-title,
 .eg-site .case-hero-edy-scanurl-family .pf-title,
 .eg-site .case-hero-assistente-personalizado .pf-title { font-size: clamp(2.4rem, 4.55vw, 6.1rem); }

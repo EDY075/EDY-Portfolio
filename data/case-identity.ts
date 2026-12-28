@@ -1,3 +1,4 @@
+import { recentIdentities } from './recent-projects';
 import { decemberIdentities } from './portfolio-2026';
 import { productIdentities } from './case-identities-product';
 import { technicalIdentities } from './case-identities-technical';
@@ -11,6 +12,7 @@ export type CaseIdentity = {
 };
 
 export const caseIdentities = {
+  ...recentIdentities,
   ...productIdentities,
   ...decemberIdentities,
   'edy-enterprise': {

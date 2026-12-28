@@ -60,6 +60,10 @@
   z-index: var(--pf-orbit-depth);
 }
 
+@media (min-width: 601px) and (hover: hover) {
+  .pf-orbit-tiles:has(> :nth-child(31)) .pf-orbit-tile { width: 10.5%; }
+}
+
 .pf-orbit-tile:is(:hover, :focus-within) { z-index: 102 !important; }
 
 .pf-orbit-link {

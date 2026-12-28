@@ -1,3 +1,4 @@
+import { recentProjects } from './recent-projects';
 import { decemberProjects } from './portfolio-2026';
 import type { CaseIdentitySlug } from './case-identity';
 
@@ -31,6 +32,7 @@ export type Project = {
   displayTitle: string;
   subtitle: string;
   summary: string;
+  noIndex?: boolean;
   origin?: string;
   coverNote?: string;
   status: string;
@@ -571,7 +573,7 @@ const commissionedProjects: Project[] = [
   },
 ];
 
-const catalog = [...decemberProjects, ...operationalProjects, ...researchProjects, ...commissionedProjects];
+const catalog = [...recentProjects, ...decemberProjects, ...operationalProjects, ...researchProjects, ...commissionedProjects];
 const selectProjects = (slugs: string[]): Project[] => slugs.map((slug) => {
   const project = catalog.find((item) => item.slug === slug);
   if (!project) throw new Error(`Unknown project in portfolio selection: ${slug}`);
@@ -579,7 +581,9 @@ const selectProjects = (slugs: string[]): Project[] => slugs.map((slug) => {
 });
 
 export const featuredProjects = selectProjects([
-  'edy-jardins', 'edy-suite', 'edy-enterprise', 'edy-assist', 'edy-games',
+  'buscafit', 'estudos', 'viagens', 'edy-jardins', 'memorias-edy', 'central-t3',
+  'edy-fx', 'lumen', 'limiar', 'edflow', 'edy-wallpapers', 'fio-do-eclipse',
+  'edy-suite', 'edy-enterprise', 'edy-assist', 'edy-games',
   'edy-closet', 'zarah', 'edy-energy', 'colmeia-office', 'edy-crm', 'edy-soc-analytics',
   'edy-shadowcat', 'edy-recon', 'war-room',
 ]);
@@ -589,4 +593,8 @@ export const technicalProjects = selectProjects([
 ]);
 export const clientProjects = selectProjects(['raquel-web', 'cr-fitness', 'assistente-personalizado', 'andrea-tur']);
 export const projects: Project[] = [...featuredProjects, ...technicalProjects, ...clientProjects];
+export function isIndexableProject(project: Project) {
+  return !project.noIndex && !['zarah', 'assistente-personalizado', 'edy-shadowcat'].includes(project.slug);
+}
+
 export const getProject = (slug: string) => projects.find((project) => project.slug === slug);

@@ -277,3 +277,13 @@ Os 15 cards passaram a reproduzir suas capas animadas sem controles. O hover ini
 Verificação local em Chrome e em perfis emulados de Android, iPhone e iPad. No perfil aproximado do Moto G8 com CPU 4× mais lenta e rede de 1,6 Mbit/s, a passagem rápida por três cards carregou apenas o vídeo do card selecionado. Build, lint, tipos e simulação do deploy passaram.
 
 Publicado no Worker edy-gomes-portfolio-v2, versão `bc436748-dc83-4e92-8c47-edac99bab607` com 100% do tráfego. A mesma matriz e a simulação de conexão lenta passaram no endereço público.
+
+## Catálogo de dezembro de 2026
+
+O coordenador integrou 11 projetos, as capturas e os vídeos. A simulação de delegação não disponibilizou revisão independente.
+
+O build local do Worker foi testado em Chrome com Playwright. A listagem exibiu 37 projetos, o filtro exibiu 24 e o índice da galeria exibiu 37. A navegação do carrossel, as imagens, o vídeo, as quatro legendas e o contato por projeto funcionaram nos 11 casos novos. A Central T3 aponta para o repositório público. Os dez casos de código fechado usam noindex e não têm links para os repositórios.
+
+A lista passou pelas larguras de 320, 360, 390, 430, 599, 600, 601, 768, 844, 900, 1024, 1049, 1050, 1051, 1366, 1440 e 1920 px. As páginas novas foram verificadas em 320, 390, 768, 901 e 1366 px. A verificação de texto a 200% cobriu a lista, BuscaFit, Estudos, Viagens e Central T3 em 1280 × 900. O teste usou movimento reduzido. Não houve rolagem horizontal do documento. Aparelhos físicos e zoom nativo continuam pendentes.
+
+No carrossel com mais de 30 capas, reduzir a largura das miniaturas no computador deixa mais área de cada imagem visível. Em telas pequenas o carrossel mantém três capas. Para novos títulos, verificar a quebra de palavras na passagem para duas colunas acima de 900 px.

@@ -29,17 +29,31 @@ Uma experiência responsiva, cinematográfica e orientada a case studies — con
 
 **[LIVE DEMO](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/)** · **[GITHUB](https://github.com/EDY075/EDY-Portfolio)** · **[LINKEDIN](https://www.linkedin.com/in/edmilsongomes21/)**
 
-## Terceira edição · 26 projetos
+## Terceira edição · 37 projetos
 
 Ao abrir ou recarregar o início, a marca EG aparece enquanto a foto e as fontes são preparadas. Em seguida, seis cursores simulam a montagem do portfólio. A câmera acompanha a sequência inteira automaticamente. A navegação e o botão **Rever montagem** ficam disponíveis ao final. A repetição também começa pela marca EG. Voltar pelas páginas internas após a montagem preserva a navegação. Com movimento reduzido ou JavaScript desativado, a página abre pronta.
 
-[Explorar a galeria 3D](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work#explorar-3d) · [Ver os 13 projetos com demonstração](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work?filtro=demo) · [Conhecer a trajetória](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/about)
+[Explorar a galeria 3D](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work#explorar-3d) · [Ver os 24 projetos com demonstração](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work?filtro=demo) · [Conhecer a trajetória](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/about)
 
 ![Catálogo da terceira edição com carrossel, filtro e acesso à galeria 3D](docs/assets/github/portfolio-v3.jpg)
 
 O botão **Quero um projeto assim** leva o nome do trabalho até a página de contato. A mensagem só é enviada pelo visitante no aplicativo de e-mail.
 
 A [segunda edição](https://github.com/EDY075/EDY-Portfolio/tree/085ade669b08069a1db4b67b340a61a074741c6f) e a [primeira edição](https://github.com/EDY075/EDY-Portfolio/tree/archive/portfolio-v1) permanecem no histórico.
+
+## Projetos adicionados em dezembro
+
+- [Central T3](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/central-t3#demonstracao) · Onde eu parei?
+- [EDY BuscaFit](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/buscafit#demonstracao) · Onde treinar em São Paulo?
+- [Estudos da Galega](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/estudos#demonstracao) · Por onde começar a estudar?
+- [Planejador de viagens](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/viagens#demonstracao) · Para onde você vai?
+- [Memórias EDY](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/memorias-edy#demonstracao) · Onde ficou aquela conversa?
+- [EDY FX](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-fx#demonstracao) · Um efeito em cada mão.
+- [Lúmen 3](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/lumen#demonstracao) · Uma imagem em partículas.
+- [Limiar](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/limiar#demonstracao) · Fogo, água ou gelo?
+- [EdFlow](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edflow#demonstracao) · O que aconteceu após o comando?
+- [EDY Wallpapers](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-wallpapers#demonstracao) · A Queda em violeta.
+- [Fio do Eclipse](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/fio-do-eclipse#demonstracao) · Um fio entre duas figuras.
 
 ## Demonstração em movimento
 
@@ -55,7 +69,7 @@ https://github.com/user-attachments/assets/7668f4da-9530-4102-8719-9fa3e71c3e60
 
 ## Sobre o projeto
 
-EDY — GOMES é o portfólio pessoal de Edmilson Gomes. O projeto combina direção visual editorial, fotografia aprovada e capturas autênticas de produto para apresentar 26 projetos de desenvolvimento web, automação, cibersegurança defensiva, suporte de TI e análise de dados.
+EDY — GOMES é o portfólio pessoal de Edmilson Gomes. O projeto combina direção visual editorial, fotografia aprovada e capturas autênticas de produto para apresentar 37 projetos de desenvolvimento web, automação, cibersegurança defensiva, suporte de TI e análise de dados.
 
 Desktop e mobile possuem composições próprias. A experiência preserva hierarquia, legibilidade e navegação narrativa em cada formato, sem tratar o mobile como uma simples redução do layout amplo.
 
@@ -84,7 +98,7 @@ Desktop e mobile possuem composições próprias. A experiência preserva hierar
 | [EDY RECON](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/edy-recon) | OSINT · Python | Toolkit de reconhecimento autorizado; a distribuição pública demonstra os fluxos offline. |
 | [WAR ROOM](https://edy-gomes-portfolio-v2.edy-scanurl-family-worker.workers.dev/work/war-room) | Documentário · Threat Intelligence | 17 dossiês, 102 capítulos, cartografia e narração autorizada baseada na voz do autor. |
 
-O catálogo completo reúne 26 projetos. A [curadoria cinematográfica](docs/PORTFOLIO_CURATION_2026-10-06.md) apresenta a seleção editorial de outubro de 2026. Os cases apresentam origem, problema, solução, funcionalidades e imagens internas, com identificação de capturas reais e artes ilustrativas.
+O catálogo completo reúne 37 projetos. A [curadoria cinematográfica](docs/PORTFOLIO_CURATION_2026-10-06.md) apresenta a seleção editorial de outubro de 2026. Os cases apresentam origem, problema, solução, funcionalidades e imagens internas, com identificação de capturas reais e artes ilustrativas.
 
 ## WAR ROOM · edição documental
 
@@ -182,9 +196,11 @@ O EDY CRM entra como o sétimo destaque, com duas capturas reais da demonstraç�
 
 ## Desenvolvimento local
 
-Requisitos: Node.js 22.13 ou superior.
+Use o Node.js 22.13 ou superior. [Baixe o ZIP](https://github.com/EDY075/EDY-Portfolio/archive/refs/heads/main.zip) e extraia a pasta ou clone o repositório. Se usou o ZIP, comece com `npm ci` dentro da pasta extraída.
 
 ```bash
+git clone https://github.com/EDY075/EDY-Portfolio.git
+cd EDY-Portfolio
 npm ci
 npm run dev
 ```
