@@ -593,6 +593,8 @@ export const technicalProjects = selectProjects([
 ]);
 export const clientProjects = selectProjects(['raquel-web', 'cr-fitness', 'assistente-personalizado', 'andrea-tur']);
 export const projects: Project[] = [...featuredProjects, ...technicalProjects, ...clientProjects];
+export const demoVideoPaths = projects.flatMap(({ demo }) => demo ? [demo.src] : []);
+
 export function isIndexableProject(project: Project) {
   return !project.noIndex && !['zarah', 'assistente-personalizado', 'edy-shadowcat'].includes(project.slug);
 }

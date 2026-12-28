@@ -1,6 +1,7 @@
+import { demoVideoPaths } from './data/projects';
 import app from 'vinext/server/fetch-handler';
 
-const demoPaths = new Set(['/media/raquel-web/demo.mp4', '/media/edy-closet/demo.mp4', '/media/edy-enterprise/demo.mp4']);
+const demoPaths = new Set(demoVideoPaths);
 const maintenancePath = '/fora-do-ar';
 
 interface Env {

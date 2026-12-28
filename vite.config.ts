@@ -1,3 +1,4 @@
+import { demoVideoPaths } from './data/projects';
 import { sites } from '@openai/sites-vite-plugin';
 import tailwindcss from '@tailwindcss/postcss';
 import vinext from 'vinext';
@@ -18,7 +19,7 @@ const localBindingConfig = {
   main: './worker.ts',
   assets: {
     binding: 'ASSETS',
-    run_worker_first: ['/media/raquel-web/demo.mp4', '/media/edy-closet/demo.mp4', '/media/edy-enterprise/demo.mp4'],
+    run_worker_first: demoVideoPaths,
   },
   compatibility_flags: ['nodejs_compat'],
   vars: publicVars,
