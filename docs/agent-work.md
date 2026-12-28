@@ -293,3 +293,7 @@ No carrossel com mais de 30 capas, reduzir a largura das miniaturas no computado
 A Queda e Fio do Eclipse compartilham um cartão. A URL anterior de Fio do Eclipse redireciona para o segundo vídeo da coleção. O parâmetro antigo de contato também identifica EDY Wallpapers.
 
 No Chrome com Playwright, a lista, o carrossel e a galeria 3D mostraram 36 projetos e 23 com demonstração. Os dois vídeos da coleção reproduziram com legendas e aceitaram avanço. A galeria carregou cinco imagens distintas. A lista e a coleção foram verificadas em 320, 390, 430, 600, 601, 768, 844, 900, 901, 1024, 1366, 1440 e 1920 px, além de 1280 px com texto a 200%. Sem rolagem horizontal do documento. Testes em aparelhos físicos e com zoom nativo ficaram fora dessa verificação.
+
+## Busca do catálogo · 28/12/2026
+
+Coordenação implementa a busca por nome, assunto e tecnologia na página de projetos e testa as duas seleções do catálogo. Revisão independente pelo ECC. Sem alteração da galeria 3D ou publicação.

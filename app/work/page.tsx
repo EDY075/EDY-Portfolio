@@ -6,6 +6,7 @@ import { SiteFrame } from '@/components/SiteFrame';
 import { ProjectExplorer, GalleryLaunch } from '@/components/ProjectExplorer';
 import { ProjectCard } from '@/components/ProjectCard';
 import { ProjectPreviewProvider } from '@/components/ProjectPreviewProvider';
+import { ProjectSearch } from './ProjectSearch';
 import { ProjectOrbit } from './ProjectOrbit';
 import { clientProjects, featuredProjects, projects, technicalProjects } from '@/data/projects';
 import { pageSocialMetadata } from '@/lib/seo';
@@ -57,6 +58,9 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
             <div className="edy-launch-row">
               <GalleryLaunch/>
               <a href="#destaques">Ver lista <ArrowDown aria-hidden="true" size={17}/></a>
+              <ProjectSearch demo={demo} entries={visible.map(({slug, title, subtitle, keywords, stack}) => ({
+                slug, title, subtitle, terms: [...keywords, ...stack].join(' '),
+              }))} />
             </div>
           </div>
           <ProjectOrbit projects={orbitProjects} />

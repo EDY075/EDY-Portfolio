@@ -543,3 +543,46 @@
     gap: 0.35em;
   }
 }
+
+.eg-site .pf-find-open, .eg-site .pf-find button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .4rem .7rem;
+  border: 1px solid currentColor;
+  border-radius: .55rem;
+  color: inherit;
+  background: transparent;
+  font: 750 .95rem/1.2 var(--eg-sans);
+  cursor: pointer;
+}
+.eg-site .pf-find-open:is(:hover,:focus-visible), .eg-site .pf-find button:is(:hover,:focus-visible) {
+  color: var(--eg-accent);
+}
+.eg-site dialog.pf-find {
+  margin: auto;
+  width: min(38rem, 94vw);
+  max-width: none;
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(.85rem, 3vw, 1.6rem);
+  background: var(--eg-ink);
+  color: var(--eg-paper);
+  border: 1px solid #eeeee355;
+  border-radius: 1rem;
+  font: 500 1rem/1.4 var(--eg-sans);
+  overflow-wrap: anywhere;
+}
+.pf-find::backdrop { background: #11140dd9; }
+.pf-find-row { display: flex; align-items: center; justify-content: space-between; gap: .6rem; min-height: 52px; }
+.eg-site .pf-find h2 { font: 750 1.35rem/1.15 var(--eg-sans); margin: 0; }
+.eg-site .pf-find input { width: 100%; margin: .6rem 0; padding: .8rem; background: var(--eg-paper); color: var(--eg-ink); border: 0; border-radius: .45rem; font: inherit; }
+.pf-find input:focus-visible { outline: 2px solid var(--eg-accent); outline-offset: 3px; }
+.pf-find ul { list-style: none; padding: 0; margin: 0; max-height: 46dvh; overflow: auto; overscroll-behavior: contain; }
+.eg-site .pf-find li a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .25rem .65rem; padding: .85rem .4rem; border-top: 1px solid #eeeee344; color: inherit; }
+.pf-find li small { grid-column: 1/-1; font-size: .9rem; }
+.eg-site .pf-find li a:is(:hover,:focus-visible) { color: var(--eg-accent); background: #ffffff0d; outline-offset: -3px; }
