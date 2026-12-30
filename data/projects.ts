@@ -582,7 +582,7 @@ const selectProjects = (slugs: string[]): Project[] => slugs.map((slug) => {
 });
 
 export const featuredProjects = selectProjects([
-  'buscafit', 'estudos', 'viagens', 'edy-jardins', 'memorias-edy', 'central-t3',
+  'buscafit', 'memorias-edy', 'central-t3',
   'edy-fx', 'lumen', 'limiar', 'edflow', 'edy-wallpapers',
   'edy-suite', 'edy-enterprise', 'edy-assist', 'edy-games',
   'edy-closet', 'zarah', 'edy-energy', 'colmeia-office', 'edy-crm', 'edy-soc-analytics',
@@ -592,7 +592,10 @@ export const technicalProjects = selectProjects([
   'decepticon-local-studio', 'edy-appsec-workbench', 'edy-sentinel',
   'edy-verdict', 'edy-siem', 'edy-shield', 'edy-scanurl-family', 'edy-helpdesk',
 ]);
-export const clientProjects = selectProjects(['raquel-web', 'cr-fitness', 'assistente-personalizado', 'andrea-tur']);
+export const clientProjects = selectProjects([
+  'pizzaria-do-edy', 'estudos', 'viagens', 'edy-jardins',
+  'raquel-web', 'cr-fitness', 'assistente-personalizado', 'andrea-tur',
+]);
 export const projects: Project[] = [...featuredProjects, ...technicalProjects, ...clientProjects];
 export const demoVideoPaths = projects.flatMap(({ demo, extraDemos = [] }) => [
   ...(demo ? [demo.src] : []),

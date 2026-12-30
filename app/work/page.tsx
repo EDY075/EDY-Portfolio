@@ -29,7 +29,7 @@ const galleryCovers = ['cr-fitness', 'war-room', 'edy-energy'].flatMap(slug => {
 });
 
 const sites = new Set([
-  'edy-jardins', 'edy-suite', 'edy-enterprise', 'edy-closet', 'edy-games',
+  'pizzaria-do-edy', 'edy-jardins', 'edy-suite', 'edy-enterprise', 'edy-closet', 'edy-games',
   'colmeia-office', 'edy-energy', 'war-room', 'edy-appsec-workbench',
   'edy-scanurl-family', 'cr-fitness', 'andrea-tur',
 ]);

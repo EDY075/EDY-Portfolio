@@ -2,6 +2,16 @@ import type { Project } from './projects';
 import type { CaseIdentity } from './case-identity';
 
 export const recentIdentities = {
+  'pizzaria-do-edy': {
+    description:
+      'No fundo creme, o laranja destaca os botões de escolha e acompanha a marca da pizzaria.',
+    typography: 'Lobster na marca e DM Sans nos sabores, preços e controles.',
+    colors: [
+      { name: 'Molho', value: '#F4511E' },
+      { name: 'Creme', value: '#FFFBF6' },
+      { name: 'Texto', value: '#241D19' },
+    ],
+  },
   'central-t3': {
     description:
       'Verde-menta nos controles e azul-petróleo no cabeçalho e no filtro ativo.',
@@ -164,6 +174,58 @@ export const recentIdentities = {
 } satisfies Record<string, CaseIdentity>;
 
 export const recentProjects: Project[] = [
+  {
+    slug: 'pizzaria-do-edy',
+    title: 'Pizzaria do Edy',
+    displayTitle: 'Pizzaria do Edy',
+    subtitle: 'Dois sabores, uma pizza. Veja cada metade antes de pedir.',
+    summary:
+      'No cardápio da Pizzaria do Edy, a pessoa escolhe o tamanho, combina sabores e vê a pizza montada antes de colocar o pedido na sacola.',
+    problem:
+      'Quando duas pessoas dividem uma pizza, como conferir o sabor de cada metade e o preço da combinação no celular?',
+    solution:
+      'A lista permite buscar os sabores. Na montagem, cada metade ganha seus próprios ingredientes e o preço acompanha as escolhas.',
+    outcome:
+      'O cliente pode conferir a combinação e o total na mesma tela. Para pedidos em grupo, a calculadora sugere quantas pizzas pedir.',
+    keywords: ['Gastronomia', 'Cardápio digital'],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Cloudflare Workers'],
+    features: ['Busca por sabor', 'Pizza meio a meio', 'Calculadora de porções'],
+    status: 'Cardápio online',
+    links: [
+      { label: 'Ver cardápio', href: 'https://pizzaria-do-edy.liliudao98.workers.dev/' },
+    ],
+    image: {
+      src: '/images/projects/covers/pizzaria-do-edy-1366.webp',
+      width: 1366,
+      height: 768,
+      alt: 'Pizzaria do Edy ao lado de uma pizza de pepperoni na abertura do cardápio.',
+      fit: 'cover',
+    },
+    caseGallery: [
+      {
+        title: 'Escolha dos sabores',
+        caption: 'A lista lateral reúne busca, categorias e preços ao lado da vitrine.',
+        image: {
+          src: '/images/projects/cases/pizzaria-do-edy-lista-1366.webp',
+          width: 1366,
+          height: 850,
+          alt: 'Cardápio aberto com campo de busca e lista de pizzas.',
+          fit: 'contain',
+        },
+      },
+      {
+        title: 'Meio a meio',
+        caption: 'Pepperoni de um lado e marguerita do outro. A montagem mostra o tamanho e o preço da combinação.',
+        image: {
+          src: '/images/projects/cases/pizzaria-do-edy-metades-390.webp',
+          width: 390,
+          height: 844,
+          alt: 'No celular, pizza de dois sabores com opções de tamanho e ingredientes.',
+          fit: 'contain',
+        },
+      },
+    ],
+  },
   {
     slug: 'central-t3',
     title: 'Central T3',

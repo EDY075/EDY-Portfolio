@@ -309,3 +309,9 @@ As capturas adicionais vieram dos repositórios públicos do autor. A tela de co
 A revisão identificou a necessidade de manter a escolha enquanto o teclado está nos controles. O teste confirma a retomada da rotação ao sair. No Chrome isolado com Playwright, scripts/qa-work-previews.mjs verificou 32 dimensões de 320 a 3840 px, retrato e paisagem, com texto normal e a 200%. Cobriu as setas, o acesso à galeria e à lista, a saída do mouse, o erro de reprodução, movimento reduzido e toque emulado. A busca passou em scripts/qa-project-search.mjs nos dois filtros. As capturas de conferência local ficaram em work/hero.png, work/mobile.png e work/lumen1.png e work/lumen2.png. Zoom nativo, outros navegadores e aparelhos físicos permanecem pendentes.
 
 Publicação dos controles, das prévias e da busca autorizada após o teste local.
+
+## Projetos de clientes · 30/12/2026
+
+Coordenação responsável pela classificação, pelo novo case, pelas imagens do cardápio público e pelos testes. Revisão ECC de classificação e exposição pública em leitura independente.
+
+O cardápio público da Pizzaria do Edy forneceu a abertura e duas telas da experiência de compra. Nenhum dado de cliente ou acesso interno foi incluído. A revisão confirmou a classificação. O teste de navegação validou a presença única dos quatro projetos na seção de clientes, a abertura do case pela busca e o link público. Foram verificados 37 cartões, 24 demonstrações, 8 projetos de clientes, 17 prévias em vídeo e 20 sequências de telas. A matriz de 32 dimensões no Chrome passou com texto normal e ampliado. Permanecem os limites de verificação física descritos acima.
