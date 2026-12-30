@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ResponsiveImage } from '@/components/ResponsiveImage';
 import orbitCovers from '@/data/project-orbit-covers.json';
@@ -64,6 +63,15 @@ function positionOnTrack(progress: number) {
   };
 }
 
+function DirectionArrow({ back = false }: { back?: boolean }) {
+  return (
+    <svg aria-hidden="true" width="32" height="22" viewBox="0 0 32 22" fill="none">
+      <path d="M1 11H29M19 1.5 29 11 19 20.5" stroke="currentColor" strokeWidth="2.6"
+        transform={back ? 'rotate(180 16 11)' : undefined} />
+    </svg>
+  );
+}
+
 export function ProjectOrbit({ projects }: { projects: readonly OrbitProject[] }) {
   const stage = useRef<HTMLDivElement>(null);
   const tiles = useRef<Array<HTMLLIElement | null>>([]);
@@ -71,7 +79,6 @@ export function ProjectOrbit({ projects }: { projects: readonly OrbitProject[] }
   const current = useRef(0);
   const touching = useRef(false);
   const [active, setActive] = useState(0);
-  const [manualPause, setManualPause] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [layout, setLayout] = useState<'compact' | 'wide' | null>(null);
   const [viewable, setViewable] = useState(false);
@@ -128,8 +135,7 @@ export function ProjectOrbit({ projects }: { projects: readonly OrbitProject[] }
     };
   }, []);
 
-  const playing = !manualPause && !reduced;
-  const autoplay = playing && viewable && tabVisible && !hovered && !focused;
+  const autoplay = !reduced && viewable && tabVisible && !hovered && !focused;
 
   useEffect(() => {
     paint(phase.current);
@@ -177,7 +183,6 @@ export function ProjectOrbit({ projects }: { projects: readonly OrbitProject[] }
   }, [autoplay, compact, paint, reduced, target]);
 
   function step(direction: -1 | 1) {
-    setManualPause(true);
     const next = Math.round(target ?? phase.current) + direction;
     if (reduced || compact) {
       setTarget(null);
@@ -240,7 +245,10 @@ export function ProjectOrbit({ projects }: { projects: readonly OrbitProject[] }
         </ul>
       </div>
       <div className="pf-orbit-bar">
-        <div className="pf-orbit-selection" aria-live={playing ? 'off' : 'polite'} aria-atomic="true">
+        <div className="pf-orbit-selection"
+          onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }}
+          onPointerLeave={() => setHovered(false)}
+          aria-live={reduced || focused ? 'polite' : 'off'} aria-atomic="true">
           <strong>{selected.title}</strong>
           <div className="pf-orbit-selection-meta">
             <span>{String(active+1).padStart(2,'0')} / {count}</span>
@@ -258,25 +266,21 @@ export function ProjectOrbit({ projects }: { projects: readonly OrbitProject[] }
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
           >
-            Abrir projeto ↗
+            Abrir projeto <DirectionArrow />
           </Link>
         </div>
-        <div className="pf-orbit-buttons">
-          {!reduced && (
-            <button
-              type="button"
-              aria-label={playing ? 'Pausar carrossel' : 'Reproduzir carrossel'}
-              disabled={layout === null}
-              onClick={() => setManualPause(value => !value)}
-            >
-              {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
-            </button>
-          )}
+        <div
+          className="pf-orbit-buttons"
+          onFocusCapture={event => setFocused(event.target.matches(':focus-visible'))}
+          onKeyDownCapture={() => setFocused(true)}
+          onBlurCapture={() => setFocused(false)}
+          onPointerDown={() => setFocused(false)}
+        >
           <button type="button" aria-label="Projeto anterior" disabled={layout === null} onClick={() => step(-1)}>
-            <ChevronLeft size={21} aria-hidden="true" />
+            <DirectionArrow back />
           </button>
           <button type="button" aria-label="Próximo projeto" disabled={layout === null} onClick={() => step(1)}>
-            <ChevronRight size={21} aria-hidden="true" />
+            <DirectionArrow />
           </button>
         </div>
       </div>

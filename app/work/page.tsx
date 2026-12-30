@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowDown } from 'lucide-react';
+import { List } from 'lucide-react';
 import './gallery.css';
 import type { Metadata } from 'next';
 import { SiteFrame } from '@/components/SiteFrame';
@@ -8,7 +8,7 @@ import { ProjectCard } from '@/components/ProjectCard';
 import { ProjectPreviewProvider } from '@/components/ProjectPreviewProvider';
 import { ProjectSearch } from './ProjectSearch';
 import { ProjectOrbit } from './ProjectOrbit';
-import { clientProjects, featuredProjects, projects, technicalProjects } from '@/data/projects';
+import { type Project, clientProjects, featuredProjects, projects, technicalProjects } from '@/data/projects';
 import { pageSocialMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -33,6 +33,14 @@ const sites = new Set([
   'colmeia-office', 'edy-energy', 'war-room', 'edy-appsec-workbench',
   'edy-scanurl-family', 'cr-fitness', 'andrea-tur',
 ]);
+function previewScreens({ image, caseImage, caseGallery = [] }: Project) {
+  const frames = caseGallery.map(slide => slide.image);
+  if (caseImage) frames.unshift(caseImage);
+  const unique = new Map(frames.map(frame => [frame.src, frame]));
+  unique.delete(image.src);
+  return [...unique.values()].slice(0, 2);
+}
+
 const withDemo = projects.filter(p => p.demo || sites.has(p.slug));
 
 export default async function WorkPage({ searchParams }: { searchParams: Promise<{ filtro?: string | string[] }> }) {
@@ -57,7 +65,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
             </nav>
             <div className="edy-launch-row">
               <GalleryLaunch/>
-              <a href="#destaques">Ver lista <ArrowDown aria-hidden="true" size={17}/></a>
+              <a className="edy-list" href="#destaques"><List aria-hidden="true" size={21}/>Ver lista</a>
               <ProjectSearch demo={demo} entries={visible.map(({slug, title, subtitle, keywords, stack}) => ({
                 slug, title, subtitle, terms: [...keywords, ...stack].join(' '),
               }))} />
@@ -81,9 +89,17 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
                 <p>{intro}</p>
               </div>
               <div className="project-grid pf-project-grid">
-                {items.filter(p => visible.includes(p)).map(({ slug, title, subtitle, keywords, image, previewVideo, caseImage, caseGallery }, index) => (
-                  <ProjectCard key={slug} project={{ slug, title, subtitle, keywords, image, previewVideo, previewImage: previewVideo ? undefined : caseImage ?? caseGallery?.[0]?.image }} index={index + sectionIndex * 3} sequence />
-                ))}
+                {items.filter(p => visible.includes(p)).map((project, index) => {
+                  const { slug, title, subtitle, keywords, image, previewVideo } = project;
+                  return (
+                    <ProjectCard
+                      key={slug}
+                      project={{ slug, title, subtitle, keywords, image, previewVideo, screens: previewScreens(project) }}
+                      index={index + sectionIndex * 3}
+                      sequence
+                    />
+                  );
+                })}
               </div>
             </section>
           ))}

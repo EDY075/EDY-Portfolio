@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { Project } from '@/data/projects';
 import { ProjectVisual } from './ProjectVisual';
 import { PageReveal } from './PageReveal';
@@ -14,7 +14,7 @@ const hoverPreviewQuery = '(hover: hover) and (pointer: fine) and (prefers-reduc
 const hoverDelay = 120;
 const viewportPlaybackLimit = 4650;
 
-type CardProject = Pick<Project, 'slug' | 'title' | 'subtitle' | 'keywords' | 'image' | 'previewVideo'> & { previewImage?: Project['image'] };
+type CardProject = Pick<Project, 'slug' | 'title' | 'subtitle' | 'keywords' | 'image' | 'previewVideo'> & { screens: Project['image'][] };
 
 export function ProjectCard({ project, index = 0, sequence = false }: { project: CardProject; index?: number; sequence?: boolean }) {
   const preview = useProjectPreview();
@@ -23,6 +23,8 @@ export function ProjectCard({ project, index = 0, sequence = false }: { project:
   const stopPreview = preview?.stopPreview;
   const art = useRef<HTMLDivElement>(null);
   const player = useRef<HTMLVideoElement>(null);
+  const [videoFailed, setVideoFailed] = useState(false);
+  const showVideo = Boolean(project.previewVideo) && !videoFailed;
   const cancelHover = useRef<(() => void) | null>(null);
 
   function clearHover() {
@@ -62,7 +64,9 @@ export function ProjectCard({ project, index = 0, sequence = false }: { project:
     }
     void video.play().then(() => {
       if (active && mode === 'viewport') stopTimer = window.setTimeout(stop, viewportPlaybackLimit);
-    }).catch(stop);
+    }).catch(() => {
+      if (active) setVideoFailed(true);
+    });
 
     return () => {
       active = false;
@@ -73,7 +77,7 @@ export function ProjectCard({ project, index = 0, sequence = false }: { project:
       video.removeAttribute('src');
       video.load();
     };
-  }, [mode, slug, stopPreview]);
+  }, [mode, slug, stopPreview, showVideo]);
 
   function startHover(event: PointerEvent<HTMLDivElement>) {
     if (!preview || event.pointerType !== 'mouse' || !window.matchMedia(hoverPreviewQuery).matches) return;
@@ -115,12 +119,16 @@ export function ProjectCard({ project, index = 0, sequence = false }: { project:
         image={project.image}
         sizes="(max-width: 700px) 94vw, (max-width: 900px) 46vw, 31vw"
       />
-      {mode && project.previewImage && (
-        <div className="edy-preview-still" aria-hidden="true">
-          <ProjectVisual image={project.previewImage} sizes="(max-width: 700px) 94vw, 36vw"/>
+      {mode && !showVideo && project.screens.length > 0 && (
+        <div className="project-preview-frames" aria-hidden="true" key={mode}>
+          {project.screens.map(image => (
+            <div key={image.src} onLoadCapture={event => { event.currentTarget.dataset.loaded = 'true'; }}>
+              <ProjectVisual image={image} sizes="(max-width: 700px) 94vw, (max-width: 900px) 46vw, 31vw" />
+            </div>
+          ))}
         </div>
       )}
-      {mode && project.previewVideo && (
+      {mode && showVideo && (
         <video
           key={mode}
           ref={player}
@@ -133,7 +141,7 @@ export function ProjectCard({ project, index = 0, sequence = false }: { project:
           aria-hidden="true"
           onPlaying={event => { event.currentTarget.dataset.playing = 'true'; }}
           onEnded={() => stopPreview?.(slug, mode)}
-          onError={() => stopPreview?.(slug, mode)}
+          onError={() => setVideoFailed(true)}
         />
       )}
     </div>

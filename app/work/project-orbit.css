@@ -95,6 +95,7 @@
   justify-content: space-between;
   align-items: center;
   gap: .7rem;
+  flex-wrap: wrap;
   margin-inline: .3rem;
   padding: .72rem 0 0;
   border-top: 1px solid #eeeee33b;
@@ -103,6 +104,7 @@
 .pf-orbit-selection {
   display: grid;
   gap: .28rem;
+  flex: 1 1 10.25rem;
   min-width: 0;
   color: var(--eg-paper);
   font-size: clamp(.77rem, 1.2vw, 1.12rem);
@@ -139,43 +141,61 @@
   font-variant-numeric: tabular-nums;
 }
 
-.pf-orbit-case {
+.eg-site .pf-work .pf-orbit-case {
   justify-self: start;
   display: inline-flex;
-  min-width: 44px;
-  min-height: 44px;
   align-items: center;
-  padding: .35rem .65rem;
-  border: 1px solid currentColor;
-  border-radius: .4rem;
-  color: var(--eg-accent);
-  font-size: .78rem;
-  font-weight: 800;
-}
-
-.pf-orbit-case:is(:hover, :focus-visible) {
+  justify-content: center;
+  gap: 1.1rem;
+  max-width: 100%;
+  min-height: 50px;
+  margin-top: .35rem;
+  padding: .65rem 1rem;
+  border-radius: .6rem;
   background: var(--eg-accent);
   color: var(--eg-ink);
+  font: 850 1.05rem/1.15 var(--eg-sans);
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.pf-orbit-case svg { flex: none; width: 25px; }
+.eg-site .pf-work .pf-orbit-case:is(:hover, :focus-visible) {
+  background: var(--eg-paper);
 }
 
-.pf-orbit-buttons { display: flex; gap: .27rem; }
-
+.pf-orbit-buttons {
+  display: flex;
+  align-self: end;
+  gap: 1px;
+  margin-inline-start: auto;
+}
 .pf-orbit-buttons button {
   display: grid;
   place-items: center;
-  min-width: 44px;
-  min-height: 44px;
+  width: clamp(54px, 4.5vw, 76px);
+  min-height: 50px;
   padding: 0;
-  border: 1px solid #eeeee355;
-  border-radius: .4rem;
-  background: transparent;
-  color: var(--eg-paper);
-}
-
-.pf-orbit-buttons button:is(:hover, :focus-visible) {
-  border-color: var(--eg-accent);
-  background: var(--eg-accent);
+  border: 0;
+  border-radius: .6rem 0 0 .6rem;
+  background: var(--eg-paper);
   color: var(--eg-ink);
+  cursor: pointer;
+}
+.pf-orbit-buttons button:last-child { border-radius: 0 .6rem .6rem 0; }
+.pf-orbit-buttons button:is(:hover, :focus-visible) {
+  background: var(--eg-accent);
+}
+.pf-orbit-buttons button:focus-visible,
+.eg-site .pf-work .pf-orbit-case:focus-visible {
+  position: relative;
+  outline: 2px solid var(--eg-paper);
+  outline-offset: 3px;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pf-orbit-buttons svg, .pf-orbit-case svg { transition: transform .18s ease-out; }
+  .pf-orbit-buttons button:first-child:hover svg { transform: translateX(-3px); }
+  .pf-orbit-buttons button:last-child:hover svg, .pf-orbit-case:hover svg { transform: translateX(3px); }
 }
 
 @media (max-width: 1050px) {
@@ -208,6 +228,11 @@
   .pf-orbit-link { border-radius: .25rem .25rem .55rem .25rem; }
   .pf-orbit-link img { min-height: 42px; }
   .pf-orbit-bar { margin-inline: 0; }
+  .eg-site .pf-work .pf-orbit-case {
+    font-size: 1rem;
+    padding-inline: .85rem;
+    gap: .7rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

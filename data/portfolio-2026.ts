@@ -383,6 +383,17 @@ export const decemberProjects: Project[] = [
           fit: 'contain',
         },
       },
+      {
+        title: 'Conversas',
+        caption: 'A central de conversas reúne os controles da sessão e o histórico em uma única tela.',
+        image: {
+          src: '/images/projects/cases/decepticon-local-studio-view-2.png',
+          width: 1024,
+          height: 640,
+          alt: 'A central de conversas reúne os controles da sessão e o histórico em uma única tela.',
+          fit: 'contain',
+        },
+      },
     ],
   },
   {
@@ -432,6 +443,17 @@ export const decemberProjects: Project[] = [
           width: 1440,
           height: 900,
           alt: 'Visão geral das etapas de revisão em um painel com detalhes laterais.',
+          fit: 'contain',
+        },
+      },
+      {
+        title: 'Critérios de avaliação',
+        caption: 'O painel organiza os critérios de risco e o resultado da avaliação.',
+        image: {
+          src: '/images/projects/cases/edy-appsec-workbench-view-2.png',
+          width: 1440,
+          height: 900,
+          alt: 'O painel organiza os critérios de risco e o resultado da avaliação.',
           fit: 'contain',
         },
       },

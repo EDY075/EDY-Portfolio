@@ -297,3 +297,15 @@ No Chrome com Playwright, a lista, o carrossel e a galeria 3D mostraram 36 proje
 ## Busca do catálogo · 28/12/2026
 
 Coordenação implementa a busca por nome, assunto e tecnologia na página de projetos e testa as duas seleções do catálogo. Revisão independente pelo ECC. Sem alteração da galeria 3D ou publicação.
+
+## Controles do catálogo e prévias · 30/12/2026
+
+Coordenação implementa a navegação, as prévias e os testes em cópia isolada. ECC Explorer confere imagens e lacunas por projeto, sem escrita. ECC Reviewer revisa a integração em leitura independente.
+
+A página /work usava somente a primeira captura quando não havia vídeo de prévia. O catálogo agora usa até duas telas distintas da capa e preserva a capa até o carregamento. Os cartões com vídeo também usam essa alternativa se a reprodução falhar. Das 36 prévias testadas, 17 reproduziram vídeo e 19 alternaram telas. Ao cadastrar um projeto sem vídeo curto, fornecer duas telas internas distintas. O Lúmen 3 mostra a formação da borboleta e o painel de camadas.
+
+As capturas adicionais vieram dos repositórios públicos do autor. A tela de conversas veio de [Decepticon](https://github.com/EDY075/decepticon-local-studio/blob/b8e9a70bd227513898fb86e44d4acc184c5cfa21/docs/images/ui-operacoes-dark.png) e a avaliação de critérios veio de [AppSec](https://github.com/EDY075/edy-appsec-workbench/blob/0b0808e035ac26b45f785c5ff0e023a8e6b8ee6e/docs/assets/tour-04-gate-cvss.png).
+
+A revisão identificou a necessidade de manter a escolha enquanto o teclado está nos controles. O teste confirma a retomada da rotação ao sair. No Chrome isolado com Playwright, scripts/qa-work-previews.mjs verificou 32 dimensões de 320 a 3840 px, retrato e paisagem, com texto normal e a 200%. Cobriu as setas, o acesso à galeria e à lista, a saída do mouse, o erro de reprodução, movimento reduzido e toque emulado. A busca passou em scripts/qa-project-search.mjs nos dois filtros. As capturas de conferência local ficaram em work/hero.png, work/mobile.png e work/lumen1.png e work/lumen2.png. Zoom nativo, outros navegadores e aparelhos físicos permanecem pendentes.
+
+Publicação dos controles, das prévias e da busca autorizada após o teste local.

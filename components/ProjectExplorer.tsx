@@ -34,7 +34,6 @@ export function GalleryLaunch({ compact = false }: { compact?: boolean }) {
     >
       <Box aria-hidden="true" size={compact ? 17 : 24} strokeWidth={1.8} />
       {compact ? 'Galeria 3D' : 'Explorar em 3D'}
-      {!compact && <ArrowUpRight size={21} aria-hidden="true" />}
     </a>
   );
 }

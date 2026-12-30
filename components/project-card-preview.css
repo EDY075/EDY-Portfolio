@@ -13,30 +13,35 @@
   opacity: 1;
 }
 
-.edy-preview-still {
+.project-preview-frames,
+.project-preview-frames > div {
   position: absolute;
   inset: 0;
-  background: #151713;
   pointer-events: none;
 }
-.edy-preview-still :is(.project-real-media, picture, img) {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.project-preview-frames > div {
+  background: #151713;
+  opacity: 0;
+}
+.eg-site .pf-project-grid .project-preview-frames .project-real-image {
+  filter: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .edy-preview-still {
-    animation: edy-preview-in 0.42s ease-out both;
+  .project-card-preview-video,
+  .project-preview-frames > div {
+    transition: opacity .28s ease-out;
+  }
+  .project-preview-frames > [data-loaded] {
+    opacity: 1;
+  }
+  .project-preview-frames > [data-loaded]:first-child + [data-loaded] {
+    animation: preview-crossfade 3.8s ease-in-out infinite;
+  }
+  .project-preview-frames > [data-loaded]:only-child {
+    animation: preview-crossfade 3.8s -1.9s ease-in-out infinite;
   }
 }
-@keyframes edy-preview-in {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes preview-crossfade {
+  0%, 40%, 100% { opacity: 0; }
+  50%, 90% { opacity: 1; }
 }
