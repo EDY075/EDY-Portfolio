@@ -266,7 +266,7 @@ export function ProjectOrbit({ projects }: { projects: readonly OrbitProject[] }
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
           >
-            Abrir projeto <DirectionArrow />
+            Abrir projeto
           </Link>
         </div>
         <div

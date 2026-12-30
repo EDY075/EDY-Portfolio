@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, Box, X } from 'lucide-react';
+import { Box, X } from 'lucide-react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useHydratedReducedMotion } from './motion/useHydratedReducedMotion';
 import { ResponsiveImage } from './ResponsiveImage';
@@ -124,9 +124,7 @@ export function ProjectExplorer({
           <strong>
             Galeria <em>3D</em>
           </strong>
-          <span className="edy-launch">
-            Entrar na galeria <ArrowUpRight size={22} aria-hidden="true" />
-          </span>
+          <span className="edy-launch">Entrar na galeria</span>
         </span>
         <span className="edy-deck" aria-hidden="true">
           {covers.map((image) => (

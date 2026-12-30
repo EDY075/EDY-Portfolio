@@ -135,7 +135,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
           <div className="pf-reading"><h3>Estado atual</h3><p>{project.outcome}</p>
             <Link className="pf-action edy-project-inquiry" prefetch={false} href={'/contact?projeto=' + project.slug}>
-              Quero um projeto assim <ArrowRight aria-hidden="true" size={18} />
+              Quero um projeto assim
             </Link>
           </div>
         </section>

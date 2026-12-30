@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUp, List, X } from 'lucide-react';
+import { List, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
 const labels: Record<string, string> = {
@@ -139,7 +139,6 @@ export function SectionGuide() {
               </button>
             ))}
             <button type="button" onClick={() => go('')}>
-              <ArrowUp size={17} aria-hidden="true" />
               Voltar ao topo
             </button>
           </dialog>

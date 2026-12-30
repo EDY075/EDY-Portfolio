@@ -563,6 +563,6 @@
 .eg-site .pf-find input { width: 100%; margin: .6rem 0; padding: .8rem; background: var(--eg-paper); color: var(--eg-ink); border: 0; border-radius: .45rem; font: inherit; }
 .pf-find input:focus-visible { outline: 2px solid var(--eg-accent); outline-offset: 3px; }
 .pf-find ul { list-style: none; padding: 0; margin: 0; max-height: 46dvh; overflow: auto; overscroll-behavior: contain; }
-.eg-site .pf-find li a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .25rem .65rem; padding: .85rem .4rem; border-top: 1px solid #eeeee344; color: inherit; }
-.pf-find li small { grid-column: 1/-1; font-size: .9rem; }
+.eg-site .pf-find li a { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; padding: .85rem .4rem; border-top: 1px solid #eeeee344; color: inherit; }
+.pf-find li small { font-size: .9rem; }
 .eg-site .pf-find li a:is(:hover,:focus-visible) { color: var(--eg-accent); background: #ffffff0d; outline-offset: -3px; }

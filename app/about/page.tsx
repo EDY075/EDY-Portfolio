@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteFrame } from '@/components/SiteFrame';
 import { AboutPortrait } from './AboutPortrait';
-import { ArrowDown } from 'lucide-react';
 import { Story } from './Story';
 import { getProject } from '@/data/projects';
 import { about } from '@/data/about';
@@ -30,7 +29,7 @@ export default function AboutPage() {
             <p className="pf-label">Edmilson Gomes · {site.location}</p>
             <h1 id="pf-about-title" className="pf-title"><em>Sobre</em> <span>Edy<svg aria-hidden="true" viewBox="0 0 320 36" preserveAspectRatio="none"><path pathLength="1" d="M5 26Q107 5 312 9Q170 15 125 31" /></svg></span></h1>
             <p className="pf-lead">{about.intro}</p>
-            <a className="pf-action" href="#trajetoria">Conheça minha trajetória <ArrowDown size={18} aria-hidden="true"/></a>
+            <a className="pf-action" href="#trajetoria">Conheça minha trajetória</a>
           </div>
           <AboutPortrait />
           <svg className="pf-about-edge" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true" focusable="false">

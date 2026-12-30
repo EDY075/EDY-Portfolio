@@ -3,8 +3,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowUpRight,
-  ArrowDown,
   Headphones,
   ShieldCheck,
   CodeXml,
@@ -66,13 +64,10 @@ export function SkillsExplorer({ areas }: { areas: Area[] }) {
             />
             <span>
               <b>{example.title}</b>
-              <ArrowUpRight size={23} aria-hidden="true" />
             </span>
           </Link>
           <p>{example.subtitle}</p>
-          <a href={'#' + id}>
-            Ver habilidades <ArrowDown size={16} aria-hidden="true" />
-          </a>
+          <a href={'#' + id}>Ver habilidades</a>
         </div>
       </div>
     </div>

@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { CopyValue } from '@/components/CopyValue';
 
 const topics = [
@@ -44,7 +43,7 @@ export function ContactStart({
       )}
       <div className="edy-message-actions">
         <a href={'mailto:' + email + '?subject=' + encodeURIComponent(subject)}>
-          Escrever e-mail <ArrowUpRight size={18} aria-hidden="true" />
+          Escrever e-mail
         </a>
         <CopyValue value={email} label="Copiar e-mail" />
       </div>

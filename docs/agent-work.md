@@ -315,3 +315,11 @@ Publicação dos controles, das prévias e da busca autorizada após o teste loc
 Coordenação responsável pela classificação, pelo novo case, pelas imagens do cardápio público e pelos testes. Revisão ECC de classificação e exposição pública em leitura independente.
 
 O cardápio público da Pizzaria do Edy forneceu a abertura e duas telas da experiência de compra. Nenhum dado de cliente ou acesso interno foi incluído. A revisão confirmou a classificação. O teste de navegação validou a presença única dos quatro projetos na seção de clientes, a abertura do case pela busca e o link público. Foram verificados 37 cartões, 24 demonstrações, 8 projetos de clientes, 17 prévias em vídeo e 20 sequências de telas. A matriz de 32 dimensões no Chrome passou com texto normal e ampliado. Permanecem os limites de verificação física descritos acima.
+
+## Botões e links · 30/12/2026
+
+O coordenador remove as setas decorativas, ajusta o destaque e testa as páginas. O ECC Explorer verifica ícones e possíveis lacunas sem escrita. O ECC Reviewer revisa o resultado. Os controles exclusivos de navegação e comparação ficam operacionais.
+
+O destaque por elevação usa 3 px nos botões e 2 px nos links textuais. A borda inferior mantém a área de clique. A revisão encontrou risco de perder o ponteiro em cartões com recorte. Neles, o rótulo se move e a imagem continua clicável. A preferência por movimento reduzido desativa a elevação.
+
+No Chrome isolado, scripts/qa-button-feedback.mjs validou início, catálogo, página da Pizzaria do Edy, Sobre, Competências e Contato. A matriz local em work/matriz-botoes.mjs verificou 34 dimensões de 320 a 3840 px com texto normal e a 200%, incluindo retrato e paisagem. Não foi detectada rolagem lateral ou corte nos controles avaliados. A captura do convite está em work/convite.png. A busca e as 37 prévias passaram nas suítes do catálogo. Não foram usados aparelhos físicos ou zoom nativo.

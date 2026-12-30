@@ -46,10 +46,7 @@ export function AboutPortrait() {
           }}
         />
       </div>
-      <figcaption>
-        <MoveHorizontal size={16} aria-hidden="true" />
-        Arraste para revelar a cor
-      </figcaption>
+      <figcaption>Arraste para revelar a cor</figcaption>
     </figure>
   );
 }

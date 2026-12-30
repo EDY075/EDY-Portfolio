@@ -1,6 +1,5 @@
 'use client';
 
-import { ArrowUpRight, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import type { Project } from '@/data/projects';
@@ -35,7 +34,6 @@ export function Story({ entries }: { entries: Entry[] }) {
             >
               <small>0{i + 1}</small>
               {title}
-              <ChevronRight size={22} aria-hidden="true" />
             </button>
           ))}
         </fieldset>
@@ -60,9 +58,7 @@ export function Story({ entries }: { entries: Entry[] }) {
               alt=""
               sizes="(max-width:700px) 94vw, 47vw"
             />
-            <span>
-              Ver projeto <ArrowUpRight size={18} />
-            </span>
+            <span>Ver projeto</span>
           </Link>
           <p>{item.text}</p>
         </div>

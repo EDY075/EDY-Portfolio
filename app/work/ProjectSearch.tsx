@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 type Entry = { slug: string; title: string; subtitle: string; terms: string };
@@ -165,7 +165,6 @@ export function ProjectSearch({
                 }}
               >
                 <strong>{entry.title}</strong>
-                <ArrowUpRight aria-hidden="true" size={20} />
                 <small>{entry.subtitle}</small>
               </a>
             </li>

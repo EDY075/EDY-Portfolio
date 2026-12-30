@@ -116,9 +116,6 @@
 .eg-site .pf-page .pf-about-hero .pf-lead {
   margin-top: clamp(1.75rem, 3.6vw, 4rem);
 }
-.eg-site .pf-page .pf-about-hero .pf-action {
-  gap: 1rem;
-}
 .eg-site .pf-page .pf-about-hero {
   padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
 }
@@ -163,10 +160,6 @@
     600 0.8rem ui-monospace,
     monospace;
   letter-spacing: 0.06em;
-}
-.edy-choice svg {
-  margin-left: auto;
-  flex: none;
 }
 .edy-choice button[aria-pressed='true'],
 .edy-choice button:is(:hover, :focus-visible) {
@@ -240,19 +233,11 @@
   .pf-principle[open] .pf-principle-example {
     animation: edy-enter 0.52s var(--ease-editorial) backwards;
   }
-  .edy-cover img,
-  .edy-choice svg,
-  .pf-about-hero .pf-action svg {
+  .edy-cover img {
     transition: transform 0.42s var(--ease-editorial);
   }
   .edy-cover:is(:hover, :focus-visible) img {
     transform: scale(1.04);
-  }
-  .edy-choice button:hover svg {
-    transform: translateX(4px);
-  }
-  .pf-about-hero .pf-action:hover svg {
-    transform: translateY(3px);
   }
 }
 @media (scripting: none) {

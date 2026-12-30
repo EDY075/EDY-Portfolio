@@ -1,7 +1,6 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowDown, RotateCcw } from 'lucide-react';
 import { HomeEntry } from '@/components/HomeEntry';
 import { ResponsiveImage } from '@/components/ResponsiveImage';
 import { PORTRAIT_IMAGE } from './PreviewHero';
@@ -116,7 +115,7 @@ export function BuildHero() {
                 <svg viewBox="0 0 110 60" preserveAspectRatio="none">
                   <path
                     pathLength="1"
-                    d="M106 53 C94 5 46 3 5 39 M22 12 L5 39 L36 43"
+                    d="M106 53 C94 5 46 3 5 39"
                   />
                 </svg>
                 <Pointer name="Marca" />
@@ -144,7 +143,7 @@ export function BuildHero() {
               <Pointer name="UI" />
             </i>
             <a href="#projetos" className="eg-button">
-              Ver projetos <ArrowDown size={17} aria-hidden="true" />
+              Ver projetos
             </a>
           </div>
         </div>
@@ -540,7 +539,6 @@ export function LiveBuild({ children }: { children: ReactNode }) {
       className="lb-replay"
       onClick={() => replayIntro.current()}
     >
-      <RotateCcw size={15} aria-hidden="true" />
       Rever montagem
     </button>
   );

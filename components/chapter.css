@@ -242,18 +242,12 @@
   object-fit: cover;
 }
 .edy-application-in span {
-  display: flex;
-  gap: 0.8rem;
-  align-items: center;
-  justify-content: space-between;
+  display: block;
+  overflow-wrap: anywhere;
   padding: 0.8rem 1.1rem;
   background: var(--eg-ink);
   color: var(--eg-paper);
   font-size: clamp(1rem, 1.4vw, 1.45rem);
-}
-.edy-application-in span svg {
-  color: var(--eg-accent);
-  flex: none;
 }
 .edy-application-in p {
   margin-top: 0.85rem;
@@ -383,7 +377,6 @@
     animation: edy-appear 0.38s var(--ease-editorial) backwards;
   }
   .edy-case-nav svg,
-  .edy-message-actions a svg,
   .edy-area-list svg,
   .edy-application-in img,
   .pf-case-swatch,
@@ -395,9 +388,6 @@
   }
   .edy-area-list button[aria-pressed='true'] svg {
     transform: rotate(-9deg) scale(1.1);
-  }
-  .edy-message-actions a:hover svg {
-    transform: translate(2px, -2px);
   }
   .edy-case-nav div a:first-child:hover svg {
     transform: translateX(-3px);
@@ -446,14 +436,7 @@
   border-radius: 0.5rem;
   max-width: 100%;
 }
-.eg-site .pf-case .edy-project-inquiry svg {
-  color: var(--eg-accent);
-  flex-shrink: 0;
-}
 .eg-site .pf-case .edy-project-inquiry:is(:focus-visible, :hover) {
   background: var(--eg-accent);
   color: var(--eg-ink);
-}
-.eg-site .pf-case .edy-project-inquiry:is(:focus-visible, :hover) svg {
-  color: inherit;
 }

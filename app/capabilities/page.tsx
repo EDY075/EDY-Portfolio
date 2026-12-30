@@ -46,7 +46,7 @@ export default function CapabilitiesPage() {
                 <PageReveal className="pf-panel" delay={(index % 3) * .06}>
                   <h2>{capability.title}</h2>
                   <ul>{capability.items.map(item => <li key={item}>{item}</li>)}</ul>
-                  <Link prefetch={false} href={'/work/'+areas[index].example.slug} className="edy-example-link">Ver {areas[index].example.title} ↗</Link>
+                  <Link prefetch={false} href={'/work/'+areas[index].example.slug} className="edy-example-link">Ver {areas[index].example.title}</Link>
                 </PageReveal>
               </div>
             ))}
