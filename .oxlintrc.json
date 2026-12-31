@@ -23,6 +23,7 @@
     "typeCheck": true
   },
   "ignorePatterns": [
+    "public/demonstracoes/painel.js",
     "**/node_modules/**",
     ".cache/**",
     "work/**",

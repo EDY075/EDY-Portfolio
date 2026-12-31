@@ -9,7 +9,7 @@ import { ProjectPreviewProvider } from '@/components/ProjectPreviewProvider';
 import { ProjectSearch } from './ProjectSearch';
 import { ProjectOrbit } from './ProjectOrbit';
 import { type Project, clientProjects, featuredProjects, projects, technicalProjects } from '@/data/projects';
-import { pageSocialMetadata } from '@/lib/seo';
+import { absoluteSiteUrl, pageSocialMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Projetos',
@@ -117,6 +117,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
           <a href="#destaques">Destaques</a>
           <a href="#pesquisa">Segurança e operação</a>
           <a href="#trabalhos-reais">Projetos de clientes</a>
+          <a href={absoluteSiteUrl('/demonstracoes/') ?? '/demonstracoes/'}>Simuladores</a>
           <GalleryLaunch compact/>
         </nav>
 
