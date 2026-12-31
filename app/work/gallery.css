@@ -566,3 +566,33 @@
 .eg-site .pf-find li a { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; padding: .85rem .4rem; border-top: 1px solid #eeeee344; color: inherit; }
 .pf-find li small { font-size: .9rem; }
 .eg-site .pf-find li a:is(:hover,:focus-visible) { color: var(--eg-accent); background: #ffffff0d; outline-offset: -3px; }
+
+.pf-find .pf-picks {
+  display: flex;
+  gap: .5rem 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: .7rem;
+  font-size: .93rem;
+}
+.eg-site .pf-find .pf-picks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--eg-accent);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.eg-site .pf-find li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: .5rem;
+}
+.eg-site .pf-find li button { padding: 0; }
+.eg-site .pf-find button[aria-pressed="true"] { background: var(--eg-accent); color: var(--eg-ink); }
+.eg-site .pf-find button:disabled { opacity: .35; cursor: default; }
+.eg-site .pf-work .pf-selection { min-height: 80svh; padding-top: max(8rem, 15svh); }
+.eg-site .pf-work .pf-selection .edy-launch { margin-top: 1rem; }
+.eg-site .pf-find .pf-reason { color: var(--eg-accent); line-height: 1.45; }
+.pf-find .pf-picks span { font-size: .9rem; line-height: 1.35; }

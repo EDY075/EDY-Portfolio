@@ -41,10 +41,49 @@ function previewScreens({ image, caseImage, caseGallery = [] }: Project) {
   return [...unique.values()].slice(0, 2);
 }
 
+function WorkCard({ project, index }: { project: Project; index: number }) {
+  const { slug, title, subtitle, keywords, image, previewVideo } = project;
+  return (
+    <ProjectCard
+      project={{ slug, title, subtitle, keywords, image, previewVideo, screens: previewScreens(project) }}
+      index={index}
+      sequence
+    />
+  );
+}
+
 const withDemo = projects.filter(p => p.demo || sites.has(p.slug));
 
-export default async function WorkPage({ searchParams }: { searchParams: Promise<{ filtro?: string | string[] }> }) {
-  const demo = (await searchParams).filtro === 'demo';
+export default async function WorkPage({ searchParams }: { searchParams: Promise<{ filtro?: string | string[]; selecao?: string | string[] }> }) {
+  const { filtro, selecao } = await searchParams;
+  const demo = filtro === 'demo';
+  if (typeof selecao === 'string') {
+    const requested = [...new Set(selecao.split(',', 6))];
+    const picked = requested.flatMap(slug => {
+      const item = projects.find(p => p.slug === slug);
+      return item ? [item] : [];
+    });
+    return (
+      <SiteFrame>
+        <main className="pf-page pf-work">
+          <section className="pf-section pf-section-dark pf-work-section pf-selection" data-portfolio-theme="dark">
+            <div className="pf-section-intro">
+              <h1 className="pf-heading">Projetos selecionados</h1>
+              <p>{picked.length ? 'Compartilhe esta página pelo endereço do navegador.' : 'Nenhum dos projetos deste link está disponível.'}</p>
+              <Link prefetch={false} className="edy-launch" href="/work">Ver catálogo completo</Link>
+            </div>
+            <ProjectPreviewProvider>
+              <div className="project-grid pf-project-grid">
+                {picked.map((project, index) => (
+                  <WorkCard key={project.slug} project={project} index={index} />
+                ))}
+              </div>
+            </ProjectPreviewProvider>
+          </section>
+        </main>
+      </SiteFrame>
+    );
+  }
   const visible = demo ? withDemo : projects;
   const orbitProjects = visible.map(({ slug, title, image, links }) => ({
     slug, title, image, siteHref: sites.has(slug) ? links[0]?.href : undefined,
@@ -67,7 +106,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
               <GalleryLaunch/>
               <a className="edy-list" href="#destaques"><List aria-hidden="true" size={21}/>Ver lista</a>
               <ProjectSearch demo={demo} entries={visible.map(({slug, title, subtitle, keywords, stack}) => ({
-                slug, title, subtitle, terms: [...keywords, ...stack].join(' '),
+                slug, title, subtitle, terms: [...keywords, ...stack].join(' · '),
               }))} />
             </div>
           </div>
@@ -89,17 +128,9 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
                 <p>{intro}</p>
               </div>
               <div className="project-grid pf-project-grid">
-                {items.filter(p => visible.includes(p)).map((project, index) => {
-                  const { slug, title, subtitle, keywords, image, previewVideo } = project;
-                  return (
-                    <ProjectCard
-                      key={slug}
-                      project={{ slug, title, subtitle, keywords, image, previewVideo, screens: previewScreens(project) }}
-                      index={index + sectionIndex * 3}
-                      sequence
-                    />
-                  );
-                })}
+                {items.filter(p => visible.includes(p)).map((project, index) => (
+                  <WorkCard key={project.slug} project={project} index={index + sectionIndex * 3} />
+                ))}
               </div>
             </section>
           ))}

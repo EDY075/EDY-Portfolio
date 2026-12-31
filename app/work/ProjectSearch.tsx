@@ -1,6 +1,6 @@
 'use client';
 
-import { Search, X } from 'lucide-react';
+import { Check, Plus, Search, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 type Entry = { slug: string; title: string; subtitle: string; terms: string };
@@ -9,6 +9,35 @@ const normalize = (value: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
+
+function advise(entries: Entry[], query: string) {
+  const topics = [
+    ['seguranca', 'ciberseguranca', 'cybersecurity', 'soc', 'appsec'],
+    ['automacao', 'automatizar', 'automacoes', 'automation'],
+    ['gestao', 'empresarial', 'erp'],
+    ['vendas', 'comercial', 'crm'],
+    ['dados', 'analytics', 'bi'],
+    ['academia', 'fitness', 'treinos'],
+    ['ia', 'ai', 'inteligencia artificial'],
+    ['frontend', 'front-end', 'interface'],
+    ['suporte', 'helpdesk', 'support'],
+  ];
+  const tokens = (text: string): string[] => normalize(text).match(/[a-z0-9+#-]+/g) ?? [];
+  const ignored = new Set(tokens('com dos das por para que um uma meu quero busco mostre preciso voce projeto projetos experiencia tem quais de do da na em ou os as me'));
+  const requested = new Set(tokens(query).filter(word => word.length > 1 && !ignored.has(word)));
+  const results = new Map<string, string[]>();
+  for (const entry of entries) {
+    const reasons = new Set<string>();
+    for (const word of requested) {
+      const group = topics.find(items => items.includes(word)) ?? [word];
+      const tag = entry.terms.split(' · ').find(tag =>
+        group.some(term => tokens(tag).includes(term) || normalize(tag) === term));
+      if (tag) reasons.add(tag);
+    }
+    if (reasons.size) results.set(entry.slug, [...reasons]);
+  }
+  return results;
+}
 
 export function ProjectSearch({
   entries,
@@ -21,13 +50,31 @@ export function ProjectSearch({
   const field = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const [query, setQuery] = useState('');
+  const [guide, setGuide] = useState(false);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [onlyPicked, setOnlyPicked] = useState(false);
+  const selection = '/work?selecao=' + picked.join(',');
+  function toggle(slug: string) {
+    const next = picked.includes(slug)
+      ? picked.filter((id) => id !== slug)
+      : [...picked, slug];
+    if (next.length > 6) return;
+    setPicked(next);
+    if (!next.length) setOnlyPicked(false);
+  }
   const words = normalize(query).split(/\s+/).filter(Boolean);
+  const matches = guide ? advise(entries, query) : new Map<string, string[]>();
   const results = entries.filter((entry) => {
+    if (onlyPicked && !picked.includes(entry.slug)) return false;
+    if (guide) return !query.trim() || matches.has(entry.slug);
     const text = normalize(
       [entry.title, entry.subtitle, entry.terms].join(' '),
     );
     return words.every((word) => text.includes(word));
   });
+
+  if (guide) results.sort((a, b) =>
+    (matches.get(b.slug)?.length ?? 0) - (matches.get(a.slug)?.length ?? 0));
 
   function open() {
     panel.current?.showModal();
@@ -91,6 +138,15 @@ export function ProjectSearch({
             <X aria-hidden="true" />
           </button>
         </div>
+        <div className="pf-picks">
+          <button type="button" aria-pressed={guide} onClick={() => {
+            setGuide(!guide);
+            update('');
+            setOnlyPicked(false);
+            field.current?.focus();
+          }}>{guide ? 'Voltar à busca' : 'Recomendar projetos'}</button>
+          {guide && <span>Descreva o que procura. Vou comparar as tecnologias e áreas do catálogo neste navegador.</span>}
+        </div>
         <input
           ref={field}
           type="search"
@@ -98,7 +154,7 @@ export function ProjectSearch({
           maxLength={120}
           aria-controls="find-list"
           aria-label="Nome, assunto ou tecnologia"
-          placeholder="Nome, assunto ou tecnologia"
+          placeholder={guide ? 'Ex. Preciso automatizar vendas' : 'Nome, assunto ou tecnologia'}
           value={query}
           onChange={(event) => update(event.target.value)}
           onKeyDown={(event) => {
@@ -135,6 +191,27 @@ export function ProjectSearch({
             </button>
           )}
         </div>
+        <div className="pf-picks">
+          {picked.length ? (
+            <>
+              <button
+                type="button"
+                aria-pressed={onlyPicked}
+                onClick={() => {
+                  update('');
+                  setOnlyPicked(!onlyPicked);
+                }}
+              >
+                {onlyPicked ? 'Ver todos' : 'Selecionados'} ({picked.length}/6)
+              </button>
+              <a href={selection} target="_blank" rel="noopener noreferrer">
+                Abrir seleção
+              </a>
+            </>
+          ) : (
+            <span>Use + para reunir até 6 projetos em um link.</span>
+          )}
+        </div>
         <ul id="find-list" ref={list}>
           {results.map((entry) => (
             <li key={entry.slug}>
@@ -166,7 +243,19 @@ export function ProjectSearch({
               >
                 <strong>{entry.title}</strong>
                 <small>{entry.subtitle}</small>
+                {guide && matches.has(entry.slug) && (
+                  <small className="pf-reason">Em comum · {matches.get(entry.slug)?.slice(0, 3).join(' · ')}</small>
+                )}
               </a>
+              <button
+                type="button"
+                aria-label={'Selecionar ' + entry.title}
+                aria-pressed={picked.includes(entry.slug)}
+                disabled={picked.length >= 6 && !picked.includes(entry.slug)}
+                onClick={() => toggle(entry.slug)}
+              >
+                {picked.includes(entry.slug) ? <Check aria-hidden="true" /> : <Plus aria-hidden="true" />}
+              </button>
             </li>
           ))}
         </ul>
