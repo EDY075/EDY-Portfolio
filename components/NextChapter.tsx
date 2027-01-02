@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, type ReactNode } from 'react';
 
-type Chapter = { eyebrow: string; title: string; subtitle?: string; href: string };
+type Chapter = { eyebrow: string; title: ReactNode; subtitle?: string; href: string };
 
 const chapters: Record<string, Chapter> = {
   '/': { eyebrow: 'PRÓXIMO CAPÍTULO', title: 'SOBRE', subtitle: 'Conheça\nEdmilson Gomes.', href: '/about' },

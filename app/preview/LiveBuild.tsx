@@ -1,6 +1,7 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Droplets } from 'lucide-react';
 import { HomeEntry } from '@/components/HomeEntry';
 import { ResponsiveImage } from '@/components/ResponsiveImage';
 import { PORTRAIT_IMAGE } from './PreviewHero';
@@ -8,6 +9,7 @@ import './hero-comparison.css';
 import './live-build.css';
 import { createCrew, departureDuration, team } from './cameraCrew';
 import { CrewCapsule } from './CrewCapsule';
+import { createLetterDrawing } from './drawLetters';
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const proposal =
@@ -99,7 +101,22 @@ export function Selection({
   );
 }
 
+export function DrawText({ children, agent }: { children: string; agent: string }) {
+  return (
+    <i className="lb-draw-text" data-letter-agent={agent}>
+      <i className="lb-draw-label">{children}</i>
+      <i aria-hidden="true">
+        {Array.from(children, (letter, index) =>
+          letter === ' ' ? letter : <i key={index} data-letter>{letter}</i>,
+        )}
+      </i>
+    </i>
+  );
+}
+
 export function BuildHero() {
+  const [color, setColor] = useState(false);
+
   return (
     <section
       id="inicio"
@@ -114,7 +131,7 @@ export function BuildHero() {
           </p>
           <h1 id="eg-title" aria-label="Edy Gomes">
             <span className="lb-first">
-              <em>Edy</em>
+              <em><DrawText agent="Marca">Edy</DrawText></em>
               <i className="lb-brand lb-tool" aria-hidden="true">
                 <svg viewBox="0 0 110 60" preserveAspectRatio="none">
                   <path
@@ -126,7 +143,7 @@ export function BuildHero() {
               </i>
             </span>{' '}
             <span className="lb-surname">
-              Gomes
+              <DrawText agent="Edy">Gomes</DrawText>
               <Selection name="Edy" />
             </span>
           </h1>
@@ -151,7 +168,7 @@ export function BuildHero() {
             </a>
           </div>
         </div>
-        <div className="eg-compare-photo">
+        <div className="eg-compare-photo" data-color={color}>
           <div className="eg-compare-plate">
             <div className="eg-compare-portrait">
               <ResponsiveImage
@@ -161,6 +178,9 @@ export function BuildHero() {
               />
             </div>
           </div>
+          <button className="eg-portrait-toggle eg-compare-color lb-portrait-color" type="button" aria-pressed={color} onClick={() => setColor(value => !value)}>
+            <Droplets size={16} strokeWidth={1.7} aria-hidden="true" /> Cor no retrato
+          </button>
           <Selection label="retrato.webp" name="Design" side="left" />
           <i className="lb-tool lb-palette" aria-hidden="true">
             <i />
@@ -216,6 +236,7 @@ export function LiveBuild({ children }: { children: ReactNode }) {
     void Promise.allSettled([document.fonts.ready, image?.decode?.()]).then(
       () => {
         prepared = true;
+        if (!listeners.signal.aborted) measure();
       },
     );
     let elapsed = 0,
@@ -234,6 +255,7 @@ export function LiveBuild({ children }: { children: ReactNode }) {
       ),
     );
     const crew = createCrew(home);
+    const drawing = createLetterDrawing(home);
     const route: {
       from: number;
       to: number;
@@ -269,6 +291,7 @@ export function LiveBuild({ children }: { children: ReactNode }) {
         end.style.setProperty('--chapter-width', title.width + 'px');
       }
       metrics = crew.measure(scenes, camera);
+      drawing.measure(camera);
       const offset = (selector: string) =>
         (home.querySelector(selector)?.getBoundingClientRect().top ?? 0) +
         camera;
@@ -319,9 +342,6 @@ export function LiveBuild({ children }: { children: ReactNode }) {
         const t = clamp((elapsed - segment.start) / segment.duration);
         target = segment.from + (segment.to - segment.from) * glide(t);
       }
-      // Lê os pontos do quadro anterior antes de atualizar a composição.
-      if (elapsed < departureAt) crew.render(elapsed, camera);
-      else crew.launch(elapsed - departureAt);
       if (target !== camera || !film[0]?.style.transform) {
         camera = target;
         const transform = 'translate3d(0,' + -camera + 'px,0)';
@@ -377,6 +397,10 @@ export function LiveBuild({ children }: { children: ReactNode }) {
           previous = count;
         }
       }
+      if (elapsed < departureAt) {
+        const traces = drawing.render(metrics, heroProgress, camera);
+        crew.render(elapsed, camera, traces);
+      } else crew.launch(elapsed - departureAt);
     }
 
     function transition(next: Mode) {
@@ -567,6 +591,7 @@ export function LiveBuild({ children }: { children: ReactNode }) {
     >
       {mode === 'loading' && <HomeEntry />}
       <div className="lb-crew" aria-hidden="true">
+        <svg className="lb-glyph-sketch" aria-hidden="true" />
         <CrewCapsule />
         {team.map((name) => (
           <Pointer key={name} name={name} />

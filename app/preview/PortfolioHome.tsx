@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ResponsiveImage } from '@/components/ResponsiveImage';
 import { getProject, type Project } from '@/data/projects';
 import { HeroComparison } from './HeroComparison';
-import { BuildHero, LiveBuild, Pointer, Selection } from './LiveBuild';
+import { BuildHero, DrawText, LiveBuild, Pointer, Selection } from './LiveBuild';
 import { PreviewMenu } from './PreviewMenu';
 import { WarRoomShowcase } from './WarRoomComparison';
 import { PortfolioHomeEnd } from './PortfolioHomeEnd';
@@ -62,7 +62,7 @@ export function PortfolioHome({ compareHero = false, warRoomPreview }: { compare
           </svg>
           <p className="eg-eyebrow">Edmilson Gomes · São Paulo</p>
           <h2 id="eg-statement-title" data-build="statement">
-            <span>Da ideia</span><br /><span>ao sistema.</span>
+            <span><DrawText agent="Edy">Da ideia</DrawText></span><br /><span><DrawText agent="Layout">ao sistema.</DrawText></span>
             <Selection name="Edy" side="left" />
             <i className="lb-mark" aria-hidden="true">
               <svg viewBox="0 0 420 32" preserveAspectRatio="none"><path pathLength="1" d="M5 27Q120 -1 414 10Q262 13 160 27" /></svg>
@@ -80,7 +80,7 @@ export function PortfolioHome({ compareHero = false, warRoomPreview }: { compare
 
         <section id="projetos" className="eg-work" aria-labelledby="eg-work-title">
           <div className="eg-work-heading">
-            <h2 id="eg-work-title" data-build="title"><Selection name="Dev" side="left" /><span className="eg-trace-project-word">Projetos</span><br />selecionados</h2>
+            <h2 id="eg-work-title" data-build="title"><Selection name="Dev" side="left" /><span className="eg-trace-project-word"><DrawText agent="Texto">Projetos</DrawText></span><br /><DrawText agent="Layout">selecionados</DrawText></h2>
             <Link href="/work" className="eg-link" prefetch={false}>Ver todos os projetos</Link>
           </div>
 

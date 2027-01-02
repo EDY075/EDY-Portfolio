@@ -33,6 +33,46 @@
   width: fit-content;
   max-width: 100%;
 }
+.lb-draw-text,
+.lb-draw-text i {
+  font: inherit;
+}
+.lb-hero h1 .lb-draw-text {
+  white-space: nowrap;
+}
+.lb-draw-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.lb-home:not([data-present]) .eg-compare-photo[data-color='true'] {
+  --eg-portrait-gray: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lb-home:not([data-present]) .eg-compare-photo:hover {
+    --eg-portrait-gray: 0;
+  }
+  .lb-home .lb-portrait-color {
+    display: inline-flex;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .lb-home .lb-portrait-color:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lb-home:not([data-present]) .eg-compare-portrait img {
+    transition: filter 180ms ease;
+  }
+}
+.lb-home[data-present] .lb-portrait-color {
+  visibility: hidden;
+}
 .lb-writing {
   position: relative;
   width: fit-content;
@@ -171,19 +211,6 @@
     left: 100%;
   }
 
-  [data-live] .lb-surname,
-  [data-live] .eg-statement h2 > span,
-  [data-live] .eg-work-heading h2,
-  [data-live] .eg-home-end .next-chapter-title {
-    background: linear-gradient(
-      90deg,
-      currentColor var(--inked),
-      transparent var(--inked)
-    );
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    -webkit-text-stroke: 1px currentColor;
-  }
   .lb-surname {
     --inked: calc(100% * var(--name));
   }
@@ -200,15 +227,6 @@
   .lb-surname .lb-pointer {
     left: var(--inked);
     top: calc(90% - 45% * var(--name));
-  }
-  .lb-surname .lb-selection::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: var(--inked);
-    width: 2px;
-    background: currentColor;
   }
   [data-live] .lb-hero .eg-compare-photo {
     --tool: var(--orange);
@@ -266,14 +284,6 @@
   [data-live] .lb-hero[data-done] .eg-button:not(:hover, :focus-visible) {
     border-style: solid;
   }
-  [data-live] .lb-hero[data-done] .lb-surname,
-  [data-live] .eg-statement h2[data-done] > span,
-  [data-live] .eg-work-heading h2[data-done],
-  [data-live] [data-done] .next-chapter-title {
-    background: none;
-    -webkit-text-fill-color: currentColor;
-    -webkit-text-stroke: 0;
-  }
   [data-live] [data-done] :is(.lb-selection, .lb-pointer) {
     display: none;
   }
@@ -316,12 +326,6 @@
     opacity: min((var(--build) - 0.13) * 10, (0.9 - var(--build)) * 8);
   }
 
-  [data-live] .eg-statement h2 > span {
-    --inked: clamp(0%, (var(--build) - 0.04) * 210%, 100%);
-  }
-  [data-live] .eg-statement h2 > span:nth-of-type(2) {
-    --inked: clamp(0%, (var(--build) - 0.15) * 190%, 100%);
-  }
   .eg-statement h2 > .lb-selection,
   .eg-work-heading .lb-selection {
     inset: -6% -1%;
@@ -359,7 +363,6 @@
     opacity: min((var(--build) - 0.5) * 12, (1 - var(--build)) * 10);
   }
   [data-live] .eg-work-heading h2 {
-    --inked: clamp(0%, var(--build) * 145%, 100%);
     --tool: var(--violet);
   }
   .eg-work-heading .lb-selection {
@@ -428,12 +431,6 @@
     left: calc(var(--chapter-x) + var(--chapter-width) * var(--build));
     top: var(--chapter-y);
     opacity: min(var(--build) * 8, (1 - var(--build)) * 7);
-  }
-  .lb-home .next-chapter-title {
-    --inked: calc(100% * var(--build));
-  }
-  .lb-home .next-chapter-link:focus-visible .next-chapter-title {
-    --inked: 100%;
   }
 }
 @media (max-width: 760px) {
@@ -607,8 +604,6 @@
     --grid: clamp(0, var(--build)*6, 1);
     --wire: clamp(0, (var(--build) - 0.035) *4.25, 1);
     --image: clamp(0, (var(--build) - 0.24) *4.4, 1);
-    --headline: clamp(0, (var(--build) - 0.065) *5, 1);
-    --sketch: clamp(0, (var(--build) - 0.155) *12, 1);
     --text: clamp(0, (var(--build) - 0.285) *16, 1);
   }
   [data-live] .lb-hero .eg-compare-stage::before {
@@ -625,14 +620,6 @@
   }
   [data-live] .lb-hero .eg-hero-disciplines {
     clip-path: inset(0 calc((1 - var(--wire)) *100%) 0 0);
-  }
-  [data-live] .lb-first em {
-    clip-path: inset(-15% calc(105% - 117% * var(--headline)) -15% -12%);
-    translate: 0 calc(18% - var(--headline) * 18%);
-  }
-  [data-live] .lb-surname {
-    opacity: var(--sketch);
-    translate: calc(-3% + var(--sketch) * 3%) 0;
   }
   [data-live] .lb-surname .lb-pointer {
     left: clamp(3%, var(--inked), 93%);
@@ -1280,9 +1267,33 @@
     z-index: 39;
     pointer-events: none;
   }
+  .lb-home[data-present] [data-letter-ready] [data-letter]:not([data-letter-drawn]) {
+    color: transparent;
+  }
+  .lb-home[data-present] [data-letter-drawn] {
+    transition: color 100ms ease-out;
+  }
+  .lb-glyph-sketch {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+  }
+  .lb-glyph-sketch path {
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   .lb-home[data-live] .lb-crew .lb-pointer {
     inset: 0 auto auto 0;
     will-change: transform;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+  .lb-home[data-live] .lb-crew .lb-pointer[data-working],
+  .lb-home[data-crew-phase] .lb-crew .lb-pointer {
+    opacity: 1;
   }
   .lb-home[data-live] .lb-crew .lb-pointer b {
     inset: 0 auto auto 0;
@@ -1326,9 +1337,6 @@
   .lb-home[data-present] [data-draft] {
     clip-path: inset(-6px var(--trim, 100%) -6px -4px);
   }
-  .lb-home[data-present] .eg-war-copy h3 {
-    clip-path: inset(-8px calc(100% - var(--build)*210%) -8px -8px);
-  }
   .lb-home[data-present] .eg-work-heading h2::after {
     content: '';
     position: absolute;
@@ -1361,8 +1369,6 @@
   --grid: 0;
   --wire: 0;
   --image: 0;
-  --headline: 0;
-  --sketch: 0;
   --text: 0;
 }
 .lb-home[data-present] .lb-pointer > :is(svg, b) {

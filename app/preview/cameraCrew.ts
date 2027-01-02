@@ -3,19 +3,20 @@ export const team = ['Marca', 'Cor', 'Edy', 'Design', 'UI', 'Texto', 'Layout', '
 export const departureDuration = 2250;
 
 const intervals: Record<string, [number, number]> = {
-  Marca: [0.045, 0.63],
   Cor: [0.18, 0.78],
-  Edy: [0.17, 0.65],
   Design: [0, 0.8],
   UI: [0.29, 0.95],
-  Texto: [0.3, 0.8],
+  Texto: [0.355, 0.79],
 };
 
 // As faixas se sobrepõem para que mais de uma tarefa avance por cena.
 const jobs: Record<string, [string, string, number, number][]> = {
+  hero: [
+    ['Layout', '.eg-hero-disciplines', 0.035, 0.27],
+    ['Imagem', '.eg-compare-plate', 0.24, 0.47],
+  ],
   statement: [
     ['Marca', '.eg-statement .eg-eyebrow', 0, 0.43],
-    ['Layout', '.eg-statement h2 > span:last-of-type', 0.24, 0.71],
     ['UI', '.eg-statement .eg-link', 0.4, 0.98],
   ],
   title: [['UI', '.eg-work-heading .eg-link', 0.16, 0.86]],
@@ -31,7 +32,6 @@ const jobs: Record<string, [string, string, number, number][]> = {
   ],
   end: [
     ['Marca', '.next-chapter-meta', 0, 0.56],
-    ['Layout', '.next-chapter-title', 0.12, 0.68],
     ['Texto', '.next-chapter-subtitle', 0.28, 0.91],
     ['Revisão', '.eg-home-footer-name', 0.42, 0.92],
     ['UI', '.eg-home-footer nav', 0.55, 1],
@@ -56,7 +56,7 @@ type Scene = {
   markers: HTMLElement[];
   progress: number;
 };
-type Position = { x: number; y: number };
+type Position = { x: number; y: number; trace?: boolean };
 const limit = (v: number, low: number, high: number) =>
   Math.max(low, Math.min(v, high));
 
@@ -90,7 +90,7 @@ export function createCrew(root: HTMLElement) {
         const item = (el.dataset.build === 'card' ? el : root).querySelector<HTMLElement>(selector);
         if (!item) continue;
         const r = item.getBoundingClientRect();
-        item.setAttribute('data-draft', '');
+        if (el.dataset.build !== 'hero') item.setAttribute('data-draft', '');
         tasks.push({
           el: item,
           id,
@@ -118,7 +118,7 @@ export function createCrew(root: HTMLElement) {
     return scenes;
   }
 
-  function render(ms: number, camera: number) {
+  function render(ms: number, camera: number, traces: Map<string, Position>) {
     const dt = Math.max(0, Math.min(100, ms - last));
     last = ms;
     const targets = new Map<string, Position>();
@@ -134,6 +134,8 @@ export function createCrew(root: HTMLElement) {
           marker.dataset.agent === 'Dev' ? 'Texto' : marker.dataset.agent!;
         const type = s.el.dataset.build;
         if (type === 'hero') {
+          // O nome usa a ponta do traço, sem recorrer às antigas guias da seleção.
+          if (id === 'Marca' || id === 'Edy') continue;
           const [start, stop] = intervals[id];
           if (p < start || p > stop) continue;
         } else if (type === 'card') {
@@ -161,7 +163,7 @@ export function createCrew(root: HTMLElement) {
         const y = job.y - camera;
         const x = job.x + job.width * fraction;
         const inset = (100 - fraction * 100).toFixed(2) + '%';
-        if (job.el.style.getPropertyValue('--trim') !== inset)
+        if (job.el.hasAttribute('data-draft') && job.el.style.getPropertyValue('--trim') !== inset)
           job.el.style.setProperty('--trim', inset);
         if (fraction > 0 && fraction < 1 && y > 12 && y < floor - 8)
           targets.set(job.id, { x, y });
@@ -178,7 +180,8 @@ export function createCrew(root: HTMLElement) {
     const clock = ms / 1000;
     nodes.forEach((node, i) => {
       const agent = team[i];
-      const direct = targets.get(agent);
+      const direct = traces.get(agent) ?? targets.get(agent);
+      node.toggleAttribute('data-working', !!direct);
       const column = i % 3;
       const row = Math.floor(i / 3);
       const right = column === 2;
@@ -212,7 +215,7 @@ export function createCrew(root: HTMLElement) {
         y = direct.y;
       }
       const previous = positions[i];
-      if (previous) {
+      if (previous && !direct?.trace) {
         const distance = Math.hypot(x - previous.x, y - previous.y);
         const smooth = direct && distance < viewWidth * 0.12 ? 58 : 190;
         const step = 1 - Math.exp(-dt / smooth);

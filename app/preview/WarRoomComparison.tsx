@@ -1,6 +1,6 @@
 'use client';
 
-import { Selection } from './LiveBuild';
+import { DrawText, Selection } from './LiveBuild';
 import Link from 'next/link';
 import { useState } from 'react';
 import { ResponsiveImage } from '@/components/ResponsiveImage';
@@ -67,7 +67,7 @@ export function WarRoomShowcase({ option, frames, title, subtitle, caseHref, liv
         <Selection name="Design" side="left" />
         <div className="eg-war-copy">
           <p className="eg-eyebrow">Documentário interativo</p>
-          <h3 id="eg-war-title">{title}</h3>
+          <h3 id="eg-war-title"><DrawText agent="Design">{title}</DrawText></h3>
           <p className="eg-war-intro">{subtitle}</p>
 
           {active !== 'c' && (

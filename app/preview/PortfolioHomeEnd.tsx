@@ -1,4 +1,4 @@
-import { Pointer } from './LiveBuild';
+import { DrawText, Pointer } from './LiveBuild';
 import Link from 'next/link';
 import { NextChapter } from '@/components/NextChapter';
 import { site } from '@/data/site';
@@ -10,7 +10,7 @@ export function PortfolioHomeEnd() {
       <Pointer name="Edy" side="left" />
       <NextChapter
         eyebrow="Próximo capítulo"
-        title="Sobre"
+        title={<DrawText agent="Edy">Sobre</DrawText>}
         subtitle="Conheça Edmilson Gomes."
         href="/about"
       />
