@@ -29,12 +29,6 @@ export const metadata: Metadata = {
     '/',
     'Edy Gomes | Portfólio',
     'Suporte de TI, segurança, desenvolvimento e automação.',
-    {
-      src: '/og-portfolio-v2.jpg',
-      width: 1200,
-      height: 630,
-      alt: 'Nome Edy Gomes e retrato em preto e branco sobre um fundo claro com linhas topográficas.',
-    },
   ),
 };
 
