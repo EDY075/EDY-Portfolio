@@ -142,10 +142,11 @@ export function PreviewMenu() {
                 ))}
               </nav>
 
-              <nav className="eg-menu-social" aria-label="Redes sociais">
+              <nav className="eg-menu-social" aria-label="Redes sociais e privacidade">
                 <a href={site.contact.github}>GitHub</a>
                 <a href={site.contact.linkedin}>LinkedIn</a>
                 <a href={site.contact.instagram}>Instagram</a>
+                <Link href="/privacidade" prefetch={false}>Privacidade e cookies</Link>
               </nav>
             </div>
 

@@ -12,6 +12,7 @@ export function Footer() {
         <Link href="/work" prefetch={false}>Projetos</Link>
         <Link href="/about" prefetch={false}>Sobre Edy</Link>
         <Link href="/contact" prefetch={false}>Entrar em contato</Link>
+        <Link href="/privacidade" prefetch={false}>Privacidade e cookies</Link>
       </div>
       <div className="footer-meta">
         <span>{site.name}</span>

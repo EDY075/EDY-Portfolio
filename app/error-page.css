@@ -19,6 +19,10 @@
   margin: 0;
 }
 
+.eg-site .pf-error-actions button {
+  cursor: pointer;
+}
+
 .eg-site .pf-error-link {
   display: inline-flex;
   align-items: center;

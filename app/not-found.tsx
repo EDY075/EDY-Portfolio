@@ -14,6 +14,7 @@ export default function NotFound() {
             <div className="pf-error-actions">
               <Link href="/" className="pf-action" prefetch={false}>Voltar ao início</Link>
               <Link href="/work" className="pf-error-link" prefetch={false}>Ver projetos</Link>
+              <Link href="/privacidade" className="pf-error-link" prefetch={false}>Privacidade e cookies</Link>
             </div>
           </div>
         </section>

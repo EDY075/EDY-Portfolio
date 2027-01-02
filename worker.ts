@@ -3,6 +3,7 @@ import app from 'vinext/server/fetch-handler';
 
 const demoPaths = new Set(demoVideoPaths);
 const maintenancePath = '/fora-do-ar';
+const privacyPath = '/privacidade';
 
 interface Env {
   MAINTENANCE_MODE?: string;
@@ -76,11 +77,12 @@ const worker = {
     }
     if (read && demoPaths.has(pathname)) return serveVideo(request, env);
 
+    const path = pathname.replace(/\/$/, '') || '/';
     const navigation = read && request.headers.get('RSC') !== '1' && (
       request.mode === 'navigate' || request.headers.get('Accept')?.includes('text/html')
     );
     if (!navigation) return app.fetch(request, env, context);
-    if (env.MAINTENANCE_MODE === 'true') return serveMaintenance(request, env);
+    if (env.MAINTENANCE_MODE === 'true' && path !== privacyPath) return serveMaintenance(request, env);
 
     try {
       const response = await app.fetch(request, env, context);

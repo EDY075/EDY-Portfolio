@@ -34,6 +34,12 @@ A rota /fora-do-ar mostra a página de indisponibilidade com HTTP 503. Ela tamb�
 
 Para uma manutenção programada, defina a variável de texto MAINTENANCE_MODE como true no Worker edy-gomes-portfolio-v2. Retire a variável ou defina false ao terminar. A opção afeta a navegação HTML e preserva os arquivos estáticos necessários. A variável deve permanecer ausente ou false em operação normal.
 
+Confira uma URL inexistente para verificar o HTTP 404 e as saídas para início, projetos e privacidade. Abra /fora-do-ar para validar o HTTP 503 e o cabeçalho Retry-After. A página /privacidade continua disponível durante a manutenção programada quando o servidor está funcionando.
+
+### Armazenamento no navegador
+
+O menu e os rodapés apontam para /privacidade. O portfólio guarda `edy:navigation-scroll` em `sessionStorage` até consumir a instrução de rolagem e `edy-intro-v3-complete` até o fim da sessão da aba. As demonstrações, mídias e fontes vêm da mesma origem. Se a publicação passar a usar análise de audiência, embeds ou outras tecnologias opcionais, reveja a página de privacidade e as escolhas de consentimento antes de habilitá-las.
+
 
 
 O checkout oficial é `D:\EDY-Projects\EDY-Portfolio`. O site foi publicado no Cloudflare Workers em 28/09/2026 como `edy-gomes-portfolio`, na URL `https://edy-gomes-portfolio.edy-scanurl-family-worker.workers.dev/`. Para a prévia local, inicie `npm run dev` e use a URL exibida pelo servidor.

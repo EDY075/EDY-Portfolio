@@ -23,6 +23,7 @@ export function PortfolioHomeEnd() {
                 <Link href={href} prefetch={false}>{label}</Link>
               </li>
             ))}
+            <li><Link href="/privacidade" prefetch={false}>Privacidade e cookies</Link></li>
           </ul>
         </nav>
       </footer>

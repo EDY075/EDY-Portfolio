@@ -1,0 +1,44 @@
+.eg-site .pf-privacy .pf-privacy-hero {
+  min-height: 0;
+}
+
+.eg-site .pf-privacy .pf-title {
+  font-size: clamp(2.65rem, 8vw, 8.5rem);
+}
+
+.eg-site .pf-privacy-content {
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 4.75rem);
+}
+
+.eg-site .pf-privacy-content section {
+  max-width: 64ch;
+}
+
+.eg-site .pf-privacy-content h2 {
+  font: 800 clamp(1.45rem, 3vw, 2.3rem)/1.08 var(--eg-sans);
+  letter-spacing: -.035em;
+}
+
+.eg-site .pf-privacy-content :is(p, dl) {
+  margin: .9rem 0 0;
+  line-height: 1.62;
+}
+
+.eg-site .pf-privacy-content dl > div {
+  border-top: 1px solid currentColor;
+  padding: .7rem 0;
+}
+
+.eg-site .pf-privacy-content dt {
+  font-weight: 800;
+}
+
+.eg-site .pf-privacy-content dd {
+  margin: .15rem 0 0;
+}
+
+.eg-site .pf-privacy-content a {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
