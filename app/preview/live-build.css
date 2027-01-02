@@ -1301,6 +1301,24 @@
     --tool: var(--orange);
     --tag: #241b11;
   }
+  .lb-crew [data-agent='Layout'] {
+    --tool: #bbcaff;
+    --tag: #20274e;
+  }
+  .lb-crew [data-agent='Imagem'] {
+    --tool: #b8e971;
+    --tag: #162b1a;
+  }
+  .lb-crew [data-agent='Revisão'] {
+    --tool: #f0b4e3;
+    --tag: #401d37;
+  }
+  .lb-home[data-crew-phase] .lb-crew .lb-pointer {
+    transform-origin: 0 0;
+  }
+  .lb-home[data-crew-phase] .lb-crew .lb-pointer b {
+    opacity: calc(1 - var(--boarding, 0));
+  }
   .lb-home[data-present] .eg-statement:has([data-build]) .eg-trace path {
     stroke-dasharray: 1;
     stroke-dashoffset: calc(1 - var(--traced, 0));

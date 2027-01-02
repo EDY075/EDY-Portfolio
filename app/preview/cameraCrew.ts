@@ -1,5 +1,6 @@
 // Os marcadores seguem os elementos em edição. Cada agente tem um único cursor.
-export const team = ['Marca', 'Cor', 'Edy', 'Design', 'UI', 'Texto'];
+export const team = ['Marca', 'Cor', 'Edy', 'Design', 'UI', 'Texto', 'Layout', 'Imagem', 'Revisão'];
+export const departureDuration = 2250;
 
 const intervals: Record<string, [number, number]> = {
   Marca: [0.045, 0.63],
@@ -14,9 +15,14 @@ const intervals: Record<string, [number, number]> = {
 const jobs: Record<string, [string, string, number, number][]> = {
   statement: [
     ['Marca', '.eg-statement .eg-eyebrow', 0, 0.43],
+    ['Layout', '.eg-statement h2 > span:last-of-type', 0.24, 0.71],
     ['UI', '.eg-statement .eg-link', 0.4, 0.98],
   ],
   title: [['UI', '.eg-work-heading .eg-link', 0.16, 0.86]],
+  card: [
+    ['Imagem', '.eg-project-media', 0.08, 0.65],
+    ['Revisão', '.eg-project-stack', 0.48, 0.94],
+  ],
   case: [
     ['Marca', '.eg-war-copy .eg-eyebrow', 0, 0.34],
     ['Texto', '.eg-war-intro', 0.12, 0.69],
@@ -25,7 +31,9 @@ const jobs: Record<string, [string, string, number, number][]> = {
   ],
   end: [
     ['Marca', '.next-chapter-meta', 0, 0.56],
+    ['Layout', '.next-chapter-title', 0.12, 0.68],
     ['Texto', '.next-chapter-subtitle', 0.28, 0.91],
+    ['Revisão', '.eg-home-footer-name', 0.42, 0.92],
     ['UI', '.eg-home-footer nav', 0.55, 1],
   ],
 };
@@ -53,6 +61,7 @@ const limit = (v: number, low: number, high: number) =>
   Math.max(low, Math.min(v, high));
 
 export function createCrew(root: HTMLElement) {
+  const overlay = root.querySelector<HTMLElement>('.lb-crew')!;
   const nodes = Array.from(
     root.querySelectorAll<HTMLElement>('.lb-crew .lb-pointer'),
   );
@@ -63,6 +72,8 @@ export function createCrew(root: HTMLElement) {
     viewHeight = 0,
     floor = 0;
   let last = 0;
+  let departure: Position[] | null = null;
+  let boarded = false;
 
   function measure(elements: HTMLElement[], camera: number) {
     viewWidth = window.innerWidth;
@@ -76,7 +87,7 @@ export function createCrew(root: HTMLElement) {
       const box = el.getBoundingClientRect();
       const tasks: Job[] = [];
       for (const [id, selector, from, to] of jobs[el.dataset.build!] ?? []) {
-        const item = root.querySelector<HTMLElement>(selector);
+        const item = (el.dataset.build === 'card' ? el : root).querySelector<HTMLElement>(selector);
         if (!item) continue;
         const r = item.getBoundingClientRect();
         item.setAttribute('data-draft', '');
@@ -102,6 +113,7 @@ export function createCrew(root: HTMLElement) {
       };
     });
     positions = [];
+    boarded = false;
     last = 0;
     return scenes;
   }
@@ -139,6 +151,7 @@ export function createCrew(root: HTMLElement) {
       }
     }
     for (const scene of scenes) {
+      if (!visible.includes(scene) && scene.top > camera) continue;
       for (const job of scene.jobs) {
         const fraction = limit(
           (scene.progress - job.from) / (job.to - job.from),
@@ -166,8 +179,9 @@ export function createCrew(root: HTMLElement) {
     nodes.forEach((node, i) => {
       const agent = team[i];
       const direct = targets.get(agent);
-      const row = Math.floor(i / 2);
-      const right = i % 2 === 1;
+      const column = i % 3;
+      const row = Math.floor(i / 3);
+      const right = column === 2;
       const phase = clock * (0.91 + i * 0.054) + i * 2.2;
       const travel = (1 - Math.cos(phase)) * 0.5;
       const section = active?.el.dataset.build;
@@ -175,7 +189,7 @@ export function createCrew(root: HTMLElement) {
       const base = limit(areaBottom, floor * 0.68, floor);
       const ratio = 0.07 + 0.3 * travel;
       // Fora da tarefa principal, a equipe acompanha as margens e linhas da seção.
-      let x = viewWidth * (right ? 1 - ratio : ratio);
+      let x = viewWidth * (column === 1 ? 0.5 + 0.08 * Math.sin(phase) : right ? 1 - ratio : ratio);
       let y =
         top +
         (base - top) * (0.12 + row * 0.34 + 0.075 * Math.sin(phase * 1.48));
@@ -250,5 +264,41 @@ export function createCrew(root: HTMLElement) {
         'translate3d(' + (bx - x) + 'px,' + (by - y) + 'px,0)';
     });
   }
-  return { measure, render };
+  function launch(ms: number) {
+    departure ??= nodes.map((_, i) => positions[i] ?? { x: viewWidth / 2, y: viewHeight / 2 });
+    const startingPositions = departure;
+    const phase = ms >= 1080 ? 'launch' : 'dock';
+    if (root.dataset.crewPhase !== phase) root.dataset.crewPhase = phase;
+    if (!boarded) nodes.forEach((node, i) => {
+      const t = limit((ms - i * 34) / 760, 0, 1);
+      const eased = t * t * (3 - 2 * t);
+      const spotX = viewWidth / 2 + (i % 3 - 1) * 21;
+      const spotY = viewHeight / 2 + (Math.floor(i / 3) - 1) * 21;
+      const from = startingPositions[i];
+      const scale = 1 - 0.4 * eased;
+      const x = from.x + (spotX - 6 - from.x) * eased;
+      const y = from.y + (spotY - 7 - from.y) * eased;
+      node.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')';
+      node.style.setProperty('--boarding', String(eased));
+    });
+    if (ms >= 1032) boarded = true;
+    if (ms <= 1220) return;
+    const t = limit((ms - 1220) / 1000, 0, 1);
+    const travel = t * t * (2 - t);
+    const x = Math.min(viewWidth * 0.22, 220) * travel;
+    const y = -(viewHeight / 2 + 150) * travel;
+    overlay.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + 12 * t + 'deg)';
+    overlay.style.opacity = String(1 - limit((t - 0.8) / 0.2, 0, 1));
+  }
+
+  function resetDeparture() {
+    departure = null;
+    boarded = false;
+    root.removeAttribute('data-crew-phase');
+    overlay.style.removeProperty('transform');
+    overlay.style.removeProperty('opacity');
+    nodes.forEach(node => node.style.removeProperty('--boarding'));
+  }
+
+  return { measure, render, launch, resetDeparture };
 }

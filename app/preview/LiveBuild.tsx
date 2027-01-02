@@ -6,7 +6,8 @@ import { ResponsiveImage } from '@/components/ResponsiveImage';
 import { PORTRAIT_IMAGE } from './PreviewHero';
 import './hero-comparison.css';
 import './live-build.css';
-import { createCrew, team } from './cameraCrew';
+import { createCrew, departureDuration, team } from './cameraCrew';
+import { CrewCapsule } from './CrewCapsule';
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const proposal =
@@ -20,6 +21,9 @@ const agents: Record<string, string> = {
   Design: 'Nina · Designer',
   Texto: 'Lia · Redação',
   Dev: 'Lia · Redação',
+  Layout: 'Theo · Layout',
+  Imagem: 'Maya · Imagem',
+  Revisão: 'Dani · Revisão',
 };
 const heroDuration = 10800;
 const visitKey = 'edy-intro-v3-complete';
@@ -217,6 +221,7 @@ export function LiveBuild({ children }: { children: ReactNode }) {
     let elapsed = 0,
       lastTime = 0,
       heroProgress = 0,
+      departureAt = 0,
       total = 0;
     let camera = 0;
     let nextPaint = 0;
@@ -242,6 +247,7 @@ export function LiveBuild({ children }: { children: ReactNode }) {
       if (!home?.isConnected) return;
       if (state === 'ready') return;
       if (reduced.matches) return finish();
+      const departureElapsed = home.dataset.crewPhase ? elapsed - departureAt : null;
       const vh = window.innerHeight;
       viewportHeight = vh;
       wide = window.innerWidth > 700;
@@ -290,7 +296,9 @@ export function LiveBuild({ children }: { children: ReactNode }) {
       pan(offset('.eg-projects') - vh * 0.54, 5100);
       pan(offset('.eg-war-content') - vh * 0.34, 5500);
       pan(bottom, 5400);
-      total = Math.max(total, heroDuration) + 700;
+      departureAt = Math.max(total, heroDuration) + 420;
+      if (departureElapsed !== null) elapsed = departureAt + departureElapsed;
+      total = departureAt + departureDuration;
       if (photo) {
         const label = photo.querySelector('small');
         if (label)
@@ -312,7 +320,8 @@ export function LiveBuild({ children }: { children: ReactNode }) {
         target = segment.from + (segment.to - segment.from) * glide(t);
       }
       // Lê os pontos do quadro anterior antes de atualizar a composição.
-      crew.render(elapsed, camera);
+      if (elapsed < departureAt) crew.render(elapsed, camera);
+      else crew.launch(elapsed - departureAt);
       if (target !== camera || !film[0]?.style.transform) {
         camera = target;
         const transform = 'translate3d(0,' + -camera + 'px,0)';
@@ -419,6 +428,7 @@ export function LiveBuild({ children }: { children: ReactNode }) {
         frame = requestAnimationFrame(tick);
     }
     function unlock() {
+      crew.resetDeparture();
       home.removeAttribute('data-present');
       home.removeAttribute('data-opening');
       for (const layer of film) {
@@ -449,6 +459,7 @@ export function LiveBuild({ children }: { children: ReactNode }) {
       }
     }
     function start() {
+      crew.resetDeparture();
       elapsed = camera = heroProgress = nextPaint = 0;
       loadingTime = releaseAt = 0;
       transition('loading');
@@ -461,6 +472,11 @@ export function LiveBuild({ children }: { children: ReactNode }) {
     }
     function keys(e: KeyboardEvent) {
       if (state === 'ready') return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        finish();
+        return;
+      }
       if (
         [
           'ArrowDown',
@@ -551,6 +567,7 @@ export function LiveBuild({ children }: { children: ReactNode }) {
     >
       {mode === 'loading' && <HomeEntry />}
       <div className="lb-crew" aria-hidden="true">
+        <CrewCapsule />
         {team.map((name) => (
           <Pointer key={name} name={name} />
         ))}
